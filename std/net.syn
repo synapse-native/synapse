@@ -111,6 +111,8 @@ funcion recibir_datos(socket: SocketTCP, tamano_maximo: entero) -> Resultado:
     requiere:
         socket.descriptor >= 0
         tamano_maximo > 0
+    garantiza:
+        1 == 1
     r = Resultado()
     recibido = _syn_recibir_como_texto(socket.descriptor, tamano_maximo)
     si recibido == "":

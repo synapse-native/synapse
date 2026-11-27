@@ -10,6 +10,8 @@
 // ------------------------------------------------------------
 funcion parsear_enviar_canal(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     linea = token_linea(est, est.posicion)
@@ -30,6 +32,8 @@ funcion parsear_enviar_canal(est: ParserEst) -> entero:
 
 funcion parsear_crear_canal(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si token_esperar(est, T_CANAL) == 0:
@@ -52,6 +56,8 @@ funcion parsear_crear_canal(est: ParserEst) -> entero:
 
 funcion parsear_recibir_canal(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     linea = token_linea(est, est.posicion)

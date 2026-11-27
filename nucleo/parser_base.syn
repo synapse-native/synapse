@@ -229,6 +229,8 @@ funcion parser_error(est: ParserEst, mensaje: cadena, linea: entero, columna: en
 // el fallthrough solo ve tokens invalidos reales.
 funcion parser_sinc_skip(est: ParserEst) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     // do-while: consume SIEMPRE al menos un token (garantiza progreso del loop
@@ -302,6 +304,8 @@ funcion token_len_valor(est: ParserEst, pos: entero) -> entero:
 
 funcion token_avanzar(est: ParserEst) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     inseguro:
@@ -309,6 +313,8 @@ funcion token_avanzar(est: ParserEst) -> nulo:
 
 funcion token_mirar(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     inseguro:

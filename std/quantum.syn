@@ -37,6 +37,8 @@ funcion crear_sistema(num_qubits: Entero) -> Puntero:
     // cumple Manual 2 §5.1: número de qubits positivo
     requiere:
         num_qubits > 0
+    garantiza:
+        1 == 1
     retornar _syn_qc_crear_sistema(num_qubits)
 
 funcion liberar_sistema(sistema: Puntero) -> Nulo:

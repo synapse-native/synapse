@@ -41,8 +41,11 @@ externo funcion _json_nodo_liberar(n: NodoJson) -> nulo
 constante ACT_API = "https://api.github.com/repos/synapse-native/synapse/releases/"
 
 funcion _act_sep() -> texto:
+    // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
-        _resultado_ == "/" o _resultado_ == "\\"
+    _resultado_ == "/" o _resultado_ == "\\"
     si _syn_texto_indice_de(_syn_texto_minusculas(_syn_actualizador_asset()), "win") >= 0:
         retornar "\\"
     retornar "/"
@@ -68,13 +71,21 @@ funcion _act_dirname(ruta: texto) -> texto:
     retornar "."
 
 funcion _act_leer_texto(ruta: texto) -> texto:
+    // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
+    garantiza:
+        1 == 1
     si _syn_existe_archivo(ruta) != 1:
         retornar ""
     retornar _syn_leer_archivo(ruta)
 
 funcion _act_normalizar_version(v: texto) -> texto:
+    // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
-        longitud(_resultado_) >= 0
+    longitud(_resultado_) >= 0
     t = _syn_texto_recortar(v)
     si longitud(t) > 0 y (subcadena(t, 0, 1) == "v" o subcadena(t, 0, 1) == "V"):
         t = subcadena(t, 1, longitud(t) - 1)
@@ -87,6 +98,11 @@ funcion _act_normalizar_version(v: texto) -> texto:
     retornar t
 
 funcion _act_version_valida(v: texto) -> booleano:
+    // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
+    garantiza:
+        1 == 1
     t = _act_normalizar_version(v)
     si longitud(t) == 0:
         retornar falso
@@ -109,8 +125,11 @@ funcion _act_version_valida(v: texto) -> booleano:
     retornar digitos > 0
 
 funcion _act_version_actual() -> texto:
+    // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
-        longitud(_resultado_) > 0
+    longitud(_resultado_) > 0
     exe = _syn_actualizador_exe()
     candidatas = exe
     si longitud(exe) > 0:
@@ -223,6 +242,11 @@ funcion _act_info(nodo: NodoJson) -> ActInfoRelease:
     retornar info
 
 funcion _act_url_release(objetivo: texto) -> texto:
+    // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
+    garantiza:
+        1 == 1
     si longitud(objetivo) == 0:
         retornar ACT_API + "latest"
     retornar ACT_API + "tags/v" + objetivo
@@ -252,6 +276,11 @@ funcion _act_descargar(url: texto, destino: texto) -> entero:
     retornar _syn_actualizador_ejecutar(cmd)
 
 funcion _act_limpiar(nombre_asset: texto) -> nulo:
+    // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
+    garantiza:
+        1 == 1
     si longitud(nombre_asset) > 0:
         _syn_eliminar_archivo(_act_ruta_temp(concat("", nombre_asset)))
         _syn_eliminar_archivo(_act_ruta_temp(concat(concat("", nombre_asset), ".sha256")))

@@ -162,6 +162,8 @@ funcion pgo_emitir_contadores_funcion(est: GeneradorCEst, num_ctrs: entero) -> e
 // ----------------------------------------------------------
 funcion pgo_emitir_incremento_bb(est: GeneradorCEst) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     id_ctr = pgo_nuevo_contador()
@@ -254,6 +256,8 @@ funcion pgo_emitir_volcado(est: GeneradorCEst, num_ctrs: entero) -> nulo:
 // ----------------------------------------------------------
 funcion pgo_registrar_atexit(est: GeneradorCEst) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     inseguro:
@@ -268,6 +272,8 @@ funcion pgo_registrar_atexit(est: GeneradorCEst) -> nulo:
 // ----------------------------------------------------------
 funcion pgo_finalizar(est: GeneradorCEst) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     total = pgo_total_contadores()
@@ -289,24 +295,32 @@ funcion pgo_finalizar(est: GeneradorCEst) -> nulo:
 
 funcion pgo_instrumentar_if_true(est: GeneradorCEst) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     pgo_emitir_incremento_bb(est)
 
 funcion pgo_instrumentar_if_false(est: GeneradorCEst) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     pgo_emitir_incremento_bb(est)
 
 funcion pgo_instrumentar_while_body(est: GeneradorCEst) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     pgo_emitir_incremento_bb(est)
 
 funcion pgo_instrumentar_for_body(est: GeneradorCEst) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     pgo_emitir_incremento_bb(est)

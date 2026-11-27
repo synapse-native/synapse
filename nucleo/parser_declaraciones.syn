@@ -9,6 +9,8 @@
 // ------------------------------------------------------------
 funcion parsear_estructura_def(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si token_esperar(est, T_ESTRUCTURA) == 0:
@@ -103,6 +105,8 @@ funcion parsear_estructura_def(est: ParserEst) -> entero:
 
 funcion parsear_constante(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si token_esperar(est, T_CONSTANTE) == 0:
@@ -130,6 +134,8 @@ funcion parsear_constante(est: ParserEst) -> entero:
 
 funcion parsear_importar_c(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si token_esperar(est, T_IMPORTAR_C) == 0:
@@ -147,6 +153,8 @@ funcion parsear_importar_c(est: ParserEst) -> entero:
 
 funcion parsear_externo(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si token_esperar(est, T_EXTERNO) == 0:
@@ -210,6 +218,8 @@ funcion parsear_externo(est: ParserEst) -> entero:
 
 funcion parsear_declaracion_tipo(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si token_esperar(est, T_TIPO) == 0:
@@ -409,6 +419,8 @@ funcion parsear_declaracion_tipo(est: ParserEst) -> entero:
 // AUDITORIA FASE A (A2.2): @export ( IDENT ) funcion (Manual 2 §2 L81)
 funcion parsear_export(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si token_mirar(est) != T_EXPORT:

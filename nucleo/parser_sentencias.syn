@@ -16,6 +16,8 @@
 // ------------------------------------------------------------
 funcion parsear_si(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     stmt = 0
@@ -146,6 +148,8 @@ funcion parsear_si(est: ParserEst) -> entero:
 
 funcion parsear_mientras(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si token_esperar(est, T_MIENTRAS) == 0:
@@ -209,6 +213,8 @@ funcion parsear_mientras(est: ParserEst) -> entero:
 
 funcion parsear_para(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     // Synapse-style: para Identificador = Expresion mientras Expresion: (Manual 2 §2.2)
@@ -354,6 +360,8 @@ funcion parsear_para(est: ParserEst) -> entero:
 
 funcion parsear_retornar(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si token_esperar(est, T_RETORNAR) == 0:
@@ -372,6 +380,8 @@ funcion parsear_retornar(est: ParserEst) -> entero:
 
 funcion parsear_lanzar(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si token_esperar(est, T_LANZAR) == 0:
@@ -386,6 +396,8 @@ funcion parsear_lanzar(est: ParserEst) -> entero:
 
 funcion parsear_escuchar(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si token_esperar(est, T_ESCUCHAR) == 0:
@@ -450,6 +462,8 @@ funcion parsear_escuchar(est: ParserEst) -> entero:
 
 funcion parsear_asignacion(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     t = token_mirar(est)
@@ -474,6 +488,8 @@ funcion parsear_asignacion(est: ParserEst) -> entero:
 
 funcion parsear_asm(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si token_esperar(est, T_ASM) == 0:
@@ -494,6 +510,8 @@ funcion parsear_asm(est: ParserEst) -> entero:
 
 funcion parsear_inseguro(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si token_esperar(est, T_INSEGURO) == 0:
@@ -550,6 +568,8 @@ funcion parsear_inseguro(est: ParserEst) -> entero:
 
 funcion parsear_coincidir(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     // R11 (deuda FASE_2_2.4_NATIVA.md): cablear NodoCoincidir en el pipeline

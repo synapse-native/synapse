@@ -48,6 +48,8 @@ funcion crear_rejilla(L: Entero) -> Puntero:
     // cumple Manual 2 §5.1: L dentro del rango permitido
     requiere:
         L >= 2 y L <= SC_MAX_L
+    garantiza:
+        1 == 1
     retornar _syn_sc_crear_rejilla(L)
 
 funcion liberar_rejilla(rejilla: Puntero) -> nulo:

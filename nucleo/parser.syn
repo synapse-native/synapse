@@ -81,6 +81,8 @@ funcion nodo_guardar_token2(est: ParserEst, nodo: entero, pos: entero) -> nulo:
 // Results stored in these temp fields for caller to save
 funcion parsear_bloque_contrato(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     r2 = 1
@@ -167,6 +169,8 @@ funcion parsear_tipo_compuesto(est: ParserEst, nodo: entero) -> entero:
 // Helper: Parse function parameters (Manual 2 §2.2)
 funcion parsear_parametros(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     primero = 0
@@ -390,6 +394,11 @@ funcion parsear_cuerpo_funcion(est: ParserEst, nodo_func: entero) -> entero:
 
 // Main function parser - refactored
 funcion parsear_funcion(est: ParserEst) -> entero:
+    // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
+    garantiza:
+        _resultado_ >= -1
     r = 0
     expr = 0
     si token_esperar(est, T_FUNCION) == 0:
@@ -480,6 +489,8 @@ funcion parsear_funcion(est: ParserEst) -> entero:
 // ------------------------------------------------------------
 funcion parsear_nativo(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     inseguro:

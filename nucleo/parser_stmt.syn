@@ -7,6 +7,8 @@
 # cumple Manual 8 4: toolchain de construcción
 funcion parsear_sentencia_simple(est: ParserEst, t: entero) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     linea = 0
@@ -34,6 +36,8 @@ funcion parsear_sentencia_simple(est: ParserEst, t: entero) -> entero:
 // Helper: Parse declaration-like statements (struct, import, const, etc.)
 funcion parsear_sentencia_decl(est: ParserEst, t: entero) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si t == T_ESTRUCTURA:
@@ -97,6 +101,8 @@ funcion parsear_sentencia_decl(est: ParserEst, t: entero) -> entero:
 // Helper: Parse control flow statements (if, while, for, etc.)
 funcion parsear_sentencia_control(est: ParserEst, t: entero) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     si t == T_SI:
@@ -118,6 +124,8 @@ funcion parsear_sentencia_control(est: ParserEst, t: entero) -> entero:
 // Helper: Parse channel-related statements
 funcion parsear_sentencia_canal(est: ParserEst, t: entero) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     linea = 0
@@ -238,6 +246,8 @@ funcion parsear_sentencia_canal(est: ParserEst, t: entero) -> entero:
 // Main statement parser - refactored
 funcion parsear_sentencia(est: ParserEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     linea = 0

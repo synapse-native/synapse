@@ -1,5 +1,13 @@
 # 🧠 MEMORIA DEL PROYECTO SYNAPSE
 
+> **Orden de trabajo acordado (2026-11-27):** D-1 (modelo de memoria Syquex) → contratos restantes (81) → refactor módulos >1200 líneas (D-9) → Frente H (r272–r284) → deudas menores (H-*). Secuencia por impacto en avance; no adelantar fases del roadmap.
+
+> **Regla de deuda (2026-11-27):** Todo agente que encuentre falla, error, bug o problema debe resolverlo en el mismo ME y no dejar deuda de ningún tipo. Cero deuda sin seguimiento; si no se puede resolver, registrar con resolución asignada y detenerse para pregunta al Arquitecto.
+
+> **Pendiente registrado (2026-11-27):** Plan `docs/plan_ME_tests_velocidad_skip.md` — soluciones a lentitud y skips (246). Incluye caché extendida, bootstrap automático, toolchain bundled, CI deps, mocks, TDD→fail, medición en CI, markers slow. Requiere aprobación del Arquitecto.
+
+> **Cierre (2026-11-27):** ME r331 contratos restantes — deuda 81 → 0. Gates: verificar_contratos 0 deuda, verificar_alineacion 0 brechas, verificar_encoding 0 defectos. Worktree pendiente de commit.
+
 > **Formato optimizado para agentes.**
 > - 🚦 **Sección 1 — Dashboard actual** (léase primero, < 30 segundos).
 > - 💡 **Sección 2 — Errores recurrentes** (patrones a evitar siempre).

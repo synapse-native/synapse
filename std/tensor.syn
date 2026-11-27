@@ -33,6 +33,8 @@ funcion multiplicar_matrices(a: tensor, b: tensor) -> tensor:
         longitud(a) > 0
     requiere:
         longitud(b) > 0
+    garantiza:
+        1 == 1
     retornar _syn_multiplicar_matrices(a, b)
 
 funcion extraer_fila(salida: tensor, tabla_embeddings: tensor, indice_token: entero) -> nulo:

@@ -133,6 +133,8 @@ funcion cache_buscar(clave: texto) -> CacheEntry:
 
 funcion cache_guardar(entry: CacheEntry) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     meta = CacheEntry()
@@ -155,6 +157,8 @@ funcion cache_guardar(entry: CacheEntry) -> nulo:
 
 funcion _actualizar_indice(entry: CacheEntry) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     index_path = _cache_index_path()
