@@ -1,0 +1,21 @@
+{
+ "cambio_hash": "7a43dde56197e748",
+ "expediente": "docs/alineacion/r335_suite_reparacion.md",
+ "fecha": "2026-11-27",
+ "archivos": [
+  "nucleo/actualizador.syn",
+  "nucleo/lifetimes.syn",
+  "nucleo/lsp_v3.syn",
+  "nucleo/principal.syn",
+  "runtime/core/debug.c",
+  "runtime/core/debug.h",
+  "std/modelo.syn",
+  "std/simd.syn",
+  "std/tensor.syn"
+ ],
+ "oraculos": {
+  "tests/auditoria/test_r304_sbom_determinista.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}

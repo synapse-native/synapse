@@ -23,6 +23,7 @@ typedef int socklen_t;
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #define CLOSESOCKET close
+typedef int SOCKET;
 #endif
 
 #include "synapse_rt_types.h"

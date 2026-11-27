@@ -14,9 +14,10 @@ cumple Manual 8 5.2
 """
 import os
 import subprocess
-import glob
 
 import pytest
+
+from conftest import rt_objs
 
 pytestmark = pytest.mark.integration
 
@@ -36,11 +37,10 @@ def _find_gcc():
 
 
 def _runtime_objs():
-    objs = glob.glob(os.path.join(RAIZ, "*.o"))
-    sqlite3 = os.path.join(RAIZ, "vendor", "sqlite3", "sqlite3.o")
-    if os.path.exists(sqlite3):
-        objs.append(sqlite3)
-    return objs
+    # Unico punto de verdad del runtime (tests/conftest.py): evita enlazar
+    # objetos generados (_json.c.o/_toml.c.o) y runtime duplicado (arena.o vs
+    # synapse_rt_memory.o) que rompen el enlace en Linux.
+    return rt_objs()
 
 
 def _compilar_test(nombre_c):

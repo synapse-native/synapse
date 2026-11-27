@@ -152,6 +152,7 @@ jobs:
             chmod +x synapse
           fi
           python main.py nucleo/lsp_v3.syn
+          cp nucleo/lsp_v3.exe nucleo/lsp.exe
           # H-R302-1: los dumps .c del S1 retirado no deben quedar en disco;
           # el build puede regenerarlos, así que se limpian antes de la suite.
           rm -f nucleo/analizador_semantico.c nucleo/ast_nodes.c \
@@ -231,9 +232,28 @@ jobs:
           pip install pytest pytest-cov pytest-md pytest-emoji
           pip install -r requirements.txt
 
+      - name: Instalar WABT (wat2wasm)
+        shell: bash
+        run: sudo apt-get update && sudo apt-get install -y wabt
+
       - name: Construir nativo (S1/S2)
         shell: bash
         run: python build.py --skip-test
+
+      - name: Construir CLI y LSP nativos
+        shell: bash
+        # La suite ejerce el CLI unificado (`synapse`) y el LSP nativo, no sólo
+        # stage2/stage3; sin estos artefactos los shards fallan por binario
+        # ausente en un runner limpio.
+        run: |
+          set -eu
+          cp synapse_stage2.exe synapse
+          chmod +x synapse
+          python main.py nucleo/lsp_v3.syn
+          cp nucleo/lsp_v3.exe nucleo/lsp.exe
+          rm -f nucleo/analizador_semantico.c nucleo/ast_nodes.c \
+                nucleo/diagnostics.c nucleo/errores.c nucleo/estado_global.c \
+                nucleo/generator_constants.c
 
       - name: Shard ${{ matrix.shard }} (sin red, en paralelo)
         env:

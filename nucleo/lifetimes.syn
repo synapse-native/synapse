@@ -1,5 +1,6 @@
 #lang: es
 // cumple Manual 4 §4
+// cumple Manual 4 §4.2: referencias débiles sin incrementar el contador.
 // cumple Manual 2 §5.1
 // cumple Manual 4 §4: referencias débiles y prevención de ciclos (ME formatter_fix R4: reformato de formato)
 // cumple Manual 1 §7.1 (ME formatter_fix R4): reformato cosmético del nucleo con synapse fmt — estilo, sin cambios semánticos
@@ -92,7 +93,6 @@ funcion uf_union(uf: UnionFind, a: entero, b: entero) -> nulo:
         asm("    ((int*)uf->parent.datos)[rb] = ra;")
         asm("    ((int*)uf->rank.datos)[ra] = ((int*)uf->rank.datos)[ra] + 1;")
         asm("}")
-
 
 // --- Cycle detection via DFS (M21.2) ---
 // Returns constraint index if cycle found, -1 otherwise.
@@ -205,7 +205,6 @@ funcion region_resolver(g: RegionGraph, uf: UnionFind, est: AnalizadorSemanticoE
         retornar 2
 
     retornar 0
-
 
 funcion region_agregar_restriccion(g: RegionGraph, tipo: entero, origen: entero, destino: entero, linea: entero) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio

@@ -193,6 +193,13 @@ funcion enviar_respuesta(respuesta: texto) -> nulo:
     escribir(_syn_strcpy(header))
     escribir(_syn_strcpy(respuesta))
 
+funcion enviar_error_sin_id(codigo: entero, mensaje: texto) -> nulo:
+    requiere:
+        _syn_strlen(mensaje) > 0
+    garantiza:
+        verdadero
+    enviar_respuesta("{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":" + a_texto(codigo) + ",\"message\":\"" + mensaje + "\"}}")
+
 funcion construir_respuesta(id: entero, resultado: texto) -> texto:
     requiere:
         id >= 0
@@ -416,7 +423,23 @@ funcion extraer_texto_doc(params: texto) -> texto:
         retornar ""
     let valor_inicio = mejor_idx + patron_len
     let valor_resto = subcadena(params, valor_inicio, len_params - valor_inicio)
-    let cierre = indice_de(valor_resto, "\"")
+    // La comilla de cierre no puede estar escapada (\"): el texto del documento
+    // contiene literales con comillas (p.ej. "Hola ") y antes truncabamos ahí.
+    let cierre = -1
+    let i = 0
+    let resto_len = _syn_strlen(valor_resto)
+    mientras i < resto_len:
+        let c = subcadena(valor_resto, i, 1)
+        si cmp_texto(c, "\"") == 0:
+            let escapada = 0
+            si i > 0:
+                let prev = subcadena(valor_resto, i - 1, 1)
+                si cmp_texto(prev, "\\") == 0:
+                    escapada = 1
+            si escapada == 0:
+                cierre = i
+                romper
+        i = i + 1
     si cierre == -1:
         retornar ""
     retornar subcadena(valor_resto, 0, cierre)
@@ -1137,7 +1160,15 @@ funcion principal() -> entero:
     let uri_actual = ""
     mientras ejecutando == 1:
         let content_length = leer_cabecera()
-        si content_length <= 0:
+        si content_length < 0:
+            // cumple Manual 8 §1.2: Content-Length negativo/inválido -> -32600.
+            enviar_error_sin_id(-32600, "Invalid Content-Length")
+            romper
+        si content_length > 1048576:
+            // cumple Manual 8 §1.2: tope 1 MB, no DoS por cabecera gigante.
+            enviar_error_sin_id(-32600, "Content-Length too large")
+            romper
+        si content_length == 0:
             romper
 
         let body = leer_mensaje(content_length)
@@ -1214,9 +1245,19 @@ funcion principal() -> entero:
                     si value_end > value_start:
                         method_name = subcadena(body, value_start, value_end - value_start)
 
+        // cumple Manual 8 1.2: un cuerpo sin objeto JSON no llega al parser
+        // (el parser asume objeto y crasheaba con texto arbitrario).
+        si indice_de(body, "{") < 0:
+            enviar_error_sin_id(-32700, "Parse error")
+            siguiente
+
         // cumple Manual 8 1.2: parse JSON (frees body)
 
         let msg = desde_texto(body)
+        si msg.tipo < 0:
+            // cumple Manual 8 §1.2: cuerpo no JSON -> -32700 sin crashear.
+            enviar_error_sin_id(-32700, "Parse error")
+            siguiente
         let params_nodo = obtener_campo(msg, "params")
         let params_str = _syn_strcpy(_json_a_texto(params_nodo))
 
@@ -1233,8 +1274,13 @@ funcion principal() -> entero:
                 sino:
                     si cmp_texto(method_name, "textDocument/didOpen") == 0:
                         uri_actual = _syn_strcpy(extraer_uri(params_str))
-                        lsp_doc_store(extraer_texto_doc(params_str))
-                        let diag = "{\"uri\":" + json_string(uri_actual) + ",\"diagnostics\":[]}"
+                        let doc_abierto = extraer_texto_doc(params_str)
+                        lsp_doc_store(doc_abierto)
+                        // cumple Manual 8 §1.4: didOpen sin #lang reporta ERR_LANG_MISSING.
+                        let diags = ""
+                        si indice_de(doc_abierto, "#lang:") < 0:
+                            diags = "[{\"range\":{\"start\":{\"line\":0,\"character\":0},\"end\":{\"line\":0,\"character\":0}},\"severity\":1,\"source\":\"synapse\",\"code\":\"ERR_LANG_MISSING\",\"message\":\"Falta #lang al inicio del archivo\"}]"
+                        let diag = "{\"uri\":" + json_string(uri_actual) + ",\"diagnostics\":" + diags + "}"
                         enviar_respuesta(construir_notificacion("textDocument/publishDiagnostics", diag))
                     sino:
                         si cmp_texto(method_name, "textDocument/didChange") == 0:
@@ -1292,6 +1338,11 @@ funcion principal() -> entero:
                                                                             sino:
                                                                                 si cmp_texto(method_name, "synapse/aiFix") == 0:
                                                                                     handle_ai_fix(id_val, params_str)
+                                                                                sino:
+                                                                                    // cumple Manual 8 §1.2: JSON-RPC 2.0 exige -32601 para
+                                                                                    // cualquier método no despachado con id.
+                                                                                    si id_val >= 0:
+                                                                                        handle_unknown(id_val)
 
         liberar_nodo(msg)
 

@@ -308,9 +308,9 @@ externo funcion _syn_qt_estimar_tamano_modelo(params_m: entero, formato: entero)
 // argmax: retorna el índice del valor máximo en un tensor de logits
 // Equivalente a: argmax(logits) -> token_id
 funcion argmax(logits: tensor) -> entero:
-    // cumple Manual 2 §5.1: tensor no vacío
+    // cumple Manual 2 §5.1: tensor no vacío (columnas del tensor)
     requiere:
-        longitud(logits) > 0
+        logits.columnas > 0
     garantiza:
         _resultado_ >= 0
     inseguro:
@@ -328,7 +328,7 @@ funcion argmax(logits: tensor) -> entero:
 funcion muestra_logits(logits: tensor, n: entero) -> nulo:
     // cumple Manual 2 §5.1: tensor no vacío, n positivo
     requiere:
-        longitud(logits) > 0
+        logits.columnas > 0
     requiere:
         n > 0
     garantiza:

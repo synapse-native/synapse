@@ -45,7 +45,7 @@ funcion _act_sep() -> texto:
     requiere:
         1 == 1
     garantiza:
-    _resultado_ == "/" o _resultado_ == "\\"
+        _resultado_ == "/" o _resultado_ == "\\"
     si _syn_texto_indice_de(_syn_texto_minusculas(_syn_actualizador_asset()), "win") >= 0:
         retornar "\\"
     retornar "/"
@@ -129,7 +129,7 @@ funcion _act_version_actual() -> texto:
     requiere:
         1 == 1
     garantiza:
-    longitud(_resultado_) > 0
+        longitud(_resultado_) > 0
     exe = _syn_actualizador_exe()
     candidatas = exe
     si longitud(exe) > 0:

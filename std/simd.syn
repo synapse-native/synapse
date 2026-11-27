@@ -57,9 +57,9 @@ funcion simd_multiplicar_matrices(a: tensor, b: tensor) -> tensor:
         1 == 1
     // cumple Manual 2 §5.1: tensores no vacíos y compatibles
     requiere:
-        longitud(a) > 0
+        a.columnas > 0
     requiere:
-        longitud(b) > 0
+        b.columnas > 0
     retornar _syn_simd_multiplicar_matrices(a, b)
 
 funcion simd_rmsnorm(salida: tensor, entrada: tensor, peso_normalizacion: tensor, epsilon: decimal) -> nulo:
@@ -70,11 +70,11 @@ funcion simd_rmsnorm(salida: tensor, entrada: tensor, peso_normalizacion: tensor
         1 == 1
     // cumple Manual 2 §5.1: tensores no vacíos
     requiere:
-        longitud(salida) > 0
+        salida.columnas > 0
     requiere:
-        longitud(entrada) > 0
+        entrada.columnas > 0
     requiere:
-        longitud(peso_normalizacion) > 0
+        peso_normalizacion.columnas > 0
     garantiza:
         1 == 1
     _syn_simd_rmsnorm(salida, entrada, peso_normalizacion, epsilon)
@@ -88,9 +88,9 @@ funcion simd_silu(salida: tensor, entrada: tensor) -> nulo:
         1 == 1
     // cumple Manual 2 §5.1: tensores no vacíos
     requiere:
-        longitud(salida) > 0
+        salida.columnas > 0
     requiere:
-        longitud(entrada) > 0
+        entrada.columnas > 0
     garantiza:
         1 == 1
     _syn_simd_silu(salida, entrada)
@@ -104,7 +104,7 @@ funcion simd_softmax_escalado(tensor: tensor, factor_escala: decimal) -> nulo:
         1 == 1
     // cumple Manual 2 §5.1: tensor no vacío
     requiere:
-        longitud(tensor) > 0
+        tensor.columnas > 0
     garantiza:
         1 == 1
     _syn_simd_softmax_escalado(tensor, factor_escala)
@@ -118,7 +118,7 @@ funcion simd_llenar_tensor_constante(t: tensor, valor: decimal) -> nulo:
         1 == 1
     // cumple Manual 2 §5.1: tensor no vacío
     requiere:
-        longitud(t) > 0
+        t.columnas > 0
     garantiza:
         1 == 1
     _syn_simd_llenar_tensor_constante(t, valor)
@@ -132,11 +132,11 @@ funcion simd_multiplicar_matrices_transpuesta_b(a: tensor, b: tensor, salida: te
         1 == 1
     // cumple Manual 2 §5.1: tensores no vacíos
     requiere:
-        longitud(a) > 0
+        a.columnas > 0
     requiere:
-        longitud(b) > 0
+        b.columnas > 0
     requiere:
-        longitud(salida) > 0
+        salida.columnas > 0
     garantiza:
         1 == 1
     _syn_simd_multiplicar_matrices_transpuesta_b(a, b, salida)
