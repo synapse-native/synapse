@@ -236,6 +236,10 @@ gates → commit → docs post-commit) y cita Manual X §Y en cada archivo tocad
   S2 por defecto y S1 sólo con `SYNAPSE_COMPILADOR=S1`. Oráculo
   `tests/auditoria/test_r291_compilador_canonico.py` 3/3. Falta migrar los tests
   que todavía invocan `main.py`; la deuda no se cierra con esta rebanada.
+  **Progreso 2026-11-27 (ME `r291b_harness_ratchet`):** `verificar_harness_s2.py`
+  congela los 89 tests que aún usan S1 en `harness_s1_baseline.txt` y falla si
+  aparece uno nuevo; el job `suite-ratchet` de CI lo ejecuta. Oráculo
+  `test_r291b_harness_ratchet.py` 4/4. La migración efectiva sigue pendiente.
 - **H-R252-1 (RETIRADO 2026-11-19: FALSO POSITIVO DE MEDICIÓN), texto original conservado como registro:**
   Medido con la cadena real (`build.py --skip-test`, rc=0), el sello PASA:
   etapa 2 y etapa 3 son ambas salidas del emisor nativo y valen
