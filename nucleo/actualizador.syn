@@ -85,7 +85,7 @@ funcion _act_normalizar_version(v: texto) -> texto:
     requiere:
         1 == 1
     garantiza:
-    longitud(_resultado_) >= 0
+        longitud(_resultado_) >= 0
     t = _syn_texto_recortar(v)
     si longitud(t) > 0 y (subcadena(t, 0, 1) == "v" o subcadena(t, 0, 1) == "V"):
         t = subcadena(t, 1, longitud(t) - 1)

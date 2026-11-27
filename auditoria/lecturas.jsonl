@@ -1080,3 +1080,4 @@
 {"fecha": "2026-11-27", "archivos": ["std/atp_engine.syn", "std/net.syn"], "cita": "Manual 2 §5.1", "puntos": "requiere garantiza booleanas evalua contratos"}
 {"fecha": "2026-11-27", "archivos": ["std/dist_orchestrator.syn", "std/federated.syn", "std/modelo.syn", "std/proof_bridge.syn", "std/surface_code.syn", "std/tensor.syn"], "cita": "Manual 2 §5.1", "puntos": "requiere garantiza booleanas evalua contratos"}
 {"fecha": "2026-11-27", "archivos": ["std/quantum.syn"], "cita": "Manual 9 §6", "puntos": "bootstrap verificacion produccion hardening"}
+{"fecha": "2026-11-27", "archivos": ["syquex/arena.syq"], "cita": "Manual 3 §5", "puntos": "arenas por ambito bump allocator"}

@@ -1,7 +1,7 @@
 # Expediente de alineación r332_arenas_ambito
 
 base: HEAD  # commit sobre el que se leyó el manual
-cambio_hash: ba0bd9cb95063f5b
+cambio_hash: 41ebaf0cb584f493
 
 > Una ancla por requisito. `estado:` CUMPLE | DESVIACION.
 > CUMPLE exige `evidencia: archivo:linea` con el comentario
