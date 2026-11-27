@@ -1067,3 +1067,16 @@
 {"fecha": "2026-11-26", "archivos": ["validate_synapse_rag.c"], "cita": "Manual 1 §1.1", "puntos": "Synapse es el lenguaje nativo compilado; el validador RAG es herramienta de soporte del repositorio"}
 {"fecha": "2026-11-26", "archivos": ["librerias/embedded_libs.h", "opensyn/architect_det.syn", "std/texto.syn"], "cita": "Manual 9 §6.2", "puntos": "suite completa en cada target; artefactos y enlaces portables; API std.texto con contratos"}
 {"fecha": "2026-11-26", "archivos": ["nucleo/generador/emision_c.syn", "nucleo/generador/nodos_flujo.syn", "nucleo/generador/orquestador.syn", "nucleo/generator.syn"], "cita": "Manual 2 §5.1", "puntos": "requiere se evalua antes de la primera instruccion y garantiza antes de cada retornar con _resultado_ y expresiones booleanas"}
+{"fecha": "2026-11-27", "archivos": ["std/federated.syn", "std/modelo.syn", "std/net.syn", "std/proof_bridge.syn", "std/quantum.syn", "std/surface_code.syn", "std/tensor.syn"], "cita": "Manual 2 §5.1", "puntos": "contratos requiere/garantiza en funciones publicas"}
+{"fecha": "2026-11-27", "archivos": ["nucleo/actualizador.syn"], "cita": "Manual 9 §3.1", "puntos": "actualizador de release y verificacion de version"}
+{"fecha": "2026-11-27", "archivos": ["nucleo/analizador_semantico.syn"], "cita": "Manual 2 §8", "puntos": "analisis semantico pasadas y contratos"}
+{"fecha": "2026-11-27", "archivos": ["nucleo/parser.syn"], "cita": "Manual 2 §2", "puntos": "gramatica y contratos de parser"}
+{"fecha": "2026-11-27", "archivos": ["std/ai.syn"], "cita": "Manual 7 §2.1", "puntos": "contratos de inferencia de modelos"}
+{"fecha": "2026-11-27", "archivos": ["nucleo/cache.syn"], "cita": "Manual 2 §5.1", "puntos": "requiere garantiza booleanas evalua contratos"}
+{"fecha": "2026-11-27", "archivos": ["nucleo/generador/escaneo.syn", "nucleo/generador/monomorfizacion.syn"], "cita": "Manual 2 §5.1", "puntos": "requiere garantiza booleanas evalua contratos"}
+{"fecha": "2026-11-27", "archivos": ["nucleo/generator_pgo.syn"], "cita": "Manual 2 §5.1", "puntos": "requiere garantiza booleanas evalua contratos"}
+{"fecha": "2026-11-27", "archivos": ["nucleo/lifetimes.syn"], "cita": "Manual 4 §4", "puntos": "ciclos debil arena componente"}
+{"fecha": "2026-11-27", "archivos": ["nucleo/parser_base.syn", "nucleo/parser_canales.syn", "nucleo/parser_declaraciones.syn", "nucleo/parser_expr.syn", "nucleo/parser_sentencias.syn", "nucleo/parser_stmt.syn"], "cita": "Manual 2 §5.1", "puntos": "requiere garantiza booleanas evalua contratos"}
+{"fecha": "2026-11-27", "archivos": ["std/atp_engine.syn", "std/net.syn"], "cita": "Manual 2 §5.1", "puntos": "requiere garantiza booleanas evalua contratos"}
+{"fecha": "2026-11-27", "archivos": ["std/dist_orchestrator.syn", "std/federated.syn", "std/modelo.syn", "std/proof_bridge.syn", "std/surface_code.syn", "std/tensor.syn"], "cita": "Manual 2 §5.1", "puntos": "requiere garantiza booleanas evalua contratos"}
+{"fecha": "2026-11-27", "archivos": ["std/quantum.syn"], "cita": "Manual 9 §6", "puntos": "bootstrap verificacion produccion hardening"}

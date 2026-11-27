@@ -1,0 +1,36 @@
+{
+ "cambio_hash": "1ebfa6d8e498abd4",
+ "expediente": "docs/alineacion/r331_contratos_resto.md",
+ "fecha": "2026-11-27",
+ "archivos": [
+  "nucleo/actualizador.syn",
+  "nucleo/analizador_semantico.syn",
+  "nucleo/cache.syn",
+  "nucleo/generador/escaneo.syn",
+  "nucleo/generador/monomorfizacion.syn",
+  "nucleo/generator_pgo.syn",
+  "nucleo/lifetimes.syn",
+  "nucleo/parser.syn",
+  "nucleo/parser_base.syn",
+  "nucleo/parser_canales.syn",
+  "nucleo/parser_declaraciones.syn",
+  "nucleo/parser_expr.syn",
+  "nucleo/parser_sentencias.syn",
+  "nucleo/parser_stmt.syn",
+  "std/ai.syn",
+  "std/atp_engine.syn",
+  "std/dist_orchestrator.syn",
+  "std/federated.syn",
+  "std/modelo.syn",
+  "std/net.syn",
+  "std/proof_bridge.syn",
+  "std/quantum.syn",
+  "std/surface_code.syn",
+  "std/tensor.syn"
+ ],
+ "oraculos": {
+  "auditoria/verificar_contratos.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}
