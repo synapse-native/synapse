@@ -9,7 +9,7 @@
       "Tool: synapse-sbom-2.0",
       "Organization: Synapse Project"
     ],
-    "created": "2026-11-27T19:48:54Z"
+    "created": "2026-11-27T19:58:44Z"
   },
   "packages": [
     {
@@ -20,12 +20,12 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "988eab28abb56756266138c2bceac06065ba2c27"
+        "packageVerificationCodeValue": "5890f2e270c59bfad49abf814564ad062c98210c"
       },
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "33a6db759951d30f209ab5953e27fd7a4aade7c1a4a4dd947f769a546a383312"
+          "checksumValue": "9b3179cbf6fefcda14c2ef3d300d8888d89bfa0321e94302b2311bb4ce347d7d"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -10206,14 +10206,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "03b217b22800a0f71ba9e039e7c13d4deba061f7fbe007b5b2b0d6781f4ee2ba"
+          "checksumValue": "3c520cb07ff8a8e71f3430a48c54ccdaeab145d3f6d0fcd3b488bc9865d5e12b"
         }
       ],
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
-      "size": 522255
+      "size": 523598
     },
     {
       "SPDXID": "SPDXRef-FILE-536",
@@ -53721,7 +53721,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "03b217b22800a0f71ba9e039e7c13d4deba061f7fbe007b5b2b0d6781f4ee2ba"
+          "checksumValue": "3c520cb07ff8a8e71f3430a48c54ccdaeab145d3f6d0fcd3b488bc9865d5e12b"
         }
       ]
     },
