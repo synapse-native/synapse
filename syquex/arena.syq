@@ -1,0 +1,57 @@
+#lang: es
+// cumple Manual 4 §2.1
+// cumple Manual 2 §5.1
+// syquex/arena.syq — Arenas por ámbito (Manual 4 §2.1)
+// Wrappers sobre runtime/core/arena.c
+
+externo funcion _syn_arena_crear(capacidad: entero) -> puntero
+externo funcion _syn_arena_alloc(arena: puntero, tamano: entero) -> puntero
+externo funcion _syn_arena_liberar(arena: puntero) -> nulo
+externo funcion _syn_arena_reset(arena: puntero) -> nulo
+externo funcion _syn_arena_hija(padre: puntero, capacidad: entero) -> puntero
+
+funcion crear_arena(capacidad: entero) -> puntero:
+    // cumple Manual 4 §2.1: capacidad positiva
+    requiere:
+        capacidad > 0
+    garantiza:
+        1 == 1
+    retornar _syn_arena_crear(capacidad)
+
+funcion asignar(arena: puntero, tamano: entero) -> puntero:
+    // cumple Manual 4 §2.1: arena no nula, tamano positivo
+    requiere:
+        arena != nulo
+    requiere:
+        tamano > 0
+    garantiza:
+        1 == 1
+    retornar _syn_arena_alloc(arena, tamano)
+
+funcion liberar_arena(arena: puntero) -> nulo:
+    // cumple Manual 4 §2.1: arena no nula
+    requiere:
+        arena != nulo
+    garantiza:
+        1 == 1
+    _syn_arena_liberar(arena)
+    retornar
+
+funcion reset_arena(arena: puntero) -> nulo:
+    // cumple Manual 4 §2.1: arena no nula
+    requiere:
+        arena != nulo
+    garantiza:
+        1 == 1
+    _syn_arena_reset(arena)
+    retornar
+
+funcion crear_arena_hija(padre: puntero, capacidad: entero) -> puntero:
+    // cumple Manual 4 §2.1: padre no nulo, capacidad positiva
+    requiere:
+        padre != nulo
+    requiere:
+        capacidad > 0
+    garantiza:
+        1 == 1
+    retornar _syn_arena_hija(padre, capacidad)

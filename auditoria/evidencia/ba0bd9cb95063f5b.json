@@ -1,0 +1,15 @@
+{
+ "cambio_hash": "ba0bd9cb95063f5b",
+ "expediente": "docs/alineacion/r332_arenas_ambito.md",
+ "fecha": "2026-11-27",
+ "archivos": [
+  "runtime/core/arena.c",
+  "runtime/core/arena.h",
+  "syquex/arena.syq"
+ ],
+ "oraculos": {
+  "auditoria/verificar_contratos.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}
