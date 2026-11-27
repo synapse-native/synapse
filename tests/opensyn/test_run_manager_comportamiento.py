@@ -1,14 +1,13 @@
 # -*- coding: utf-8 -*-
 """Comportamiento E2E de opensyn/run_manager.syn (Manual 7 §4.3).
 
-Compila un driver real con `python main.py` y lo ejecuta con
+Compila un driver real con el compilador canónico S2 (r291) y lo ejecuta con
 `OPENSYN_RUNS_DIR` apuntando a un directorio aislado. Verifica reanudacion
 desde el ultimo checkpoint, timeout absoluto y agotamiento de intentos.
 No se modifica ningun test existente.
 """
 import json
 import os
-import sys
 import subprocess
 
 import pytest
@@ -16,8 +15,6 @@ import pytest
 pytestmark = pytest.mark.integration
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PYTHON = sys.executable
-MAIN = os.path.join(RAIZ, "main.py")
 
 DRIVER = '''#lang: es
 importar std.io
@@ -69,7 +66,7 @@ funcion principal() -> entero:
 '''
 
 
-def _compilar_y_ejecutar(tmp_path):
+def _compilar_y_ejecutar(tmp_path, compilador):
     runs_dir = tmp_path / "runs"
     home_dir = tmp_path / "home"
     runs_dir.mkdir()
@@ -79,7 +76,7 @@ def _compilar_y_ejecutar(tmp_path):
     fuente.write_text(DRIVER, encoding="utf-8")
 
     compilacion = subprocess.run(
-        [PYTHON, "main.py", str(fuente), "-o", str(exe)],
+        [*compilador, str(fuente), "-o", str(exe)],
         cwd=RAIZ,
         capture_output=True,
         text=True,
@@ -119,8 +116,8 @@ def _campos(salida):
     return campos
 
 
-def test_run_manager_reanuda_y_controla_limites(tmp_path):
-    salida, runs_dir = _compilar_y_ejecutar(tmp_path)
+def test_run_manager_reanuda_y_controla_limites(tmp_path, compilador_canonico):
+    salida, runs_dir = _compilar_y_ejecutar(tmp_path, compilador_canonico)
     campos = _campos(salida)
 
     assert campos.get("IDLEN") not in (None, "0"), salida

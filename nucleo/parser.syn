@@ -85,6 +85,28 @@ funcion parsear_bloque_contrato(est: ParserEst) -> entero:
         1 == 1
     garantiza:
         _resultado_ >= -1
+    // r291c (H-PARIDAD-S1-S2): contrato en línea (`requiere: longitud(x) > 0`).
+    // cumple Manual 2 §2: la forma en línea es parte de la gramática de contratos.
+    // cumple Manual 2 §5.1: el contrato se registra para evaluarse como cláusula.
+    // S1 lo acepta; el parser nativo sólo leía la forma NEWLINE+INDENTAR y
+    // dejaba la expresión como sentencia del cuerpo, emitiendo contratos sin
+    // assert_contrato.
+    si token_mirar(est) != T_NUEVALINEA y token_mirar(est) != T_INDENTAR:
+        mientras token_mirar(est) != T_NUEVALINEA y token_mirar(est) != T_DESINDENTAR y token_mirar(est) != T_FIN:
+            expr = parsear_expresion(est)
+            si expr == 0:
+                romper
+            si est.contr_primera_temp == 0:
+                est.contr_primera_temp = expr
+                est.contr_ultima_temp = expr
+            sino:
+                inseguro:
+                    asm("est->nodos[est->contr_ultima_temp].hermano = expr")
+                est.contr_ultima_temp = expr
+            est.contr_cuenta_temp = est.contr_cuenta_temp + 1
+        si token_mirar(est) == T_NUEVALINEA:
+            token_avanzar(est)
+        retornar 1
     r2 = 1
     expr = 0
     mientras r2 == 1:

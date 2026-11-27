@@ -2,7 +2,6 @@
 """Comportamiento E2E de sesiones reanudables + deshacer (ME r254)."""
 import json
 import os
-import sys
 import subprocess
 
 import pytest
@@ -10,8 +9,6 @@ import pytest
 pytestmark = pytest.mark.integration
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PYTHON = sys.executable
-MAIN = os.path.join(RAIZ, "main.py")
 
 DRIVER = '''#lang: es
 importar std.io
@@ -47,7 +44,7 @@ funcion principal() -> entero:
 '''
 
 
-def _compilar_y_ejecutar(tmp_path):
+def _compilar_y_ejecutar(tmp_path, compilador):
     runs_dir = tmp_path / "runs"
     home_dir = tmp_path / "home"
     runs_dir.mkdir()
@@ -57,7 +54,7 @@ def _compilar_y_ejecutar(tmp_path):
     fuente.write_text(DRIVER, encoding="utf-8")
 
     compilacion = subprocess.run(
-        [PYTHON, "main.py", str(fuente), "-o", str(exe)],
+        [*compilador, str(fuente), "-o", str(exe)],
         cwd=RAIZ,
         capture_output=True,
         text=True,
@@ -97,8 +94,8 @@ def _campos(salida):
     return campos
 
 
-def test_sesiones_undo_deshecha_pasos(tmp_path):
-    salida = _compilar_y_ejecutar(tmp_path)
+def test_sesiones_undo_deshecha_pasos(tmp_path, compilador_canonico):
+    salida = _compilar_y_ejecutar(tmp_path, compilador_canonico)
     campos = _campos(salida)
     assert campos.get("ANTES") == "2", salida
     assert campos.get("RC") == "0", salida

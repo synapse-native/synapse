@@ -240,6 +240,11 @@ gates → commit → docs post-commit) y cita Manual X §Y en cada archivo tocad
   congela los 89 tests que aún usan S1 en `harness_s1_baseline.txt` y falla si
   aparece uno nuevo; el job `suite-ratchet` de CI lo ejecuta. Oráculo
   `test_r291b_harness_ratchet.py` 4/4. La migración efectiva sigue pendiente.
+  **Progreso 2026-11-27 (ME `r291c_contratos_inline`):** primer lote migrado a
+  S2 (`test_run_manager_comportamiento.py`,
+  `test_sesiones_undo_comportamiento.py`). La migración destapó que el parser
+  nativo no aceptaba contratos en línea; corregido en `nucleo/parser.syn`.
+  Ambos tests pasan con S2; línea base del ratchet en 88.
 - **H-R252-1 (RETIRADO 2026-11-19: FALSO POSITIVO DE MEDICIÓN), texto original conservado como registro:**
   Medido con la cadena real (`build.py --skip-test`, rc=0), el sello PASA:
   etapa 2 y etapa 3 son ambas salidas del emisor nativo y valen

@@ -1,0 +1,13 @@
+{
+ "cambio_hash": "5456b96eb320d30e",
+ "expediente": "docs/alineacion/r291c_contratos_inline.md",
+ "fecha": "2026-11-27",
+ "archivos": [
+  "nucleo/parser.syn"
+ ],
+ "oraculos": {
+  "tests/opensyn/test_run_manager_comportamiento.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}
