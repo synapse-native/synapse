@@ -169,7 +169,7 @@ jobs:
         run: |
           set -e
           chmod +x "instaladores/dist/distribucion/${{ matrix.binario }}" || true
-          python scripts/verificar_release_limpio.py --dist instaladores/dist/distribucion --binario "${{ matrix.binario }}" --json "docs/reportes/release_${{ matrix.plataforma }}.json" | tee smoke.txt
+          python scripts/verificar_release_limpio.py --dist instaladores/dist/distribucion --binario "${{ matrix.binario }}" --plataforma "${{ matrix.plataforma }}" --json "docs/reportes/release_${{ matrix.plataforma }}.json" | tee smoke.txt
           grep -q '^PASS: release limpio' smoke.txt
 
       - name: Upload smoke evidence

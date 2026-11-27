@@ -186,7 +186,15 @@ gates → commit → docs post-commit) y cita Manual X §Y en cada archivo tocad
   `release_matrix` 4/4 success (Linux x64/ARM64, macOS, Windows); los smokes
   esperan al runner macOS (en cola). El smoke de ARM del run anterior falló por
   ruta relativa y quedó corregido en `c8af8f4`.
-- **H-R277-1 (ABIERTO 2026-11-20, MEDIO — deuda medida):** la primera medición
+  **Progreso 2026-11-27:** run `45928455891` sobre `ef0cd3f`: matriz 4/4 y
+  `smoke_release_limpio` 4/4 success; Linux x64/ARM64 y Windows publicaron
+  `PASS ... smoke: OK`. El smoke de macOS decía `no-ejecutable` por
+  autodetección de host (`darwin_x64` en runner arm64) y el job pasaba igual:
+  el workflow no pasaba `--plataforma`. ME `r337_smoke_plataforma`: el gate
+  recibe la plataforma de la matriz y la regresión
+  `test_r337_release_plataforma.py` prohíbe el salto silencioso. Queda pendiente
+  el run posterior al fix que certifique macOS y la VM Windows limpia.
+- **H-R277-1 (CERRADO 2026-11-27, MEDIO — deuda medida):** la primera medición
   de contratos del ME `r277_contracts_audit` (commit `3eff2fa`) cuenta **600
   funciones públicas sin `requiere` + `garantiza`** en 68 archivos (de 1.161
   auditadas; 561 declaraciones `externo` exentas), de las que `nucleo/generator.syn`
@@ -207,6 +215,10 @@ gates → commit → docs post-commit) y cita Manual X §Y en cada archivo tocad
   `parser_sentencias.syn` (10), `std/modelo.syn` (7) y
   `parser_expr.syn`/`lifetimes.syn`/`generator_pgo.syn` (7 cada uno). El
   baseline sigue siendo el criterio: `--estricto` exige vaciarlo.
+  **Cierre 2026-11-27:** `python auditoria/verificar_contratos.py --estricto`
+  devuelve `561 funciones públicas auditadas, 0 deuda en baseline (0 nuevas),
+  561 FFI exentas`. La quema por bloques r294–r309 y los cierres r330/r331
+  vaciaron el baseline; el ratchet queda como prevención de deuda nueva.
 - **H-PARIDAD-S1-S2 (ABIERTO 2026-11-21, ALTO — divergencia dual de compiladores):**
   Actualmente coexisten dos implementaciones del compilador: S1 en Python
   (`compilador/*.py`) y S2 nativo en Synapse (`nucleo/*.syn`), con 89 tests
