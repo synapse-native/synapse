@@ -1,20 +1,101 @@
 {
-  "generado": "2026-11-25",
+  "generado": "2026-11-27",
   "medido": {
+    "auditoria": {
+      "duracion_s": 1281.67,
+      "errors": 0,
+      "failed": 17,
+      "passed": 401,
+      "rc": 1,
+      "resumen": "17 failed, 401 passed, 19 skipped in 1280.66s (0:21:20)",
+      "skipped": 19
+    },
     "e2e": {
-      "duracion_s": 271.98,
+      "duracion_s": 5.22,
+      "errors": 0,
+      "failed": 7,
+      "passed": 1,
+      "rc": 1,
+      "resumen": "7 failed, 1 passed in 4.79s",
+      "skipped": 0
+    },
+    "fuzz": {
+      "duracion_s": 377.36,
+      "errors": 0,
+      "failed": 1,
+      "passed": 51,
+      "rc": 1,
+      "resumen": "1 failed, 51 passed, 8 skipped, 113 warnings in 376.93s (0:06:16)",
+      "skipped": 8
+    },
+    "integration": {
+      "duracion_s": 4164.86,
+      "errors": 0,
+      "failed": 50,
+      "passed": 1557,
+      "rc": 1,
+      "resumen": "50 failed, 1557 passed, 72 skipped in 4164.39s (1:09:24)",
+      "skipped": 72
+    },
+    "nucleo": {
+      "duracion_s": 121.08,
       "errors": 0,
       "failed": 0,
-      "passed": 8,
+      "passed": 30,
       "rc": 0,
-      "resumen": "8 passed in 270.75s (0:04:30)",
+      "resumen": "30 passed in 120.63s (0:02:00)",
       "skipped": 0
+    },
+    "opensyn": {
+      "duracion_s": 28.23,
+      "errors": 0,
+      "failed": 3,
+      "passed": 134,
+      "rc": 1,
+      "resumen": "3 failed, 134 passed, 1 skipped in 27.77s",
+      "skipped": 1
+    },
+    "security": {
+      "duracion_s": 6.05,
+      "errors": 0,
+      "failed": 0,
+      "passed": 59,
+      "rc": 0,
+      "resumen": "59 passed in 5.62s",
+      "skipped": 0
+    },
+    "stress": {
+      "duracion_s": 3.19,
+      "errors": 0,
+      "failed": 0,
+      "passed": 1,
+      "rc": 0,
+      "resumen": "1 passed in 2.76s",
+      "skipped": 0
+    },
+    "syquex": {
+      "duracion_s": 18.19,
+      "errors": 0,
+      "failed": 0,
+      "passed": 281,
+      "rc": 0,
+      "resumen": "281 passed, 1 skipped, 2 warnings in 17.76s",
+      "skipped": 1
+    },
+    "unit": {
+      "duracion_s": 151.7,
+      "errors": 0,
+      "failed": 0,
+      "passed": 512,
+      "rc": 0,
+      "resumen": "512 passed, 5 skipped in 151.18s (0:02:31)",
+      "skipped": 5
     }
   },
   "plataforma": "win32",
   "suites": {
     "auditoria": {
-      "recogidos": 421,
+      "recogidos": 441,
       "skips_declarados": 22
     },
     "e2e": {

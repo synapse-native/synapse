@@ -228,11 +228,17 @@ def comparar_composicion(actual: dict, baseline: dict,
 
 
 def comparar_medicion(medido: dict, baseline: dict) -> list[str]:
-    """Brechas de la corrida cronometrada contra la línea base medida."""
+    """Brechas de la corrida cronometrada contra la línea base medida.
+
+    cumple Manual 9 §6.2: si una suite medida no tiene entrada en la línea base,
+    `--comparar` falla en vez de omitirla; una comparación vacua no es evidencia.
+    """
     brechas: list[str] = []
     for suite, datos in medido.items():
         antes = baseline.get("medido", {}).get(suite)
         if not antes:
+            brechas.append(f"{suite}: sin línea base medida (ejecutá "
+                           f"--medir --guardar-medido antes de --comparar)")
             continue
         for campo in ("passed", "skipped", "failed"):
             if datos[campo] != antes.get(campo):
@@ -311,13 +317,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[medido] {suite}: {medido[suite]['resumen']} "
                   f"({medido[suite]['duracion_s']}s)")
         if args.guardar_medido:
-            datos = {"generado": baseline.get("generado", time.strftime("%Y-%m-%d")),
-                     "suites": baseline.get("suites", {}),
+            # cumple Manual 9 §6.2: la composición también se actualiza; antes
+            # se conservaba la vieja y el `--comparar` posterior medía contra
+            # recuentos obsoletos.
+            datos = {"generado": time.strftime("%Y-%m-%d"),
+                     "plataforma": sys.platform,
+                     "suites": {s: {"recogidos": actual["recogidos"][s],
+                                    "skips_declarados": actual["skips"][s]}
+                                for s in SUITES},
                      "medido": {**baseline.get("medido", {}), **medido}}
-            if not datos["suites"]:
-                datos["suites"] = {s: {"recogidos": actual["recogidos"][s],
-                                       "skips_declarados": actual["skips"][s]}
-                                   for s in SUITES}
             escribir_baseline(datos, destino_baseline)
             baseline = leer_baseline(destino_baseline)
 
