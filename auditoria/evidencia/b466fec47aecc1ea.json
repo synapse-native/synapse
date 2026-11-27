@@ -1,0 +1,16 @@
+{
+ "cambio_hash": "b466fec47aecc1ea",
+ "expediente": "docs/alineacion/r336_adt_retorno_cero.md",
+ "fecha": "2026-11-27",
+ "archivos": [
+  "compilador/generator/emit_declarations.py",
+  "nucleo/generador/nodos_flujo.syn",
+  "nucleo/generator.syn",
+  "nucleo/principal.syn"
+ ],
+ "oraculos": {
+  "tests/integration/test_fase2_nativa_hm.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}

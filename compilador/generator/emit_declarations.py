@@ -853,7 +853,14 @@ def visitar_retornar(ctx: GeneratorContext, nodo: SentenciaRetornar):
             ctx.write_line(f"return {temp};")
     else:
         ctx.emit_all_destructors(exclude_var=excl)
-        ctx.write_line("return;")
+        # cumple Manual 2 §5.1: un `retornar` sin expresión en función no-void
+        # devuelve el valor cero del tipo declarado (antes emitía `return;`,
+        # que GCC rechaza con -Wreturn-mismatch).
+        ret_tipo_c = ctx.traducir_tipo_c(ctx._current_func_return_type)
+        if ret_tipo_c in ("", "void"):
+            ctx.write_line("return;")
+        else:
+            ctx.write_line(f"return ({ret_tipo_c}){{0}};")
 
 
 # cumple Manual 6 §3.1 y Manual 2 §4.1 (R182c): `lanzar` passa el canal

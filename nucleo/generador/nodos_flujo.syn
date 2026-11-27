@@ -412,12 +412,18 @@ funcion gen_visitar_retornar(est: GeneradorCEst, stmt: puntero) -> nulo:
         asm("      }")
         asm("    }")
         asm("    if (_rt->expr) { gen_emitir_str(est, \"    return _resultado_;\"); }")
-        asm("    else { gen_emitir_str(est, \"    return;\"); }")
+        // cumple Manual 2 §5.1: un `retornar` sin expresion en funcion no-void
+        // devuelve el valor cero del tipo C declarado (antes emitia `return;`
+        // y GCC rechazaba el C generado con -Wreturn-mismatch).
+        asm("    else if (strcmp(_G_fn_ret_tipo_c, \"void\") == 0) { gen_emitir_str(est, \"    return;\"); }")
+        asm("    else { char _zr[256]; snprintf(_zr, 256, \"    return (%s){0};\", _G_fn_ret_tipo_c); gen_emitir_str(est, _zr); }")
         asm("    return;")
         asm("}")
-        asm("strcat(_buf, \"    return \");")
-        asm("strcat(_buf, _buf2);")
-        asm("strcat(_buf, \";\");")
+        // cumple Manual 2 §5.1: sin garantizas, un retorno con expresion se
+        // emite como antes; sin expresion en funcion no-void, valor cero.
+        asm("if (_rt->expr) { strcat(_buf, \"    return \"); strcat(_buf, _buf2); strcat(_buf, \";\"); }")
+        asm("else if (strcmp(_G_fn_ret_tipo_c, \"void\") == 0) { strcpy(_buf, \"    return;\"); }")
+        asm("else { snprintf(_buf, 4096, \"    return (%s){0};\", _G_fn_ret_tipo_c); }")
         asm("gen_emitir_str(est, _buf);")
 
 // ----------------------------------------------------------
