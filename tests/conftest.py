@@ -437,6 +437,33 @@ def pytest_configure(config):
     _construir_objetos_runtime()
 
 
+def resolver_compilador_canonico():
+    """Resuelve el compilador canónico del harness (r291).
+
+    Por defecto usa S2 (`dist/bin/synapse.exe` o `synapse.exe`). Con
+    `SYNAPSE_COMPILADOR=S1` devuelve `main.py` para pruebas comparativas.
+    Devuelve una lista de argumentos o `[]` si no hay binario nativo.
+    """
+    eleccion = os.environ.get("SYNAPSE_COMPILADOR", "S2").strip().upper()
+    if eleccion == "S1":
+        return [sys.executable, os.path.join(_project_root, "main.py")]
+    for relativo in (os.path.join("dist", "bin", "synapse.exe"),
+                     "synapse.exe", "synapse_stage2.exe"):
+        candidato = os.path.join(_project_root, relativo)
+        if os.path.isfile(candidato):
+            return [candidato]
+    return []
+
+
+@pytest.fixture(scope="session")
+def compilador_canonico():
+    """Comando canónico S2 (o S1 con `SYNAPSE_COMPILADOR=S1`)."""
+    comando = resolver_compilador_canonico()
+    if not comando:
+        pytest.skip("compilador nativo no disponible para el harness r291")
+    return comando
+
+
 @pytest.fixture(scope="session", autouse=True)
 def _auto_compilar_objetos_runtime():
     """Delega en _construir_objetos_runtime (idempotente por mtime).

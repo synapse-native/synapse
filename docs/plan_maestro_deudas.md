@@ -228,8 +228,14 @@ gates → commit → docs post-commit) y cita Manual X §Y en cada archivo tocad
   `r291_congelamiento_s1_harness_s2` (congelamiento de `compilador/` y fixture
   canónica de tests hacia `dist/bin/synapse.exe`), `r292_semilla_c_bootstrap_nativo`
   (emisión de `bootstrap/seed/synapse_stage0.c` para bootstrap nativo sin
-  Python) y `r293_jubilacion_s1_fuente_unica` (archivo de S1 a histórico y
-  consagración de S2 como única fuente viva de verdad).
+  Python) y  `r293_jubilacion_s1_fuente_unica` (archivo de S1 a histórico y consagración
+  de S2 como única fuente viva de verdad).
+  **Progreso 2026-11-27 (ME `r291`, primera rebanada):** `AGENTS.md` y
+  `GUIA_DE_GOBERNANZA.md` declaran S1 congelado; `tests/conftest.py` gana
+  `resolver_compilador_canonico()` y el fixture `compilador_canonico`, que usa
+  S2 por defecto y S1 sólo con `SYNAPSE_COMPILADOR=S1`. Oráculo
+  `tests/auditoria/test_r291_compilador_canonico.py` 3/3. Falta migrar los tests
+  que todavía invocan `main.py`; la deuda no se cierra con esta rebanada.
 - **H-R252-1 (RETIRADO 2026-11-19: FALSO POSITIVO DE MEDICIÓN), texto original conservado como registro:**
   Medido con la cadena real (`build.py --skip-test`, rc=0), el sello PASA:
   etapa 2 y etapa 3 son ambas salidas del emisor nativo y valen

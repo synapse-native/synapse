@@ -57,6 +57,11 @@ trabajando en este repositorio con opencode (Windows).
   `oraculo:`) y TODO archivo de producción modificado lleva un comentario
   `// cumple Manual X §Y` (grep-chequeable). El gate `auditoria/contrastar.py`
   es OBLIGATORIO (fase 4b) antes de integrar cuando hay `docs/plan_ME_<id>.md`.
+- **S1 (`compilador/*.py`) está CONGELADO (H-PARIDAD-S1-S2, r291):** no se
+  agregan sintaxis, operadores ni características nuevas; S2
+  (`nucleo/*.syn`) es la fuente viva. El harness resuelve S2 por defecto
+  (`compilador_canonico` en `tests/conftest.py`); S1 solo se usa para
+  comparación con `SYNAPSE_COMPILADOR=S1`.
 - Prohibido: `--no-verify`, force-push, saltarte fases del roadmap.
 - Si no puedes cumplir algo o hay ambigüedad real: DETENTE Y PREGUNTA al Arquitecto.
 

@@ -14,6 +14,10 @@
 6. **No se permiten arreglos ilegítimos, Hardcoding.** Toda reparación de código debe ser con código real y funcional.
 7. **Respeta el orden del roadmap.** No adelantes fases.
 8. **Cero dependencias no especificadas.** Solo Axon está autorizado.
+9. **S1 está congelado (r291, H-PARIDAD-S1-S2).** `compilador/*.py` no recibe
+   sintaxis, operadores ni características nuevas; S2 (`nucleo/*.syn`) es la
+   fuente viva. Los tests nuevos usan `compilador_canonico` (S2 por defecto) y
+   solo comparan contra S1 con `SYNAPSE_COMPILADOR=S1`.
 
 ## 📖 GATE DE LECTURA PREVIA (regla 1 mecanizada)
 
