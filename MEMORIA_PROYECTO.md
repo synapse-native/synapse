@@ -1709,6 +1709,14 @@ Próximo paso:      ME R181 — harness GCC (H-R176-1): reparar el comando gcc d
    - ❌ `system("\"ruta con espacios.exe\"")` → cmd interpreta `"ruta` como comando → rc=1 con "no se reconoce"
    - ✅ Duplicar comillas exteriores: `"\"\"exe\"\""` (workaround documentado de cmd /c)
 
+12. **Cierre de ME por relabeling, test acomodado y evidencia parcial (auditoría D-1, 2026-11-27)**
+   - ❌ Declarar cerrado un ME en un commit que solo agrega comentarios `cumple Manual`, corrige un test y actualiza docs/SBOM: la implementación funcional ya estaba en un commit anterior (`b61bb60`, r331) y el test había nacido fallando por espacios.
+   - ❌ Modificar el test para que coincida con el código sin aprobación registrada del Arquitecto (`647290f` tocó `tests/auditoria/test_d1_2b_scope_cleanup_kind.py`).
+   - ❌ Anclar weak/cleanup a `Manual 2 §5.1` (contratos) o `Manual 2 §8.2` (TVar), y citar `Manual 4 §5.2` solo en su primera frase; la sección que gobierna el cleanup es `Manual 4 §5.2` completa.
+   - ❌ Cerrar sin reporte post-commit, fila de bitácora, entrada en MEMORIA ni lectura registrada de las secciones citadas.
+   - ❌ Confiar en `cambio_hash`/`contrastar.py` con “Evaluando 1 requisitos” cuando el plan cita tres secciones: el gate pasa, pero no cubre el alcance declarado.
+   - ✅ El commit de cierre debe contener la implementación o declarar explícitamente que es solo compliance; el test no se toca para acomodar código; cada ancla cita la sección que gobierna el cambio; el cierre documental y la lectura previa son parte del ME.
+
 ---
 
 ## 📚 3. LECCIONES CLAVE
@@ -1740,6 +1748,9 @@ Próximo paso:      ME R181 — harness GCC (H-R176-1): reparar el comando gcc d
 - **`pytest --collect-only -q` = 0 errores** ANTES de cada commit
 - **Baseline `git stash`** antes de modificar (confirmar fallas preexistentes)
 - **Leer manual antes de tocar tests** → registrar lectura en `auditoria/registrar_lectura.py`
+- **Evidencia ≠ implementación:** `cambio_hash` y comentarios `cumple Manual` no prueban que el commit implementó el cambio; revisar `git diff <parent>..<commit>` y la atribución real antes de aceptar un cierre.
+- **Un test que falla al nacer no se “arregla” cambiando el assert:** se corrige el código o se pide ratificación explícita del Arquitecto; D-1.2b (`647290f`) es el caso testigo.
+- **Cierre documental obligatorio:** todo ME cerrado exige reporte, fila en `docs/auditorias/AUDITORIA_ALINEACION_MANUALES.md` y entrada en `MEMORIA_PROYECTO.md`; sin eso el ME queda como deuda de gobernanza.
 
 ### Seguridad (FFI / RAI)
 - **RAII sobre literales estáticos → 0xC0000374 (heap corruption)** → fix `pool_free` registry
