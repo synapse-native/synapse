@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Comportamiento E2E de opensyn/architect_det.syn (Manual 32 §4.4/§4.6).
 
-Compila un driver real con `python main.py`, lo ejecuta y verifica:
+Compila un driver real con el compilador canónico (S2), lo ejecuta y verifica:
 - DFS invertido: dependientes directos e indirectos con distancia;
 - analisis de impacto por archivo y deduplicacion por nodo;
 - contratos criticos por numero de dependientes;
@@ -11,7 +11,6 @@ Compila un driver real con `python main.py`, lo ejecuta y verifica:
 No se modifica ningun test existente.
 """
 import os
-import sys
 import subprocess
 
 import pytest
@@ -19,7 +18,6 @@ import pytest
 pytestmark = pytest.mark.integration
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PYTHON = sys.executable
 
 DRIVER = '''#lang: es
 importar std.io
@@ -80,12 +78,12 @@ funcion principal() -> entero:
 '''
 
 
-def _compilar(tmp_path):
+def _compilar(tmp_path, compilador):
     fuente = tmp_path / "probe_architect_det.syn"
     exe = tmp_path / "probe_architect_det.exe"
     fuente.write_text(DRIVER, encoding="utf-8")
     compilacion = subprocess.run(
-        [PYTHON, "main.py", str(fuente), "-o", str(exe)],
+        [*compilador, str(fuente), "-o", str(exe)],
         cwd=RAIZ,
         capture_output=True,
         text=True,
@@ -114,8 +112,8 @@ def _ejecutar(exe):
     return ejecucion.stdout
 
 
-def test_architect_impacto_directo_indirecto_y_ciclos(tmp_path):
-    exe = _compilar(tmp_path)
+def test_architect_impacto_directo_indirecto_y_ciclos(tmp_path, compilador_canonico):
+    exe = _compilar(tmp_path, compilador_canonico)
     salida = _ejecutar(exe)
 
     assert "IMP_TOTAL=3" in salida, salida

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Comportamiento E2E de opensyn/router.syn y opensyn/chat.syn (Manual 7 §2.4/§4.2/§6.2/§8).
 
-Compila un driver real con `python main.py`, lo ejecuta y verifica:
+Compila un driver real con el compilador canónico (S2), lo ejecuta y verifica:
 - clasificacion/enrutado de tareas del router;
 - extraccion de bloques de codigo en router y chat;
 - parseo inline archivo/linea;
@@ -10,7 +10,6 @@ Compila un driver real con `python main.py`, lo ejecuta y verifica:
 No se modifica ningun test existente.
 """
 import os
-import sys
 import subprocess
 
 import pytest
@@ -18,7 +17,6 @@ import pytest
 pytestmark = pytest.mark.integration
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PYTHON = sys.executable
 
 DRIVER = '''#lang: es
 importar std.io
@@ -53,12 +51,12 @@ funcion principal() -> entero:
 '''
 
 
-def _compilar(tmp_path):
+def _compilar(tmp_path, compilador):
     fuente = tmp_path / "probe_router_chat.syn"
     exe = tmp_path / "probe_router_chat.exe"
     fuente.write_text(DRIVER, encoding="utf-8")
     compilacion = subprocess.run(
-        [PYTHON, "main.py", str(fuente), "-o", str(exe)],
+        [*compilador, str(fuente), "-o", str(exe)],
         cwd=RAIZ,
         capture_output=True,
         text=True,
@@ -99,8 +97,8 @@ def _campos(salida):
     return campos
 
 
-def test_router_chat_enrutado_extraccion_y_config(tmp_path):
-    exe = _compilar(tmp_path)
+def test_router_chat_enrutado_extraccion_y_config(tmp_path, compilador_canonico):
+    exe = _compilar(tmp_path, compilador_canonico)
 
     home_config = tmp_path / "home_config"
     (home_config / ".opensyn").mkdir(parents=True)

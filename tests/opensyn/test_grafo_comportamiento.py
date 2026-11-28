@@ -3,7 +3,6 @@
 OBL-M32-02 | Manual 32 §2.4/§2.5/§2.6 | grafo de conocimiento | integracion | GREEN
 """
 import os
-import sys
 import subprocess
 
 import pytest
@@ -11,7 +10,6 @@ import pytest
 pytestmark = pytest.mark.integration
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PYTHON = sys.executable
 RUTA_JSON = "logs/grafo_test_r205.json"
 
 
@@ -72,7 +70,7 @@ funcion principal() -> entero:
 '''
 
 
-def test_grafo_comportamiento(tmp_path):
+def test_grafo_comportamiento(tmp_path, compilador_canonico):
     os.makedirs(os.path.join(RAIZ, "logs"), exist_ok=True)
     ruta_json = os.path.join(RAIZ, RUTA_JSON)
     if os.path.exists(ruta_json):
@@ -83,7 +81,7 @@ def test_grafo_comportamiento(tmp_path):
     fuente.write_text(PROGRAMA.format(RUTA_JSON=RUTA_JSON), encoding="utf-8")
 
     compilacion = subprocess.run(
-        [PYTHON, "main.py", str(fuente), "-o", str(exe)],
+        [*compilador_canonico, str(fuente), "-o", str(exe)],
         cwd=RAIZ,
         capture_output=True,
         text=True,
