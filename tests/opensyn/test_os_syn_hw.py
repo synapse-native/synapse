@@ -9,7 +9,6 @@ invoca `pipeline.py` (S1). Las aserciones no cambian.
 """
 import os
 import subprocess
-import sys
 
 import pytest
 
