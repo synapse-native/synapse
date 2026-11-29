@@ -1,12 +1,24 @@
 #!/usr/bin/env python3
 # cumple Manual 9 §6.2 — el harness de tests debe ejecutar el compilador nativo
 # (S2); S1 queda congelado y sólo se usa para comparación explícita.
-"""Ratchet de H-PARIDAD-S1-S2: impide nuevos tests que invoquen `main.py`.
+# cumple Manual 1 §3.1 — todo test debe pasar por el pipeline compartido, no por
+# una entrada lateral al mismo.
+"""Ratchet de H-PARIDAD-S1-S2: impide nuevos tests que invoquen S1.
 
 La migración de los tests que hoy usan S1 es progresiva. Este gate no obliga a
-migrarlos todos de golpe, pero sí prohíbe sumar archivos nuevos que invoquen
-`main.py` directamente. La lista congelada vive en
-`auditoria/harness_s1_baseline.txt`.
+migrarlos todos de golpe, pero sí prohíbe sumar archivos nuevos que usen las
+puertas de S1. La lista congelada vive en `auditoria/harness_s1_baseline.txt`.
+
+Puertas detectadas:
+
+- ``main.py``: invocación textual del entry point S1 (regla histórica, sin
+  cambios, para no generar churn en el baseline de 82 archivos).
+- ``pipeline.py``: import del módulo ``pipeline`` combinado con una entrada S1
+  (``ejecutar_compilador``, ``compilar_desde_texto``, ``compilar_desde_syq``), o
+  invocación del script por línea de comandos (``sys.executable``/subprocess en
+  la misma línea). Leer el fuente de ``pipeline.py`` para inspeccionar flags no
+  cuenta como deuda: no ejecuta S1.
+- ``compilar_texto``: helper S1 de ``tests/conftest.py``, única exención.
 
 Modos:
     python auditoria/verificar_harness_s2.py             # verifica el ratchet
@@ -24,7 +36,17 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 BASELINE = RAIZ / "auditoria" / "harness_s1_baseline.txt"
+PUERTAS = ("main.py", "pipeline.py", "compilar_texto")
 PATRON = re.compile(r"main\.py")
+_MODULO_PIPELINE = re.compile(
+    r"(?m)^\s*(?:import\s+pipeline\b|from\s+pipeline\s+import\b)")
+_ENTRADA_S1 = re.compile(
+    r"\b(?:ejecutar_compilador|compilar_desde_texto|compilar_desde_syq)\b")
+_CLI_PIPELINE = re.compile(r"\bpipeline\.py\b")
+_EJECUTOR = re.compile(
+    r"(?:sys\.executable|subprocess|Popen|check_output|check_call|"
+    r"os\.system|\bpython\b)")
+_COMPILAR_TEXTO = re.compile(r"\bcompilar_texto\b")
 EXENTOS = {"tests/conftest.py"}
 
 
@@ -44,10 +66,29 @@ def _archivos_python() -> list[str]:
     return sorted(r for r in rutas if r.endswith(".py"))
 
 
-def detectar(raiz: Path | None = None) -> list[str]:
-    """Devuelve las rutas de tests que mencionan `main.py`."""
+# cumple Manual 1 §3.1: una puerta es "usar el pipeline compartido con una
+# entrada concreta"; una mención textual sin ejecución no lo es.
+def puertas_de(texto: str) -> list[str]:
+    """Devuelve las puertas S1 que usa un archivo, en orden canónico."""
+    usadas: list[str] = []
+    if PATRON.search(texto):
+        usadas.append("main.py")
+    if _COMPILAR_TEXTO.search(texto):
+        usadas.append("compilar_texto")
+    if _MODULO_PIPELINE.search(texto) and _ENTRADA_S1.search(texto):
+        usadas.append("pipeline.py")
+    else:
+        for linea in texto.splitlines():
+            if _CLI_PIPELINE.search(linea) and _EJECUTOR.search(linea):
+                usadas.append("pipeline.py")
+                break
+    return usadas
+
+
+def detectar_puertas(raiz: Path | None = None) -> dict[str, list[str]]:
+    """Mapea cada test que usa S1 a las puertas concretas que usa."""
     raiz = raiz or RAIZ
-    encontrados: list[str] = []
+    encontrados: dict[str, list[str]] = {}
     for relativo in _archivos_python():
         if relativo in EXENTOS:
             continue
@@ -56,9 +97,15 @@ def detectar(raiz: Path | None = None) -> list[str]:
             texto = ruta.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-        if PATRON.search(texto):
-            encontrados.append(relativo)
+        usadas = puertas_de(texto)
+        if usadas:
+            encontrados[relativo] = usadas
     return encontrados
+
+
+def detectar(raiz: Path | None = None) -> list[str]:
+    """Devuelve las rutas de tests que usan alguna puerta S1."""
+    return sorted(detectar_puertas(raiz))
 
 
 # cumple Manual 9 §6.2: la ruta se resuelve al invocar, no al importar, para que
@@ -87,10 +134,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", default=None, help="escribe evidencia JSON")
     args = parser.parse_args(argv)
 
-    actual = detectar()
+    puertas = detectar_puertas()
+    actual = sorted(puertas)
+    conteo = {p: sum(p in v for v in puertas.values()) for p in PUERTAS}
     if args.baseline:
         escribir_baseline(actual)
         print(f"[baseline] {len(actual)} test(s) con S1 directo en {BASELINE}")
+        print("[baseline] puertas: " +
+              ", ".join(f"{p}={n}" for p, n in conteo.items()))
         return 0
 
     base = leer_baseline()
@@ -99,6 +150,8 @@ def main(argv: list[str] | None = None) -> int:
     detalle = {
         "total": len(actual),
         "baseline": len(base),
+        "puertas": {p: n for p, n in conteo.items()},
+        "detalle": puertas,
         "nuevos": nuevos,
         "migrados": migrados,
         "resultado": "FAIL" if nuevos else "PASS",
@@ -111,12 +164,15 @@ def main(argv: list[str] | None = None) -> int:
 
     if nuevos:
         for ruta in nuevos:
-            print(f"[BRECHA] test nuevo invoca S1 directamente: {ruta}")
-        print(f"FAIL: harness S2 — {len(nuevos)} archivo(s) nuevo(s) con main.py")
+            print(f"[BRECHA] test nuevo invoca S1 directamente: {ruta} "
+                  f"({', '.join(puertas[ruta])})")
+        print(f"FAIL: harness S2 — {len(nuevos)} archivo(s) nuevo(s) con S1 "
+              f"(main.py/pipeline.py/compilar_texto)")
         return 1
 
     print(f"OK: harness S2 — {len(actual)} test(s) con S1 directo "
           f"(línea base {len(base)}, sin altas)")
+    print("[i] puertas: " + ", ".join(f"{p}={n}" for p, n in conteo.items()))
     if migrados:
         print(f"[i] {len(migrados)} archivo(s) migrado(s); actualizá con --baseline")
     return 0
