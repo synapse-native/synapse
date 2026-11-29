@@ -1,0 +1,15 @@
+{
+ "cambio_hash": "6e121d2d8e83f6a6",
+ "expediente": "docs/alineacion/r342_s2_var_no_declarada.md",
+ "fecha": "2026-11-29",
+ "archivos": [
+  "nucleo/analizador_semantico.syn",
+  "nucleo/principal.syn",
+  "opensyn/validation_loop.syn"
+ ],
+ "oraculos": {
+  "auditoria/oraculos/oraculo_r342_var_no_declarada.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}

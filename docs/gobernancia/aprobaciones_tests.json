@@ -32,6 +32,15 @@
       "archivos": [
         "tests/opensyn/test_pipeline_multiagente_comportamiento.py"
       ]
+    },
+    {
+      "aprobado_por": "Arquitecto",
+      "fecha": "2026-11-29",
+      "me": "r342_s2_var_no_declarada",
+      "motivo": "Cierra H-R341-1: S2 ya detecta variables no declaradas; el wrapper de validation_loop deja de invocar main.py y usa el binario canónico, con aserciones intactas.",
+      "archivos": [
+        "tests/opensyn/test_validation_loop_comportamiento.py"
+      ]
     }
   ]
 }

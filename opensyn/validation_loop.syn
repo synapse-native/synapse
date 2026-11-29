@@ -132,40 +132,51 @@ funcion parsear_error_compilacion(salida: texto, archivo: texto) -> ErrorCompila
     error.archivo = archivo
     si _syn_strlen(salida) == 0:
         retornar error
-    pos = indice_de(salida, "[Synapse] ")
-    si pos < 0:
-        error.mensaje = salida
-        retornar error
-    inicio = pos + 10
-    sep = indice_de(salida, " - ")
-    si sep <= inicio:
-        error.mensaje = salida
-        retornar error
-    ubicacion = subcadena(salida, inicio, sep - inicio)
-    largo_ubic = _syn_strlen(ubicacion)
-    ultimo = -1
-    penultimo = -1
-    i = 0
-    mientras i < largo_ubic:
-        si subcadena(ubicacion, i, 1) == ":":
-            penultimo = ultimo
-            ultimo = i
-        i = i + 1
-    si ultimo > 0:
-        si penultimo >= 0:
+    largo_salida = _syn_strlen(salida)
+    // El compilador tambien imprime progreso "[Synapse] ..." en stderr; solo
+    // los diagnosticos tienen la forma archivo:linea:columna - mensaje. Se
+    // recorre cada marca hasta encontrar una ubicacion con dos ':' finales.
+    buscar = 0
+    mientras buscar < largo_salida:
+        resto = subcadena(salida, buscar, largo_salida - buscar)
+        rel = indice_de(resto, "[Synapse] ")
+        si rel < 0:
+            romper
+        pos = buscar + rel
+        inicio = pos + 10
+        resto_diag = subcadena(salida, inicio, largo_salida - inicio)
+        rel_sep = indice_de(resto_diag, " - ")
+        si rel_sep < 0:
+            romper
+        sep = inicio + rel_sep
+        ubicacion = subcadena(salida, inicio, sep - inicio)
+        largo_ubic = _syn_strlen(ubicacion)
+        ultimo = -1
+        penultimo = -1
+        i = 0
+        mientras i < largo_ubic:
+            si subcadena(ubicacion, i, 1) == ":":
+                penultimo = ultimo
+                ultimo = i
+            i = i + 1
+        si ultimo > 0 y penultimo >= 0:
             texto_linea = subcadena(ubicacion, penultimo + 1, ultimo - penultimo - 1)
             texto_columna = subcadena(ubicacion, ultimo + 1, largo_ubic - ultimo - 1)
-            error.linea = _syn_atoi(texto_linea)
-            error.columna = _syn_atoi(texto_columna)
-            error.archivo = subcadena(ubicacion, 0, penultimo)
-    largo_salida = _syn_strlen(salida)
-    fin_msg = sep + 3
-    mientras fin_msg < largo_salida:
-        c = subcadena(salida, fin_msg, 1)
-        si c == "\n" o c == "\r":
-            romper
-        fin_msg = fin_msg + 1
-    error.mensaje = subcadena(salida, sep + 3, fin_msg - (sep + 3))
+            linea_diag = _syn_atoi(texto_linea)
+            si linea_diag > 0:
+                error.linea = linea_diag
+                error.columna = _syn_atoi(texto_columna)
+                error.archivo = subcadena(ubicacion, 0, penultimo)
+                fin_msg = sep + 3
+                mientras fin_msg < largo_salida:
+                    c = subcadena(salida, fin_msg, 1)
+                    si c == "\n" o c == "\r":
+                        romper
+                    fin_msg = fin_msg + 1
+                error.mensaje = subcadena(salida, sep + 3, fin_msg - (sep + 3))
+                retornar error
+        buscar = pos + 10
+    error.mensaje = salida
     retornar error
 
 // ============================================================

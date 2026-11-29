@@ -637,6 +637,9 @@ funcion generar_etapa(ruta: cadena, salida: cadena, modo_validar: entero) -> Res
         asm("_sem_est.uf=&_f8_uf;")
         asm("_sem_est.lt_kind=(CadenaSegura){.longitud=(long)F8_MAX_SYMS*4,.datos=(char*)_f8_lt_kind};")
         asm("_sem_est.lt_ambito=(CadenaSegura){.longitud=(long)F8_MAX_SYMS*4,.datos=(char*)_f8_lt_ambito};")
+        // cumple Manual 2 §10.2: el diagnóstico semántico hereda la ruta real
+        // del fuente para reportar archivo:línea:columna (H-R341-1).
+        asm("_sem_est.ruta_fuente = ruta;")
         asm("analizar(&_sem_est);")
         asm("// 2.4 nativa: la validacion de instanciaciones ADT (aridad/base/argumentos) aborta;")
         asm("// R7 + R14: el flag global hay_error YA aborta con paridad S1 (semantic_checker.py")
@@ -645,7 +648,8 @@ funcion generar_etapa(ruta: cadena, salida: cadena, modo_validar: entero) -> Res
         asm("// por lo que compilar principal.syn/std ya no produce errores espurios (verificado:")
         asm("// bootstrap 0 'Error semantico'); el aborto global es ahora seguro y alinea rc.")
         asm("if (_sem_est.hay_error_2_4 || _sem_est.hay_error) {")
-        asm("    fprintf(stderr,\"[Synapse] Analisis semantico fallido \\n\");")
+        // Paridad S1: el resumen de fallo semantico se prefija con [ERROR].
+        asm("    fprintf(stderr,\"[ERROR] Analisis semantico fallido \\n\");")
         // cumple Manual 2 §8.2: paridad de rc con el oraculo de aridad (19 -> 7)
         // cumple Manual 2 §8.2: la validacion 2.4 (aridad/base de ADT) y los
         // argumentos invalidos comparten rc=7 con el oraculo de paridad.

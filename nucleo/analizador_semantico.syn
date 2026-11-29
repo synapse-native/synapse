@@ -134,6 +134,8 @@ estructura AnalizadorSemanticoEst:
     tabla: SemTablaSimbolos
     func_retorno: cadena
     func_actual: cadena
+    // cumple Manual 2 §10.2: ruta de origen para diagnósticos con archivo.
+    ruta_fuente: cadena
     en_coincidir: booleano
     dentro_de_inseguro: booleano
     hay_error: booleano
@@ -209,6 +211,17 @@ funcion sem_error(est: AnalizadorSemanticoEst, codigo: entero, idx_nodo: entero,
     // cumple Manual 2 §5.1: aserciones obligatorias
     // ERR_SEM_CONSTANTE_INMUTABLE: su call-site (R9) ya imprime el
     // diagnostico especifico con el nombre formateado.
+    si codigo == ERR_SEM_VAR_NO_DECLARADA:
+        // cumple Manual 2 §10.2: ubicación exacta con archivo, línea y columna;
+        // formato de S1 que consume opensyn/validation_loop.syn.
+        inseguro:
+            // S1 reporta la columna relativa al primer token de la línea (sin
+            // indentación, base 0). El AST nativo conserva la columna absoluta
+            // 1-based; la indentación se lee del fuente solo al emitir el error.
+            asm("    int _ind = 0;")
+            asm("    if (est->ruta_fuente.datos) { FILE* _fs = fopen(est->ruta_fuente.datos, \"rb\"); if (_fs) { int _ln = 1; int _ch; int _ini = 1; while ((_ch = fgetc(_fs)) != EOF) { if (_ini) { if ((_ch == ' ' || _ch == '\\t') && _ln == linea) _ind++; else if (_ch != '\\r' && _ch != '\\n') _ini = 0; } if (_ch == '\\n') { _ln++; _ini = 1; if (_ln > linea) break; } } fclose(_fs); } }")
+            asm("    int _col_s1 = columna - _ind - 1; if (_col_s1 < 0) _col_s1 = 0;")
+            asm("    if (mensaje.datos) fprintf(stderr, \"[Synapse] %s:%d:%d - %s\\n\", (est->ruta_fuente.datos && est->ruta_fuente.datos[0]) ? est->ruta_fuente.datos : \"fuente\", linea, _col_s1, mensaje.datos);")
     si codigo == ERR_SEM_REDEFINICION:
         // R23: el call-site pasa el NOMBRE crudo; se interpola con la plantilla
         // de diagnostics.syn L134 (paridad S1 diagnostics.py: "Redefinicion de
@@ -218,7 +231,8 @@ funcion sem_error(est: AnalizadorSemanticoEst, codigo: entero, idx_nodo: entero,
             asm("    if (mensaje.datos) snprintf(_mre_buf, 256, \"Redefinicion de '%s' en el mismo ambito\", mensaje.datos);")
             asm("    if (mensaje.datos) fprintf(stderr, \"[Synapse] Error semantico (linea %d, columna %d): %s\\n\", linea, columna, _mre_buf);")
     sino:
-        si codigo != ERR_SEM_CONSTANTE_INMUTABLE:
+        // ERR_SEM_VAR_NO_DECLARADA ya emitió su diagnóstico en formato S1.
+        si codigo != ERR_SEM_CONSTANTE_INMUTABLE y codigo != ERR_SEM_VAR_NO_DECLARADA:
             inseguro:
                 asm("    if (mensaje.datos) fprintf(stderr, \"[Synapse] Error semantico (linea %d, columna %d): %s\\n\", linea, columna, mensaje.datos);")
 
@@ -954,6 +968,15 @@ funcion analizar_expr(est: AnalizadorSemanticoEst, idx: entero) -> nulo:
             si tabla_esta_movido(est, nombre): // cumple Manual 2 9: uso tras move -> ERR_MEM_USE_AFTER_MOVE
                 inseguro:
                     asm("{ char _mm[256]; snprintf(_mm,256,\"Uso ilegal de variable ya movida '%s' (E-504)\", nombre.datos); CadenaSegura _msg={.longitud=(int)strlen(_mm),.datos=_mm}; sem_error(est,ERR_MEM_USE_AFTER_MOVE,idx,_msg); }")
+            // cumple Manual 2 §8.1: toda lectura se resuelve en la pasada 3;
+            // cumple Manual 2 §10.2: no declarada -> diagnóstico con nombre,
+            // archivo, línea y columna (H-R341-1). `nulo` es un literal con
+            // tratamiento propio en S1 y no se busca en la tabla.
+            si nombre != "nulo":
+                decl = tabla_buscar(est, nombre)
+                si decl < 0:
+                    msg_no_decl = "Variable '" + nombre + "' no declarada en este ámbito"
+                    sem_error(est, ERR_SEM_VAR_NO_DECLARADA, idx, msg_no_decl)
         retornar
     // R15: NODO_TRANSFERIDO (30) — argumento ->expr (paridad S1
     // semantic_types.py L167-168: _inferir_tipo infiere el expr, que LEE la
@@ -1837,6 +1860,7 @@ funcion analizador_nuevo(nodos: SemNodo, total: entero) -> AnalizadorSemanticoEs
         asm("est.tabla->total_entradas = 0")
     est.func_retorno = ""
     est.func_actual = ""
+    est.ruta_fuente = ""
     est.en_coincidir = falso
     est.dentro_de_inseguro = falso
     est.hay_error = falso
