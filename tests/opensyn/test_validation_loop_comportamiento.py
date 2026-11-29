@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Comportamiento E2E de opensyn/validation_loop.syn (Manual 7 §4.2/§6.3).
 
-El LLM es falso (servidor HTTP local) y el compilador es real: un wrapper de
-test `synapse` invoca `python main.py <archivo> --check --no-emit`, porque el
-`synapse.exe` instalado puede estar stale. No se modifica ningún test existente.
+El LLM es falso (servidor HTTP local) y el compilador es real. La compilación
+del driver usa el compilador canónico S2 (H-PARIDAD-S1-S2); el wrapper de test
+`synapse` conserva `python main.py <archivo> --check --no-emit` porque S2 aún
+no detecta variables no declaradas. No se modifica ningún test existente.
 """
 import json
 import os
@@ -136,14 +137,14 @@ def _crear_wrapper_synapse(tmp_path):
     return bin_dir
 
 
-def _compilar_y_ejecutar(tmp_path, fuente_texto, servidor, feedback_path=None):
+def _compilar_y_ejecutar(tmp_path, fuente_texto, servidor, compilador, feedback_path=None):
     bin_dir = _crear_wrapper_synapse(tmp_path)
     fuente = tmp_path / "probe_validation_loop.syn"
     exe = tmp_path / "probe_validation_loop.exe"
     fuente.write_text(fuente_texto, encoding="utf-8")
 
     compilacion = subprocess.run(
-        [PYTHON, "main.py", str(fuente), "-o", str(exe)],
+        [*compilador, str(fuente), "-o", str(exe)],
         cwd=RAIZ,
         capture_output=True,
         text=True,
@@ -188,9 +189,9 @@ def _campos(salida):
     return campos
 
 
-def test_tres_intentos_fallidos_devuelve_error_honesto(tmp_path):
+def test_tres_intentos_fallidos_devuelve_error_honesto(tmp_path, compilador_canonico):
     with _ServidorLLM([CODIGO_INVALIDO, CODIGO_INVALIDO, CODIGO_INVALIDO]) as servidor:
-        salida = _compilar_y_ejecutar(tmp_path, DRIVER_BUCLE, servidor)
+        salida = _compilar_y_ejecutar(tmp_path, DRIVER_BUCLE, servidor, compilador_canonico)
     campos = _campos(salida)
     assert campos.get("EXITO") == "0", salida
     assert campos.get("INTENTOS") == "3", salida
@@ -204,9 +205,9 @@ def test_tres_intentos_fallidos_devuelve_error_honesto(tmp_path):
     assert "columna 9" in servidor.prompts[1]
 
 
-def test_codigo_corregible_verde_en_segundo_intento(tmp_path):
+def test_codigo_corregible_verde_en_segundo_intento(tmp_path, compilador_canonico):
     with _ServidorLLM([CODIGO_INVALIDO, CODIGO_VALIDO]) as servidor:
-        salida = _compilar_y_ejecutar(tmp_path, DRIVER_BUCLE, servidor)
+        salida = _compilar_y_ejecutar(tmp_path, DRIVER_BUCLE, servidor, compilador_canonico)
     campos = _campos(salida)
     assert campos.get("EXITO") == "1", salida
     assert campos.get("INTENTOS") == "2", salida
@@ -215,18 +216,18 @@ def test_codigo_corregible_verde_en_segundo_intento(tmp_path):
     assert "El código anterior tiene el siguiente error" in servidor.prompts[1]
 
 
-def test_codigo_valido_primer_intento(tmp_path):
+def test_codigo_valido_primer_intento(tmp_path, compilador_canonico):
     with _ServidorLLM([CODIGO_VALIDO]) as servidor:
-        salida = _compilar_y_ejecutar(tmp_path, DRIVER_BUCLE, servidor)
+        salida = _compilar_y_ejecutar(tmp_path, DRIVER_BUCLE, servidor, compilador_canonico)
     campos = _campos(salida)
     assert campos.get("EXITO") == "1", salida
     assert campos.get("INTENTOS") == "1", salida
     assert len(servidor.prompts) == 1, servidor.prompts
 
 
-def test_respuesta_vacia_inicial_se_intercepta_sin_abortar(tmp_path):
+def test_respuesta_vacia_inicial_se_intercepta_sin_abortar(tmp_path, compilador_canonico):
     with _ServidorLLM([""]) as servidor:
-        salida = _compilar_y_ejecutar(tmp_path, DRIVER_BUCLE, servidor)
+        salida = _compilar_y_ejecutar(tmp_path, DRIVER_BUCLE, servidor, compilador_canonico)
     campos = _campos(salida)
     assert campos.get("EXITO") == "0", salida
     assert campos.get("INTENTOS") == "1", salida
@@ -234,9 +235,9 @@ def test_respuesta_vacia_inicial_se_intercepta_sin_abortar(tmp_path):
     assert not any("anterior tiene el siguiente error" in p for p in servidor.prompts), servidor.prompts
 
 
-def test_respuesta_vacia_en_correccion_se_intercepta_sin_abortar(tmp_path):
+def test_respuesta_vacia_en_correccion_se_intercepta_sin_abortar(tmp_path, compilador_canonico):
     with _ServidorLLM([CODIGO_INVALIDO, ""]) as servidor:
-        salida = _compilar_y_ejecutar(tmp_path, DRIVER_BUCLE, servidor)
+        salida = _compilar_y_ejecutar(tmp_path, DRIVER_BUCLE, servidor, compilador_canonico)
     campos = _campos(salida)
     assert campos.get("EXITO") == "0", salida
     assert campos.get("INTENTOS") == "2", salida
@@ -244,11 +245,11 @@ def test_respuesta_vacia_en_correccion_se_intercepta_sin_abortar(tmp_path):
     assert any("anterior tiene el siguiente error" in p for p in servidor.prompts), servidor.prompts
 
 
-def test_feedback_jsonl_solo_para_correccion_manual(tmp_path):
+def test_feedback_jsonl_solo_para_correccion_manual(tmp_path, compilador_canonico):
     feedback = tmp_path / "feedback.jsonl"
     with _ServidorLLM([CODIGO_VALIDO]) as servidor:
         salida = _compilar_y_ejecutar(
-            tmp_path, DRIVER_FEEDBACK, servidor, feedback_path=feedback
+            tmp_path, DRIVER_FEEDBACK, servidor, compilador_canonico, feedback_path=feedback
         )
     assert "RC=0" in salida, salida
     assert feedback.exists(), "guardar_feedback no creo el archivo"

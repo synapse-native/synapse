@@ -1,0 +1,13 @@
+{
+ "cambio_hash": "80d82ac5a7c8fc72",
+ "expediente": "docs/alineacion/r293_opensyn_pipeline_validation_s2.md",
+ "fecha": "2026-11-28",
+ "archivos": [
+  "nucleo/generator.syn"
+ ],
+ "oraculos": {
+  "tests/opensyn/test_pipeline_multiagente_comportamiento.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}

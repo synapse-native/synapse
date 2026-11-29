@@ -71,7 +71,6 @@ tests/integration/test_update_nativo.py
 tests/integration/test_verificacion_aot_e2e.py
 tests/nucleo/test_modulos_compilan.py
 tests/opensyn/test_installer.py
-tests/opensyn/test_memoria_cifrada_comportamiento.py
 tests/opensyn/test_pipeline_multiagente_comportamiento.py
 tests/opensyn/test_validation_loop_comportamiento.py
 tests/syquex/test_lexer.py

@@ -61,7 +61,10 @@ def detectar(raiz: Path | None = None) -> list[str]:
     return encontrados
 
 
-def leer_baseline(ruta: Path = BASELINE) -> set[str]:
+# cumple Manual 9 §6.2: la ruta se resuelve al invocar, no al importar, para que
+# los tests puedan aislar el baseline y no pisar el del repositorio.
+def leer_baseline(ruta: Path | None = None) -> set[str]:
+    ruta = ruta or BASELINE
     if not ruta.is_file():
         return set()
     return {
@@ -71,7 +74,8 @@ def leer_baseline(ruta: Path = BASELINE) -> set[str]:
     }
 
 
-def escribir_baseline(archivos: list[str], ruta: Path = BASELINE) -> None:
+def escribir_baseline(archivos: list[str], ruta: Path | None = None) -> None:
+    ruta = ruta or BASELINE
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text("\n".join(sorted(archivos)) + "\n", encoding="utf-8")
 

@@ -137,14 +137,14 @@ def _crear_wrapper_synapse(tmp_path):
     return bin_dir
 
 
-def _compilar_y_ejecutar(tmp_path, servidor):
+def _compilar_y_ejecutar(tmp_path, servidor, compilador):
     bin_dir = _crear_wrapper_synapse(tmp_path)
     fuente = tmp_path / "probe_pipeline.syn"
     exe = tmp_path / "probe_pipeline.exe"
     fuente.write_text(DRIVER, encoding="utf-8")
 
     compilacion = subprocess.run(
-        [PYTHON, "main.py", str(fuente), "-o", str(exe)],
+        [*compilador, str(fuente), "-o", str(exe)],
         cwd=RAIZ,
         capture_output=True,
         text=True,
@@ -187,9 +187,9 @@ def _campos(salida):
     return campos
 
 
-def test_pipeline_tres_inferencias_y_codigo_final_compila(tmp_path):
+def test_pipeline_tres_inferencias_y_codigo_final_compila(tmp_path, compilador_canonico):
     with _ServidorLLM([CODIGO_CODER, CRITICA, CODIGO_FIXER]) as servidor:
-        salida = _compilar_y_ejecutar(tmp_path, servidor)
+        salida = _compilar_y_ejecutar(tmp_path, servidor, compilador_canonico)
 
     campos = _campos(salida)
     assert campos.get("EXITO") == "1", salida
@@ -205,9 +205,9 @@ def test_pipeline_tres_inferencias_y_codigo_final_compila(tmp_path):
     assert "# REVISIÓN DE CÓDIGO" in servidor.prompts[1]
     assert "# CORRECCIÓN DE CÓDIGO" in servidor.prompts[2]
 
-def test_pipeline_respuesta_vacia_no_aborta_por_contrato(tmp_path):
+def test_pipeline_respuesta_vacia_no_aborta_por_contrato(tmp_path, compilador_canonico):
     with _ServidorLLM([""]) as servidor:
-        salida = _compilar_y_ejecutar(tmp_path, servidor)
+        salida = _compilar_y_ejecutar(tmp_path, servidor, compilador_canonico)
 
     campos = _campos(salida)
     assert campos.get("EXITO") == "0", salida

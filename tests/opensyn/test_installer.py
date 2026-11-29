@@ -7,7 +7,6 @@ cumple Manual 8 1.2 (entry point: main.py no pipeline.py)
 """
 import os
 import subprocess
-import sys
 
 import pytest
 
@@ -17,13 +16,12 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 FIXTURES = os.path.join(RAIZ, 'tests', 'fixtures')
 
 
-def _compilar_syq(nombre):
+def _compilar_syq(nombre, compilador):
     fuente = os.path.join(RAIZ, nombre)
     nombre_base = os.path.basename(nombre).rsplit('.', 1)[0] + '.exe'
     out = os.path.join(RAIZ, 'tests', 'fixtures', nombre_base)
-    # cumple Manual 8 1.2: entry point es main.py (cli.py delega a pipeline.ejecutar_compilador)
-    # pipeline.py no tiene __main__ → debe usarse main.py como entry point
-    cmd = [sys.executable, 'main.py', fuente, '--output', out]
+    # cumple Manual 8 1.2: compilador canonico S2 (main.py solo comparativo)
+    cmd = [*compilador, fuente, '--output', out]
     proc = subprocess.run(
         cmd, capture_output=True, text=True, timeout=120,
         encoding='utf-8', errors='replace', cwd=RAIZ,
@@ -31,9 +29,9 @@ def _compilar_syq(nombre):
     return proc.returncode, proc.stdout + proc.stderr, out
 
 
-def test_installer_opensyn():
+def test_installer_opensyn(compilador_canonico):
     """M7 §2.3: opensyn/installer.syn compila y ejecuta."""
-    rc, out, exe = _compilar_syq('opensyn/installer.syn')
+    rc, out, exe = _compilar_syq('opensyn/installer.syn', compilador_canonico)
     assert rc == 0, f"opensyn/installer.syn no compiló (rc={rc}): {out[-500:]}"
     assert os.path.exists(exe) and os.path.getsize(exe) > 0
     proc = subprocess.run(

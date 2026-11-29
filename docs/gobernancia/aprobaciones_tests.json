@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "descripcion": "Aprobaciones explícitas del Arquitecto para modificar tests existentes. Un test nuevo no requiere aprobación; un test existente modificado, borrado, renombrado o copiado sí.",
+  "aprobaciones": [
+    {
+      "aprobado_por": "Arquitecto",
+      "fecha": "2026-11-28",
+      "me": "r293_opensyn_pipeline_validation_s2",
+      "motivo": "Migración de H-PARIDAD-S1-S2: los 4 tests solo cambian el fixture de compilación a S2; las aserciones no se modifican.",
+      "archivos": [
+        "tests/opensyn/test_installer.py",
+        "tests/opensyn/test_memoria_cifrada_comportamiento.py",
+        "tests/opensyn/test_pipeline_multiagente_comportamiento.py",
+        "tests/opensyn/test_validation_loop_comportamiento.py"
+      ]
+    }
+  ]
+}

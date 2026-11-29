@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Comportamiento E2E de opensyn/memoria_persistente_cifrada.syn (r212).
 
-Compila un driver real con `python main.py`, lo ejecuta y verifica:
+Compila un driver real con el compilador canónico (S2), lo ejecuta y verifica:
 - escritura y lectura cifrada de patrones, fallos y proyecto;
 - persistencia entre reinicios con la passphrase correcta;
 - rechazo de una passphrase incorrecta;
@@ -10,7 +10,6 @@ Compila un driver real con `python main.py`, lo ejecuta y verifica:
 No se modifica ningun test existente.
 """
 import os
-import sys
 import subprocess
 
 import pytest
@@ -18,7 +17,6 @@ import pytest
 pytestmark = pytest.mark.integration
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PYTHON = sys.executable
 
 DRIVER = '''#lang: es
 importar std.io
@@ -73,12 +71,12 @@ funcion principal() -> entero:
 '''
 
 
-def _compilar(tmp_path):
+def _compilar(tmp_path, compilador):
     fuente = tmp_path / "probe_memoria_cifrada.syn"
     exe = tmp_path / "probe_memoria_cifrada.exe"
     fuente.write_text(DRIVER, encoding="utf-8")
     compilacion = subprocess.run(
-        [PYTHON, "main.py", str(fuente), "-o", str(exe)],
+        [*compilador, str(fuente), "-o", str(exe)],
         cwd=RAIZ,
         capture_output=True,
         text=True,
@@ -111,8 +109,8 @@ def _ejecutar(exe, memoria_dir, passphrase):
     return ejecucion.stdout
 
 
-def test_memoria_cifrada_escritura_lectura_y_no_fuga(tmp_path):
-    exe = _compilar(tmp_path)
+def test_memoria_cifrada_escritura_lectura_y_no_fuga(tmp_path, compilador_canonico):
+    exe = _compilar(tmp_path, compilador_canonico)
     memoria_dir = tmp_path / "memoria"
     memoria_dir.mkdir()
 
