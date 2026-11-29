@@ -13,6 +13,16 @@
         "tests/opensyn/test_pipeline_multiagente_comportamiento.py",
         "tests/opensyn/test_validation_loop_comportamiento.py"
       ]
+    },
+    {
+      "aprobado_por": "Arquitecto",
+      "fecha": "2026-11-28",
+      "me": "r340_opensyn_syq_s2",
+      "motivo": "Migración de H-PARIDAD-S1-S2: test_os_syn_hw y test_transpile cambian solo el compilador/fixture a S2; las aserciones de comportamiento se conservan.",
+      "archivos": [
+        "tests/opensyn/test_os_syn_hw.py",
+        "tests/opensyn/test_transpile.py"
+      ]
     }
   ]
 }
