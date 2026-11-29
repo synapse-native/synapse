@@ -23,6 +23,15 @@
         "tests/opensyn/test_os_syn_hw.py",
         "tests/opensyn/test_transpile.py"
       ]
+    },
+    {
+      "aprobado_por": "Arquitecto",
+      "fecha": "2026-11-28",
+      "me": "r341_pipeline_multiagente_s2",
+      "motivo": "Migración de H-PARIDAD-S1-S2: el wrapper synapse del test deja de invocar main.py y usa el binario canónico S2; las aserciones E2E se conservan.",
+      "archivos": [
+        "tests/opensyn/test_pipeline_multiagente_comportamiento.py"
+      ]
     }
   ]
 }

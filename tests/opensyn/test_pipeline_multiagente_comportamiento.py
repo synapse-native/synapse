@@ -2,12 +2,12 @@
 """Comportamiento E2E de opensyn/pipeline_multiagente.syn (Manual 6 §1.1).
 
 El LLM es falso (servidor HTTP local) y el compilador es real: un wrapper de
-test `synapse` invoca `python main.py <archivo> --check --no-emit`, porque el
-`synapse.exe` instalado puede estar stale. No se modifica ningún test existente.
+test `synapse` invoca `<compilador canónico S2> check --no-emit <archivo>`,
+con el mismo contrato del CLI instalado pero sin depender de un binario stale.
+H-PARIDAD-S1-S2 (ME r341): el wrapper ya no invoca `main.py` (S1).
 """
 import json
 import os
-import sys
 import subprocess
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -17,8 +17,6 @@ import pytest
 pytestmark = pytest.mark.integration
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PYTHON = sys.executable
-MAIN = os.path.join(RAIZ, "main.py")
 
 CODIGO_CODER = """Aquí está el código:
 ```synapse
@@ -109,9 +107,12 @@ class _ServidorLLM:
         return self._server.server_address[1]
 
 
-def _crear_wrapper_synapse(tmp_path):
+def _crear_wrapper_synapse(tmp_path, compilador):
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
+    # cumple Manual 7 §4.2: el contrato es `synapse check --no-emit <archivo>`;
+    # cumple Manual 6 §1.1: el ejecutable es el backend canónico S2.
+    comando = " ".join(f'"{str(arg)}"' for arg in compilador)
     if os.name == "nt":
         wrapper = bin_dir / "synapse.bat"
         wrapper.write_text(
@@ -119,7 +120,7 @@ def _crear_wrapper_synapse(tmp_path):
             'set "FILE="\r\n'
             "for %%A in (%*) do set \"FILE=%%~A\"\r\n"
             f'cd /d "{RAIZ}"\r\n'
-            f'"{PYTHON}" "{MAIN}" "%FILE%" --check --no-emit\r\n'
+            f'{comando} check --no-emit "%FILE%"\r\n'
             "exit /b %ERRORLEVEL%\r\n",
             encoding="utf-8",
         )
@@ -130,7 +131,7 @@ def _crear_wrapper_synapse(tmp_path):
             'FILE=""\n'
             'for a in "$@"; do FILE="$a"; done\n'
             f'cd "{RAIZ}"\n'
-            f'exec "{PYTHON}" "{MAIN}" "$FILE" --check --no-emit\n',
+            f'exec {comando} check --no-emit "$FILE"\n',
             encoding="utf-8",
         )
         wrapper.chmod(0o755)
@@ -138,7 +139,7 @@ def _crear_wrapper_synapse(tmp_path):
 
 
 def _compilar_y_ejecutar(tmp_path, servidor, compilador):
-    bin_dir = _crear_wrapper_synapse(tmp_path)
+    bin_dir = _crear_wrapper_synapse(tmp_path, compilador)
     fuente = tmp_path / "probe_pipeline.syn"
     exe = tmp_path / "probe_pipeline.exe"
     fuente.write_text(DRIVER, encoding="utf-8")
