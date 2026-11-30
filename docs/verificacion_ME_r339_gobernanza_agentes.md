@@ -79,9 +79,13 @@ En el worktree principal hay cambios staged de r293 de otro agente. Al ejecutar
 aprobación. No se tocaron esos archivos: es el gate funcionando, no un fallo de
 r339.
 
-## Pendiente operativo
+## Estado operativo
 
-La aplicación real del ruleset requiere un administrador con `gh auth login`.
-El script está listo y validado sintácticamente, pero no se ejecutó contra
-GitHub desde este ME. También falta reemplazar el placeholder
-`@synapse-architect` de `.github/CODEOWNERS` por el handle/equipo real.
+- Ruleset `governance-protection` id `28359918` aplicado en `main` y
+  `release/**`: `enforcement=active`, `bypass_actors=[]`,
+  `current_user_can_bypass=never`, 30 checks requeridos, PR con 1 aprobación,
+  code owner review, última push aprobada y rama lineal.
+- `.github/CODEOWNERS` apunta al Arquitecto `@gedeon1972-svg`; ya no queda el
+  placeholder `@synapse-architect`.
+- La observación del worktree compartido quedó resuelta cuando r293 se integró
+  con su aprobación de tests; el gate bloqueó correctamente mientras faltaba.
