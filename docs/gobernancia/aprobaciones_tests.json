@@ -41,6 +41,21 @@
       "archivos": [
         "tests/opensyn/test_validation_loop_comportamiento.py"
       ]
+    },
+    {
+      "aprobado_por": "Arquitecto",
+      "fecha": "2026-11-30",
+      "me": "r344_lote_siguiente_s2",
+      "motivo": "Migración de H-PARIDAD-S1-S2: los 6 tests del lote cambian solo el fixture de compilación a S2 y eliminan menciones textuales a S1, con aserciones de comportamiento intactas; test_r343_ratchet_puertas_s1 se ajusta únicamente en la expectativa del repositorio congelado (158→152), cubriendo la baja honesta del baseline; los timeouts de compilación suben (test_installer 120→300 s; test_cluster_nodes y test_cluster_raft 240→600 s) porque el unity build gcc -O2 -static (sqlite3 de 257k líneas, 4 núcleos) tarda 116–210 s en esta máquina, sin cambiar aserciones.",
+      "archivos": [
+        "tests/auditoria/test_r331_lsp_compila.py",
+        "tests/auditoria/test_r343_ratchet_puertas_s1.py",
+        "tests/integration/test_cluster_nodes.py",
+        "tests/integration/test_cluster_raft.py",
+        "tests/integration/test_opensyn_doctor.py",
+        "tests/opensyn/test_installer.py",
+        "tests/syquex/test_sandbox_cover_r196.py"
+      ]
     }
   ]
 }

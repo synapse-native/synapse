@@ -1,8 +1,7 @@
 """Tests del comando `opensyn doctor` (Manual 7 6.1 / 2.1).
 
-El binario se compila con `python main.py opensyn/principal.syn -o
-dist/bin/opensyn.exe`; si no existe se omite la prueba para no acoplar la suite
-Python a un build nativo previo.
+Requiere `dist/bin/opensyn.exe` ya compilado; si no existe se omite la prueba
+para no acoplar la suite Python a un build nativo previo.
 """
 import os
 import subprocess

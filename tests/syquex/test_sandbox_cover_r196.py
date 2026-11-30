@@ -26,9 +26,15 @@ import pytest
 pytestmark = pytest.mark.syquex
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-sys.path.insert(0, PROJECT_ROOT)
 
-from pipeline import ejecutar_compilador
+
+def _s2():
+    for rel in ("dist/bin/synapse.exe", "synapse.exe", "dist/bin/synapse", "synapse"):
+        p = os.path.join(PROJECT_ROOT, rel)
+        if os.path.isfile(p):
+            return p
+    raise FileNotFoundError("No se encontró binario S2 (synapse.exe)")
+
 
 PROBE_SANDBOX = """#lang: es
 funcion principal() -> nulo:
@@ -59,7 +65,11 @@ class TestSandboxCoverR196:
         src = tmp_path / f"{nombre}.syn"
         src.write_text(fuente, encoding="utf-8")
         out = str(tmp_path / f"{nombre}.exe")
-        rc = ejecutar_compilador(str(src), output_path=out)
+        rc = subprocess.run(
+            [_s2(), str(src), "-o", out],
+            capture_output=True, text=True, timeout=240,
+            encoding="utf-8", errors="replace", cwd=PROJECT_ROOT,
+        ).returncode
         assert rc == 0, f"compilación {nombre} rc={rc}"
         assert os.path.exists(out), f"{nombre}.exe no generado"
         r = subprocess.run(

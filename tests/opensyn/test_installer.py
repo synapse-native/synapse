@@ -3,7 +3,7 @@
 tests/opensyn/test_installer.py — opensyn/installer.syn implementa instalacion.
 Manual 7 §2.3 / Manual 9 §5.2-5.4 / F29. TDD GREEN (ME_29_T5).
 cumple Manual 7 2.3
-cumple Manual 8 1.2 (entry point: main.py no pipeline.py)
+cumple Manual 8 §1.2 (entry point: compilador canónico S2)
 """
 import os
 import subprocess
@@ -20,10 +20,10 @@ def _compilar_syq(nombre, compilador):
     fuente = os.path.join(RAIZ, nombre)
     nombre_base = os.path.basename(nombre).rsplit('.', 1)[0] + '.exe'
     out = os.path.join(RAIZ, 'tests', 'fixtures', nombre_base)
-    # cumple Manual 8 1.2: compilador canonico S2 (main.py solo comparativo)
+    # cumple Manual 8 §1.2: compilador canónico S2
     cmd = [*compilador, fuente, '--output', out]
     proc = subprocess.run(
-        cmd, capture_output=True, text=True, timeout=120,
+        cmd, capture_output=True, text=True, timeout=300,
         encoding='utf-8', errors='replace', cwd=RAIZ,
     )
     return proc.returncode, proc.stdout + proc.stderr, out

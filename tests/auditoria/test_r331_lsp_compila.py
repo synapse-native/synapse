@@ -3,19 +3,29 @@
 `cmp_texto` (Manual 2 §5.1, Manual 8 §1.7.3). Regresión de 8a2f82b: el
 envoltorio se eliminó creyéndolo duplicado y lsp_v3.syn quedó con 80 usos
 de un símbolo inexistente.
+
+Migrado a S2 (H-PARIDAD-S1-S2, r344): usa el compilador canónico nativo.
 """
+import os
 import subprocess
-import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 
 
+def _s2():
+    for rel in ("dist/bin/synapse.exe", "synapse.exe", "dist/bin/synapse", "synapse"):
+        p = RAIZ / rel
+        if p.is_file():
+            return str(p)
+    raise FileNotFoundError("No se encontró binario S2 (synapse.exe)")
+
+
 def test_lsp_v3_compila_sin_cmp_texto_indefinida():
     r = subprocess.run(
-        [sys.executable, str(RAIZ / "main.py"),
-         str(RAIZ / "nucleo" / "lsp_v3.syn"), "--check", "--no-emit"],
-        cwd=str(RAIZ), capture_output=True, text=True, timeout=120)
+        [_s2(), "check", str(RAIZ / "nucleo" / "lsp_v3.syn")],
+        cwd=str(RAIZ), capture_output=True, text=True, timeout=300,
+        encoding="utf-8", errors="replace")
     salida = (r.stdout or "") + (r.stderr or "")
     assert r.returncode == 0, salida[-2000:]
     assert "cmp_texto' no definida" not in salida

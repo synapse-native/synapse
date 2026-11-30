@@ -5,22 +5,37 @@ Valida handshake criptográfico Ed25519, intercambio por canales remotos y recha
 """
 
 import os
+import subprocess
 import sys
+import uuid
+
 import pytest
 
 pytestmark = pytest.mark.integration
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
-
-from pipeline import ejecutar_compilador
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 TEMP_DIR = os.path.join(PROJECT_ROOT, '_test_cluster_temp')
 os.makedirs(TEMP_DIR, exist_ok=True)
 
 
+def _s2():
+    for rel in ("dist/bin/synapse.exe", "synapse.exe", "dist/bin/synapse", "synapse"):
+        p = os.path.join(PROJECT_ROOT, rel)
+        if os.path.isfile(p):
+            return p
+    raise FileNotFoundError("No se encontró binario S2 (synapse.exe)")
+
+
+def _compilar_s2(temp_syn):
+    r = subprocess.run(
+        [_s2(), temp_syn, "-o", temp_syn.replace(".syn", ".exe")],
+        capture_output=True, text=True, timeout=600,
+        encoding="utf-8", errors="replace", cwd=PROJECT_ROOT,
+    )
+    return r.returncode
+
+
 def _write_temp_syn(codigo: str) -> str:
-    import uuid
     temp_name = f"test_cluster_{uuid.uuid4().hex[:8]}.syn"
     temp_path = os.path.join(TEMP_DIR, temp_name)
     with open(temp_path, 'w', encoding='utf-8') as f:
@@ -48,7 +63,7 @@ funcion principal() -> nulo:
     retornar"""
     temp_syn = _write_temp_syn(codigo)
     try:
-        resultado = ejecutar_compilador(temp_syn, mostrar_tokens=False)
+        resultado = _compilar_s2(temp_syn)
         assert resultado == 0, f"Importación de std.cluster falló (código {resultado})"
     finally:
         _cleanup_temp_syn(temp_syn)
@@ -64,7 +79,7 @@ funcion principal() -> nulo:
     retornar"""
     temp_syn = _write_temp_syn(codigo)
     try:
-        resultado = ejecutar_compilador(temp_syn, mostrar_tokens=False)
+        resultado = _compilar_s2(temp_syn)
         assert resultado == 0, f"Compilación de generación de par falló (código {resultado})"
     finally:
         _cleanup_temp_syn(temp_syn)
@@ -83,7 +98,7 @@ funcion principal() -> nulo:
     retornar"""
     temp_syn = _write_temp_syn(codigo)
     try:
-        resultado = ejecutar_compilador(temp_syn, mostrar_tokens=False)
+        resultado = _compilar_s2(temp_syn)
         assert resultado == 0, f"Compilación de firma falló (código {resultado})"
     finally:
         _cleanup_temp_syn(temp_syn)
@@ -102,7 +117,7 @@ funcion principal() -> nulo:
     retornar"""
     temp_syn = _write_temp_syn(codigo)
     try:
-        resultado = ejecutar_compilador(temp_syn, mostrar_tokens=False)
+        resultado = _compilar_s2(temp_syn)
         assert resultado == 0, f"Compilación de verificación falló (código {resultado})"
     finally:
         _cleanup_temp_syn(temp_syn)
@@ -119,7 +134,7 @@ funcion principal() -> nulo:
     retornar"""
     temp_syn = _write_temp_syn(codigo)
     try:
-        resultado = ejecutar_compilador(temp_syn, mostrar_tokens=False)
+        resultado = _compilar_s2(temp_syn)
         assert resultado == 0, f"Compilación de inicio/detención falló (código {resultado})"
     finally:
         _cleanup_temp_syn(temp_syn)
@@ -142,7 +157,7 @@ funcion principal() -> entero:
     retornar 0"""
     temp_syn = _write_temp_syn(codigo)
     try:
-        resultado = ejecutar_compilador(temp_syn, mostrar_tokens=False)
+        resultado = _compilar_s2(temp_syn)
         assert resultado == 0, f"Compilación de rechazo falló (código {resultado})"
     finally:
         _cleanup_temp_syn(temp_syn)

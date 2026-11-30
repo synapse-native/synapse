@@ -13,7 +13,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent.parent
 TEST = "tests/auditoria/test_r343_ratchet_puertas_s1.py"
 BASELINE = RAIZ / "auditoria" / "harness_s1_baseline.txt"
-ESPERADOS = 158
+ESPERADOS = 152
 
 
 def _fallar(mensaje: str) -> None:

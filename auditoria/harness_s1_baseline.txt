@@ -37,7 +37,6 @@ tests/auditoria/test_r291_compilador_canonico.py
 tests/auditoria/test_r291b_harness_ratchet.py
 tests/auditoria/test_r300_formatter_comentarios.py
 tests/auditoria/test_r314_installer_workflow.py
-tests/auditoria/test_r331_lsp_compila.py
 tests/auditoria/test_r334_ci_artefactos.py
 tests/e2e/test_smoke_usuario_final.py
 tests/e2e_oracle_opensyn_ia_gguf.py
@@ -59,8 +58,6 @@ tests/integration/test_canales_adv_10.py
 tests/integration/test_channels.py
 tests/integration/test_cluster_10.py
 tests/integration/test_cluster_handshake_e2e.py
-tests/integration/test_cluster_nodes.py
-tests/integration/test_cluster_raft.py
 tests/integration/test_cobertura_d5.py
 tests/integration/test_codegen_d2_genericos.py
 tests/integration/test_codegen_d6_propagar.py
@@ -96,7 +93,6 @@ tests/integration/test_match.py
 tests/integration/test_match_adv_10.py
 tests/integration/test_memory_snapshots.py
 tests/integration/test_modularizacion_adv_10.py
-tests/integration/test_opensyn_doctor.py
 tests/integration/test_opensyn_e2e_local.py
 tests/integration/test_opensyn_hardware.py
 tests/integration/test_opensyn_integration.py
@@ -131,7 +127,6 @@ tests/integration/test_update_nativo.py
 tests/integration/test_verificacion_aot_e2e.py
 tests/integration/test_verificacion_formal_security.py
 tests/nucleo/test_modulos_compilan.py
-tests/opensyn/test_installer.py
 tests/opensyn/test_pipeline_multiagente_comportamiento.py
 tests/run_tests.py
 tests/security/test_slsa_sbom.py
@@ -143,7 +138,6 @@ tests/syquex/test_lexer.py
 tests/syquex/test_parser.py
 tests/syquex/test_r89.py
 tests/syquex/test_result.py
-tests/syquex/test_sandbox_cover_r196.py
 tests/syquex/test_structs.py
 tests/syquex/test_traductor.py
 tests/test_check_mode.py
