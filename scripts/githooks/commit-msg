@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# ============================================================================
+# COMMIT-MSG HOOK — Identidad obligatoria del agente IA
+# ============================================================================
+# Agrega el trailer `Agent: <id>` si falta, usando SYNAPSE_AGENT_ID,
+# `git config synapse.agent` o `.git/synapse_agent`. Si el mensaje declara
+# otro agente, bloquea el commit.
+#
+# El CI vuelve a verificarlo: --no-verify no evade el gate de servidor.
+# ============================================================================
+
+set -euo pipefail
+RAIZ=$(git rev-parse --show-toplevel 2>/dev/null)
+if [ -z "$RAIZ" ]; then
+    echo "commit-msg: no se pudo determinar la raíz del repo" >&2
+    exit 1
+fi
+
+ARCHIVO="$1"
+if [[ "$ARCHIVO" = /* ]] || [[ "$ARCHIVO" =~ ^[A-Za-z]:[\\/] ]]; then
+    :
+else
+    ARCHIVO="$RAIZ/$ARCHIVO"
+fi
+
+PYTHON=""
+if [ -x "$RAIZ/.venv/Scripts/python.exe" ]; then
+    PYTHON="$RAIZ/.venv/Scripts/python.exe"
+elif [ -x "$RAIZ/.venv/bin/python" ]; then
+    PYTHON="$RAIZ/.venv/bin/python"
+elif command -v python >/dev/null 2>&1; then
+    PYTHON=python
+elif command -v python3 >/dev/null 2>&1; then
+    PYTHON=python3
+elif command -v py >/dev/null 2>&1; then
+    PYTHON="py -3"
+else
+    echo "commit-msg: no se encontró un intérprete Python" >&2
+    exit 1
+fi
+
+if ! (cd "$RAIZ" && $PYTHON auditoria/verificar_agentes.py --preparar-mensaje "$ARCHIVO"); then
+    echo "❌ COMMIT BLOQUEADO: agente no registrado o trailer inválido" >&2
+    echo "   Protocolo: docs/gobernancia/AGENTES.md" >&2
+    exit 1
+fi

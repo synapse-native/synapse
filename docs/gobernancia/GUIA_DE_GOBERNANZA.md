@@ -18,6 +18,22 @@
    sintaxis, operadores ni características nuevas; S2 (`nucleo/*.syn`) es la
    fuente viva. Los tests nuevos usan `compilador_canonico` (S2 por defecto) y
    solo comparan contra S1 con `SYNAPSE_COMPILADOR=S1`.
+10. **Todo agente de IA debe estar registrado y identificado.** Sin id activo
+    en `docs/gobernancia/agentes_registrados.json`, trailer `Agent: <id>` y
+    aprobación de tests cuando corresponda, el commit se bloquea. El alta es
+    del Arquitecto, no del agente.
+
+## 🤖 GATE DE REGISTRO DE AGENTES (regla 10 mecanizada)
+
+El registro es `docs/gobernancia/agentes_registrados.json`; el protocolo
+operativo es `docs/gobernancia/AGENTES.md`. El agente se identifica con
+`scripts/agent_bootstrap.ps1 -AgentId <id>` (configura `synapse.agent` e instala
+los hooks). `commit-msg` agrega el trailer y `pre-commit`/CI lo verifican.
+
+Un test existente modificado, borrado, renombrado o copiado exige una entrada
+en `docs/gobernancia/aprobaciones_tests.json` con `aprobado_por: "Arquitecto"`.
+Un test nuevo no requiere aprobación. El archivo de aprobaciones está protegido
+por CODEOWNERS: un agente no puede aprobarse a sí mismo.
 
 ## 📖 GATE DE LECTURA PREVIA (regla 1 mecanizada)
 

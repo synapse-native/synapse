@@ -10,6 +10,8 @@
 #   - Scripts de depuración `_*.py` en la raíz (regla 12)
 #   - Módulos >1200 líneas sin registrar en D-9 (regla 13)
 #   - Funciones NUEVAS en nucleo/*.syn sin requiere/garantiza (Manual 2 §12)
+#   - Agente IA no registrado, commit sin trailer Agent: o test existente
+#     modificado sin aprobación explícita (docs/gobernancia/AGENTES.md)
 #
 # Además limpia artefactos de build (.o, *.exe, synapse_unity.c, test_*.txt,
 # .coverage, __pycache__/) antes del commit para mantener el working tree limpio.
@@ -47,6 +49,19 @@ else
     echo "pre-commit: no se encontró un intérprete Python" >&2
     exit 1
 fi
+
+# --- Gate de registro de agente IA (antes de limpiar o tocar nada) ---
+# cumple Manual 9 §6.2 + Manual 1 §7.4: identidad y trazabilidad obligatorias.
+echo "── Gate de registro de agente IA (auditoria/verificar_agentes.py) ──"
+if ! (cd "$RAIZ" && $PYTHON auditoria/verificar_agentes.py --staged); then
+    echo "❌ GOBERNANZA DE AGENTES — commit bloqueado" >&2
+    echo "" >&2
+    echo "  Registrá/identificá el agente: docs/gobernancia/AGENTES.md" >&2
+    echo "  Bootstrap:  powershell -File scripts/agent_bootstrap.ps1 -AgentId <id>" >&2
+    echo "  Tests:      docs/gobernancia/aprobaciones_tests.json" >&2
+    exit 1
+fi
+echo "✅ Agente registrado y tests protegidos OK"
 
 # --- Limpieza de artefactos de build antes del commit (SOLO no rastreados) ---
 # ENDURECIMIENTO: antes hacía `find -delete` sobre TODO el árbol: un archivo

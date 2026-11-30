@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "actualizado": "2026-11-28",
+  "desde_commit": "b50cac2ef711687e8cc4cca64fa108d50ca64c65",
+  "protocolo": "docs/gobernancia/AGENTES.md",
+  "aprobaciones_tests": "docs/gobernancia/aprobaciones_tests.json",
+  "agentes": [
+    {
+      "id": "opencode",
+      "nombre": "opencode",
+      "estado": "activo",
+      "autorizado": true,
+      "notas": "Agente CLI de opencode. Debe identificarse con Agent: opencode."
+    },
+    {
+      "id": "codebuff",
+      "nombre": "Codebuff",
+      "estado": "activo",
+      "autorizado": true,
+      "notas": "Agente identificado en el commit r331 (b61bb60). Debe identificarse con Agent: codebuff."
+    },
+    {
+      "id": "synapse-agent",
+      "nombre": "Synapse Agent",
+      "estado": "historico",
+      "autorizado": false,
+      "notas": "Agente histórico (commits 72a763c, 3a2b7ed, fd090ca). Requiere reautorización explícita del Arquitecto para volver a commitear."
+    }
+  ]
+}

@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main, develop, '**' ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, develop, 'release/**' ]
 
 permissions:
   contents: read
@@ -587,8 +587,9 @@ jobs:
         id: base
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin main --depth=1 2>/dev/null || true
-            BASE=$(git merge-base origin/main HEAD 2>/dev/null || echo HEAD~1)
+            BASE_BRANCH="${{ github.base_ref }}"
+            git fetch origin "$BASE_BRANCH" --depth=1 2>/dev/null || true
+            BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || echo HEAD~1)
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo HEAD)
           fi
@@ -629,8 +630,9 @@ jobs:
         id: base
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin main --depth=1 2>/dev/null || true
-            BASE=$(git merge-base origin/main HEAD 2>/dev/null || echo HEAD~1)
+            BASE_BRANCH="${{ github.base_ref }}"
+            git fetch origin "$BASE_BRANCH" --depth=1 2>/dev/null || true
+            BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || echo HEAD~1)
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo HEAD)
           fi
@@ -704,8 +706,9 @@ jobs:
         id: base
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin main --depth=1 2>/dev/null || true
-            BASE=$(git merge-base origin/main HEAD 2>/dev/null || echo HEAD~1)
+            BASE_BRANCH="${{ github.base_ref }}"
+            git fetch origin "$BASE_BRANCH" --depth=1 2>/dev/null || true
+            BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || echo HEAD~1)
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo HEAD)
           fi
@@ -713,6 +716,41 @@ jobs:
 
       - name: Verificar lectura previa (CI)
         run: python auditoria/registrar_lectura.py --verificar-ci --base "${{ steps.base.outputs.ref }}"
+
+  gobernanza-agentes:
+    # Gate de registro de agentes IA (docs/gobernancia/AGENTES.md): todo commit
+    # del PR debe declarar `Agent: <id>` de un agente activo. Los tests
+    # existentes solo se tocan con aprobación explícita del Arquitecto.
+    # Este job es REQUIRED en branch protection: --no-verify no lo evade.
+    runs-on: ubuntu-latest
+    needs: lint-and-check
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Calcular base para diff incremental
+        id: base
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE_BRANCH="${{ github.base_ref }}"
+            git fetch origin "$BASE_BRANCH" --depth=1 2>/dev/null || true
+            BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || echo HEAD~1)
+          else
+            BASE=$(git rev-parse HEAD~1 2>/dev/null || echo HEAD)
+          fi
+          echo "ref=$BASE" >> "$GITHUB_OUTPUT"
+
+      - name: Validar registro de agentes
+        run: python auditoria/verificar_agentes.py --validar-registro
+
+      - name: Verificar commits, tests y MTS (CI)
+        run: python auditoria/verificar_agentes.py --ci --base "${{ steps.base.outputs.ref }}"
 
   auditoria:
     # Gate de alineación con los manuales (R31): ningún push/PR puede introducir
@@ -739,8 +777,9 @@ jobs:
         id: base
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin main --depth=1 2>/dev/null || true
-            BASE=$(git merge-base origin/main HEAD 2>/dev/null || echo HEAD~1)
+            BASE_BRANCH="${{ github.base_ref }}"
+            git fetch origin "$BASE_BRANCH" --depth=1 2>/dev/null || true
+            BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || echo HEAD~1)
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo HEAD)
           fi
@@ -794,8 +833,9 @@ jobs:
         id: base
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin main --depth=1 2>/dev/null || true
-            BASE=$(git merge-base origin/main HEAD 2>/dev/null || echo HEAD~1)
+            BASE_BRANCH="${{ github.base_ref }}"
+            git fetch origin "$BASE_BRANCH" --depth=1 2>/dev/null || true
+            BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || echo HEAD~1)
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo HEAD)
           fi
@@ -859,8 +899,9 @@ jobs:
         id: base
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin main --depth=1 2>/dev/null || true
-            BASE=$(git merge-base origin/main HEAD 2>/dev/null || echo HEAD~1)
+            BASE_BRANCH="${{ github.base_ref }}"
+            git fetch origin "$BASE_BRANCH" --depth=1 2>/dev/null || true
+            BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || echo HEAD~1)
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo HEAD)
           fi

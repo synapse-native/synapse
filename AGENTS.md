@@ -18,9 +18,27 @@ trabajando en este repositorio con opencode (Windows).
    anti-olvido: citas grep-chequeables del manual en el plan y en el código)
 6. `docs/gobernancia/CONTROL_ALINEACION.md` (gate verificable de alineación:
    lectura citada + expediente `docs/alineacion/<ME>.md` + oráculos ejecutados)
+7. `docs/gobernancia/AGENTES.md` (registro obligatorio, identidad `Agent:` y
+   aprobaciones de tests)
+
+## REGISTRO OBLIGATORIO DEL AGENTE (antes de cualquier otra acción)
+
+Ningún agente de IA puede trabajar sin estar activo y autorizado en
+`docs/gobernancia/agentes_registrados.json`. La primera acción de la sesión es:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/agent_bootstrap.ps1 -AgentId <id>
+```
+
+Eso valida el id, configura `git config synapse.agent <id>` e instala
+`core.hooksPath=scripts/githooks`. Si el id no está activo, DETENTE y pide al
+Arquitecto el alta; no te auto-registres ni inventes un id. Todo commit lleva el
+trailer `Agent: <id>`. Modificar un test existente exige aprobación explícita
+del Arquitecto en `docs/gobernancia/aprobaciones_tests.json`.
 
 ## SECUENCIA DE ARRANQUE (obligatoria, en orden, antes de escribir código)
 
+0. Regístrate y verifica tu identidad (sección anterior). Si no puedes, DETENTE.
 1. Lee `MEMORIA_PROYECTO.md` (secciones 1 y 2). Deriva TU MISIÓN de la línea
    "Fase del roadmap": fase actual y micro-entregable en curso. NO inventes
    una misión global.
@@ -47,7 +65,11 @@ trabajando en este repositorio con opencode (Windows).
   antes verifica en bitácora/memoria si la desviación ya fue registrada y
   ratificada (decisiones D-*, hallazgos H-*). No "corrijas" decisiones aprobadas.
 - LOS TESTS SON INMUTABLES: modificarlos exige aprobación previa y explícita
-  del Arquitecto. Si un test y su fixture/manual discrepan: DETENTE Y PREGUNTA.
+  del Arquitecto, registrada en `docs/gobernancia/aprobaciones_tests.json`.
+  Si un test y su fixture/manual discrepan: DETENTE Y PREGUNTA.
+- TODO AGENTE DE IA DEBE ESTAR REGISTRADO: id activo en
+  `docs/gobernancia/agentes_registrados.json`, trailer `Agent: <id>` en cada
+  commit y gate `gobernanza-agentes` en CI. Sin registro no hay commit.
 - NO INVENTES nada: APIs, símbolos o secciones de manual no documentadas no existen.
 - Cero deuda sin seguimiento (resolver o registrar con resolución asignada);
   código muerto se elimina; módulos >1200 líneas requieren registro D-9.
@@ -78,6 +100,8 @@ trabajando en este repositorio con opencode (Windows).
    - `.venv\Scripts\python.exe main.py <archivo.syn>` — compila a `.exe`; ejecútalo.
    - `.venv\Scripts\python.exe -m pytest <ruta-de-tests> -v` — suite afectada + regresión.
    - `.venv\Scripts\python.exe auditoria\verificar_alineacion.py` — 0 brechas, obligatorio.
+   - `python auditoria/verificar_agentes.py --validar-registro` — registro y
+     protocolo de agentes válidos (regla 10).
    - `python auditoria/alineacion.py --verificar --me <id>` — cita textual ↔
      código ↔ oráculos ejecutados (deja `auditoria/evidencia/<cambio_hash>.json`).
 3b. Gate MTS (fase 4b, obligatorio si hay `docs/plan_ME_<id>.md`):
@@ -103,6 +127,6 @@ trabajando en este repositorio con opencode (Windows).
 
 ## INSTRUCCIÓN FINAL
 
-Tu primera acción de esta sesión es el paso 1 de la secuencia de arranque.
-Reporta en una línea (fase, ME en curso, tu tarea) antes de proponer
-cualquier cambio de código.
+Tu primera acción de esta sesión es el paso 0 (registro/identidad) y luego el
+paso 1 de la secuencia de arranque. Reporta en una línea (fase, ME en curso,
+tu tarea) antes de proponer cualquier cambio de código.
