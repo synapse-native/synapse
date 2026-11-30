@@ -984,3 +984,12 @@ test_oraculos_r183_coincidir_bloques.py 7/7 (RED 5/2 confirmado); bootstrap
 S2==S3 d8493487…397a944; expediente r183.md huella 19d51d2bf8e46079;
 verificar_alineacion SIN BRECHAS; contrastar PASA; MTO OBL-M3-07; unit 510/510;
 r180 4/4; r11 5/5. Reporte: docs/reportes/R183.md
+
+- **R335 / ME r335_suite_reparacion (ARCHIVADO 2026-11-30, r353):**
+  Plan `docs/plan_ME_r335_suite_reparacion.md` proponia soluciones a lentitud y skips (246): cache extendida, bootstrap automatico, toolchain bundled, CI deps, mocks, TDD->fail, medicion en CI, markers slow. Contenido se solapa con r349 (suite confiabilidad fase 1) y r354 (fusion completa). **Decision:** archivado como `docs/historial/plan_ME_r335_suite_reparacion.md`; referenciar r349/r354 en Plan Maestro. No se ejecuta como ME independiente.
+- **Reportes historicos creados retrospectivamente (r353, 2026-11-30):**
+  - `R299b.md`: contratos `cumple/garantiza` en std/ (118 funciones, deuda H-R285-2: 299->237)
+  - `R323b.md`: fix escape C de `_gdir` en Windows (bootstrap, commit `f087cb5`)
+  - `R333.md`: restauracion 6 envoltorios FFI en std.texto (ratchet deduplicacion, commit `0e810ce`)
+  - `R334.md`: instalacion WABT Windows desde release oficial CI (commits `cee1784`/`5dd366e`/`adb2a44`/`ef0cd3f`)
+

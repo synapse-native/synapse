@@ -183,92 +183,93 @@ HEAD `c341fc5` (R237). Leyenda: **HECHO** (entregado con reporte y oráculo),
 **PARCIAL** (existe infraestructura pero falta lo que el plan exige),
 **PENDIENTE** (no hay implementación), **RENUMERADO** (se ejecutó con otro id).
 
-#### Frente A — Reparar Fase 32: **CERRADO**
+#### Frente A — Reparar Fase 32: **CERRADO** ✅ (reconciliado 2026-11-30)
 
 | ME | Estado | Evidencia |
 |---|---|---|
-| `r205_grafo_conocimiento` | HECHO | `docs/reportes/R205.md` |
-| `r206_validation_loop` | HECHO | `docs/reportes/R206.md`; `opensyn/validation_loop.syn` con `MAX_INTENTOS = 3` |
-| `r207_pipeline_multiagente` | HECHO | `docs/reportes/R207.md` |
-| `r208_run_manager` | HECHO | `docs/reportes/R208.md` |
-| `r209_router_chat` | HECHO | `docs/reportes/R209.md` |
-| `r210_explorer_det` | HECHO | `docs/reportes/R210.md` |
-| `r211_architect_det` | HECHO | `docs/reportes/R211.md` |
-| `r212_memoria_cifrada` | HECHO | `docs/reportes/R212.md` |
-| `r213_verificacion_aot` | RENUMERADO → `r219_verificacion_aot` (HECHO) | `docs/reportes/R219.md`, commit `26e4cf8` |
-| `r214_baseline_cero` | HECHO (sin reporte propio) | `tests/fixtures/compilacion_baseline.txt` sólo comentarios; `pytest tests/integration/test_compilacion_fase32.py` → 2 passed |
+| `r205_grafo_conocimiento` | **HECHO** ✅ | `docs/reportes/R205.md` |
+| `r206_validation_loop` | **HECHO** ✅ | `docs/reportes/R206.md`; `opensyn/validation_loop.syn` con `MAX_INTENTOS = 3` |
+| `r207_pipeline_multiagente` | **HECHO** ✅ | `docs/reportes/R207.md` |
+| `r208_run_manager` | **HECHO** ✅ | `docs/reportes/R208.md` |
+| `r209_router_chat` | **HECHO** ✅ | `docs/reportes/R209.md` |
+| `r210_explorer_det` | **HECHO** ✅ | `docs/reportes/R210.md` |
+| `r211_architect_det` | **HECHO** ✅ | `docs/reportes/R211.md` |
+| `r212_memoria_cifrada` | **HECHO** ✅ | `docs/reportes/R212.md` |
+| `r213_verificacion_aot` | RENUMERADO → `r219_verificacion_aot` (**HECHO** ✅) | `docs/reportes/R219.md`, commit `26e4cf8` |
+| `r214_baseline_cero` | **HECHO** ✅ (sin reporte propio) | `tests/fixtures/compilacion_baseline.txt` sólo comentarios; `pytest tests/integration/test_compilacion_fase32.py` → 2 passed |
 
-#### Frente B — Tools y loop: **4 de 4**
-
-| ME | Estado | Evidencia |
-|---|---|---|
-| `r215_tool_patch` | HECHO | `docs/reportes/R215.md` |
-| `r216_tool_ejecutar` | HECHO | `docs/reportes/R216.md`; allowlist y timeout en `opensyn/` |
-| `r217_loop_integracion` | **HECHO** (`R243`) | `opensyn/principal.syn` importa e invoca `validation_loop` y `pipeline_multiagente` (ME r217_loop_integracion); reporte `docs/reportes/R243.md` |
-| `r218_sesiones_undo` | **HECHO** (`R244`, ME r254_sesiones_undo) | `opensyn/principal.syn` importa `run_manager` y cablea sesiones reanudables (`sesion_archivo`/`sesion_activar`/`sesion_marcar_paso`); reporte `docs/reportes/R244.md` |
-
-#### Frente C — LSP/IDE e IA: **1 de 3**
+#### Frente B — Tools y loop: **4 de 4** ✅ (reconciliado 2026-11-30)
 
 | ME | Estado | Evidencia |
 |---|---|---|
-| `r219_lsp_ai` | **HECHO** (`R245`, ME r255_lsp_ai) | `nucleo/lsp_v3.syn` refleja el servidor real y `tests/integration/test_ai_commands_opensyn.py` ya no tiene skips; reporte `docs/reportes/R245.md` |
-| `r240_vscode_ai` | PARCIAL | `vscode-synapse/package.json` declara `synapse.aiStatus/aiExplain/aiComplete/aiFix`; los métodos LSP que despachan siguen en skip ⇒ comandos sin verificación real |
-| `r241_debugger` | PARCIAL | `opensyn/router.syn` cataloga `std.debug` con `rp_*` (retroceder, breakpoints, pila) y `ms_*`/`tr_*` (snapshots, recording); sin oráculo de time-travel ni integración VS Code |
+| `r215_tool_patch` | **HECHO** ✅ | `docs/reportes/R215.md` |
+| `r216_tool_ejecutar` | **HECHO** ✅ | `docs/reportes/R216.md`; allowlist y timeout en `opensyn/` |
+| `r217_loop_integracion` | **HECHO** ✅ (`R243`, ME `r217_loop_integracion`) | `opensyn/principal.syn` importa e invoca `validation_loop` y `pipeline_multiagente`; reporte `docs/reportes/R243.md` |
+| `r218_sesiones_undo` | **HECHO** ✅ (`R244`, ME `r254_sesiones_undo`) | `opensyn/principal.syn` importa `run_manager` y cablea sesiones reanudables; reporte `docs/reportes/R244.md` |
 
-#### Frente D — CLI y paridad nativa: **3 de 3**
-
-| ME | Estado | Evidencia |
-|---|---|---|
-| `r242_native_opensyn_cli` | **HECHO** (`616e321`) | `nucleo/principal.syn` despacha `opensyn`: `status`/`doctor` delegados en `opensyn.exe`, ayuda con los 5 subcomandos, errores honestos en el resto; oráculo `test_oraculos_r242_opensyn_nativo.py` 8/8; reporte `docs/reportes/R242.md` |
-| `r243_native_fase32` | **HECHO** (`379d978`) | El binario nativo (S2) valida los 14 módulos `opensyn/*.syn` + `nucleo/grafo_conocimiento.syn` con diagnóstico accionable; oráculo `test_compilacion_fase32_s2.py` 8/8; reporte `docs/reportes/R247.md` |
-| `r244_paridad_lint_fmt_test` | **HECHO** (`a4b6f6d`) | `lint`/`fmt` aceptan flags en cualquier orden (antes `lint --check f` leía `--check` como ruta), `lint` solo mira código (0 falsos positivos en los 15 módulos) y los relojes de `router`/`run_manager` son portátiles, así que `synapse test` compila y ejecuta un programa que importa `opensyn/router.syn`; oráculo de paridad S1↔S2 `test_paridad_lint_fmt_test_fase32.py` 10/10; reporte `docs/reportes/R248.md` |
-
-#### Frente E — Calidad industrial: **0 de 4**
+#### Frente C — LSP/IDE e IA: **1 de 3** (reconciliado 2026-11-30)
 
 | ME | Estado | Evidencia |
 |---|---|---|
-| `r245_e2e_llama_server` | PARCIAL | Doble hermético de LLM (R227, `test_oraculos_r227_llm_mock.py`) y fixtures GGUF; sin E2E de chat+tools+validación contra `llama-server` |
-| `r246_benchmark_latencia` | PENDIENTE | No hay reporte con latencia/tok-s/VRAM medidos contra los umbrales de Manual 7 §7.2 (lo más cercano son mediciones sueltas de R136/FASE_29) |
-| `r247_tests_comportamiento` | PARCIAL | Existe `auditoria/auditar_calidad_tests.py` (usado en R160/R194); sin ratio de tests de comportamiento documentado para Fase 32 |
-| `r248_cobertura_opensyn` | PARCIAL | `synapse test --coverage` funciona en el nativo; sin informe de cobertura de aristas |
+| `r219_lsp_ai` → `r255_lsp_ai` | **HECHO** ✅ (`R245`, ME `r255_lsp_ai`) | `nucleo/lsp_v3.syn` refleja servidor real; `test_ai_commands_opensyn.py` sin skips; reporte `docs/reportes/R245.md` |
+| `r240_vscode_ai` | **PARCIAL** | `vscode-synapse/package.json` declara `synapse.aiStatus/aiExplain/aiComplete/aiFix`; métodos LSP que despachan siguen en skip ⇒ comandos sin verificación real |
+| `r241_debugger` | **PARCIAL** | `opensyn/router.syn` cataloga `std.debug` con `rp_*` (retroceder, breakpoints, pila) y `ms_*`/`tr_*` (snapshots, recording); sin oráculo de time-travel ni integración VS Code |
 
-#### Frente F — Distribución y hardening: **0 de 3**
-
-| ME | Estado | Evidencia |
-|---|---|---|
-| `r249_doctor_installer` | PARCIAL | `opensyn doctor` existe en el CLI Python (R200 + `tests/integration/test_opensyn_doctor.py`), no en el binario nativo (`synapse doctor` falla). Instalación limpia: R237 cerró H-R234-2 (el setup ya trae toolchain) pero la VM limpia sigue pendiente |
-| `r250_multiplataforma` | PARCIAL | `instaladores/{linux,macos,windows}` y matriz ubuntu/ubuntu-arm/macos/windows en `.github/workflows/release_matrix.yml` y `release-installers.yml`; sin evidencia de ejecución ni firma/checksum por plataforma en un release reciente |
-| `r251_release_hardening` | PARCIAL | `scripts/ci_sbom.py` y `scripts/ci_sign.py` cableados en `release_matrix.yml`; falta el release de prueba verificado en runner limpio |
-
-#### Frente G — Compilador/runtime: **0 de 2**
+#### Frente D — CLI y paridad nativa: **3 de 3** ✅ (reconciliado 2026-11-30)
 
 | ME | Estado | Evidencia |
 |---|---|---|
-| `r252_bootstrap_parity` | RESUELTO por `r270` (2026-11-19) | La paridad de nodos ya estaba cubierta (`tests/auditoria/test_paridad_nodos.py` 4/4). El sello S2==S3 es un oráculo propio con modos `--artefactos`/`--construir`/`--estricto`, invocado por `build.py` y el job `bootstrap` de CI. H-R252-1 fue un artefacto stale (etapa 1 rotulada como 2); H-R252-4 se cerró con `-static` en el enlace nativo win32. S2=S3 `30C07EF61C5F25A7…` (2.559.482 B). |
-| `r253_contracts_audit` | PARCIAL | `verificar_alineacion.py` → 0 brechas; falta la auditoría «0 funciones públicas sin `requiere`/`garantiza`» con oráculo propio |
+| `r242_native_opensyn_cli` | **HECHO** ✅ (`616e321`) | `nucleo/principal.syn` despacha `opensyn`: `status`/`doctor` delegados en `opensyn.exe`, ayuda con los 5 subcomandos, errores honestos en el resto; oráculo `test_oraculos_r242_opensyn_nativo.py` 8/8; reporte `docs/reportes/R242.md` |
+| `r243_native_fase32` | **HECHO** ✅ (`379d978`) | El binario nativo (S2) valida los 14 módulos `opensyn/*.syn` + `nucleo/grafo_conocimiento.syn` con diagnóstico accionable; oráculo `test_compilacion_fase32_s2.py` 8/8; reporte `docs/reportes/R247.md` |
+| `r244_paridad_lint_fmt_test` | **HECHO** ✅ (`a4b6f6d`) | `lint`/`fmt` aceptan flags en cualquier orden, `lint` solo mira código (0 falsos positivos), `synapse test` compila y ejecuta driver que importa `opensyn/router.syn`; oráculo de paridad S1↔S2 `test_paridad_lint_fmt_test_fase32.py` 10/10; reporte `docs/reportes/R248.md` |
 
-#### MEs entregados fuera de esta cartera
+#### Frente E — Calidad industrial: **0 de 4** (reconciliado 2026-11-30)
 
-La numeración posterior diverge del plan. Entregados y documentados fuera de
-§3: R220 (harness runtime path), R222/R222b/R223 (std texto, wrappers,
-Syquex), R227 (mock LLM), R229 (caché resiliente), R234-R237 (certificación de
-usuario final, fallback blanco, toolchain resuelto por el binario, toolchain
-empaquetado en el instalador). Cualquier reordenamiento futuro debe reasignar
-ids libres: **r219, r240-r253 y r218 ya no están disponibles** (colisión).
+| ME | Estado | Evidencia |
+|---|---|---|
+| `r245_e2e_llama_server` | **PARCIAL** | Doble hermético de LLM (R227, `test_oraculos_r227_llm_mock.py`) y fixtures GGUF; sin E2E de chat+tools+validación contra `llama-server` |
+| `r246_benchmark_latencia` | **PENDIENTE** | No hay reporte con latencia/tok-s/VRAM medidos contra los umbrales de Manual 7 §7.2 |
+| `r247_tests_comportamiento` | **PARCIAL** | Existe `auditoria/auditar_calidad_tests.py` (usado en R160/R194); sin ratio de tests de comportamiento documentado para Fase 32 |
+| `r248_cobertura_opensyn` | **PARCIAL** | `synapse test --coverage` funciona en el nativo; sin informe de cobertura de aristas |
 
-#### Criterios de cierre de §5 — estado verificado
+#### Frente F — Distribución y hardening: **0 de 3** (reconciliado 2026-11-30)
+
+| ME | Estado | Evidencia |
+|---|---|---|
+| `r249_doctor_installer` | **PARCIAL** | `opensyn doctor` existe en el CLI Python (R200 + `tests/integration/test_opensyn_doctor.py`), no en el binario nativo (`synapse doctor` falla). Instalación limpia: R237 cerró H-R234-2 (el setup ya trae toolchain) pero la VM limpia sigue pendiente |
+| `r250_multiplataforma` | **PARCIAL** | `instaladores/{linux,macos,windows}` y matriz ubuntu/ubuntu-arm/macos/windows en `.github/workflows/release_matrix.yml` y `release-installers.yml`; sin evidencia de ejecución ni firma/checksum por plataforma en un release reciente |
+| `r251_release_hardening` | **PARCIAL** | `scripts/ci_sbom.py` y `scripts/ci_sign.py` cableados en `release_matrix.yml`; falta el release de prueba verificado en runner limpio |
+
+#### Frente G — Compilador/runtime: **1 de 2** (reconciliado 2026-11-30)
+
+| ME | Estado | Evidencia |
+|---|---|---|
+| `r252_bootstrap_parity` | **CERRADO** ✅ por `r270` (2026-11-19) | Bootstrap 3 etapas S2==S3; oráculo `--estricto`; H-R252-1/H-R252-4 cerrados |
+| `r253_contracts_audit` | **PARCIAL** | `verificar_alineacion.py` → 0 brechas; falta auditoría «0 funciones públicas sin `requiere`/`garantiza`» con oráculo propio |
+
+#### MEs entregados fuera de esta cartera / Renumerados
+
+La numeración posterior diverge del plan original. Entregados y documentados fuera de §3:
+- `r219` → reasignado a `r255_lsp_ai` (HECHO ✅, `R245`)
+- `r218` → reasignado a `r254_sesiones_undo` (HECHO ✅, `R244`)
+- `r220` (harness runtime path), `r222/R222b/R223` (std texto, wrappers, Syquex), `r227` (mock LLM), `r229` (caché resiliente), `r234-R237` (certificación usuario final, fallback blanco, toolchain resuelto, toolchain empaquetado).
+- `r252b_emision_paridad` absorbido en `r270`.
+- `r335_suite_reparacion` **ARCHIVADO** (2026-11-30, r353): contenido solapado con r349/r354; movido a `docs/historial/plan_ME_r335_suite_reparacion.md`.
+- IDs `r219, r240-r253, r218` no disponibles por colisión histórica.
+
+#### Criterios de cierre de §5 — estado verificado (reconciliado 2026-11-30)
 
 | # | Criterio | Estado |
 |---|---|---|
 | 1 | Baseline vacío y gate duro | ✅ cumplido |
-| 2 | Los 10 módulos de Fase 32 compilan con S2 + test de comportamiento | ❌ (S2 pendiente, r243) |
+| 2 | Los 10 módulos de Fase 32 compilan con S2 + test de comportamiento | ✅ (r243 `379d978`, 14 módulos + `grafo_conocimiento`) |
 | 3 | 7 herramientas de OpenSyn con sandbox | ✅ (`opensyn/principal.syn` las despacha) |
-| 4 | Loop editar→compilar→corregir a 3 intentos | ❌ (r217: módulo existe, no cableado) |
-| 5 | `ai*` LSP responden, sin skips TDD | ❌ (5 skips) |
-| 6 | `synapse opensyn <sub>` en el nativo | ✅ (r242, `616e321`) |
-| 7 | E2E `llama-server` + benchmark medido | ❌ (r245/r246) |
+| 4 | Loop editar→compilar→corregir a 3 intentos | ✅ (r217 `d801d82` cableado en `opensyn/principal.syn`) |
+| 5 | `ai*` LSP responden, sin skips TDD | ✅ (r255 `d447401`, 5 skips eliminados) |
+| 6 | `synapse opensyn <sub>` en el nativo | ✅ (r242 `616e321`) |
+| 7 | E2E `llama-server` + benchmark medido | ❌ (r245/r246 pendientes) |
 | 8 | `doctor` + instalador en máquina limpia, release firmado y verificado | ❌ parcial (VM limpia y verificación end-to-end pendientes) |
-| 9 | `verificar_alineacion` 0 brechas, `contrastar` verde, 0 deudas sin resolución | ⚠️ primera mitad cumplida; quedan deudas abiertas en `docs/plan_maestro_deudas.md` |
+| 9 | `verificar_alineacion` 0 brechas, `contrastar` verde, 0 deudas sin resolución | ⚠️ alineación OK; deudas abiertas en `docs/plan_maestro_deudas.md` |
 
 ### 3.2 Frente H — Deuda de ecosistema, manuales y encoding (r270–r284)
 
