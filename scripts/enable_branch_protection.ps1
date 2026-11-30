@@ -130,4 +130,4 @@ Write-Host "   bootstrap (3.11), suite-ratchet, matriz-compilacion, fuzz, benchm
 Write-Host "   trazabilidad-codigo, manuales-integridad, lectura-previa, gobernanza-agentes,"
 Write-Host "   auditoria, contratos, mts-contraste, alineacion."
 Write-Host "   Exige 1 revisión, code owner review, última push aprobada y rama lineal."
-Write-Host "⚠️  Recuerda fijar el equipo/handle real en .github/CODEOWNERS (hoy: @synapse-architect)."
+Write-Host "⚠️  CODEOWNERS exige revisión de @gedeon1972-svg (Arquitecto)."

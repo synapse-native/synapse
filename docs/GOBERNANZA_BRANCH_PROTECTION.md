@@ -32,6 +32,14 @@ Aplicar a `main` y a `release/**`:
    puede reabrir el hueco H3.
 4. Incluye `deletion`, `non_fast_forward` y `required_linear_history`.
 
+## Estado aplicado (2026-11-29)
+
+Ruleset `governance-protection` id `28359918`, `enforcement: active`, target
+`main` + `release/**`, `bypass_actors: []` y `current_user_can_bypass: never`.
+Incluye 30 checks requeridos, PR con 1 aprobación, revisión de code owner,
+`require_last_push_approval`, `required_linear_history`, `deletion` y
+`non_fast_forward`. Aplicado con `gh` admin y verificado por API.
+
 ## Cadena resultante (defensa en profundidad)
 
 ```
