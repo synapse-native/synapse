@@ -264,6 +264,14 @@ gates → commit → docs post-commit) y cita Manual X §Y en cada archivo tocad
   test. Nota: la referencia a «r354 (fusión completa)» del archivo de r335 es
   otra deuda aún no definida; este ME usa el id con sufijo
   `r354_lote_siguiente_s2`.
+- **H-R301B-1 (CERRADO 2026-12-01, ME r301b, commit `f4075a7` — deriva del generador combinado):**
+  `nucleo/generator.syn` no era la salida de `nucleo/generador/*.syn`; el test
+  r301 estaba rojo en HEAD (rebuild vs combinado: 5 inserciones / 129
+  deleciones). Causa: bloques r292 editados solo en el combinado y dos
+  `requiere: 1 == 1` solo en los submódulos. **Resolución aplicada:** backport de
+  los 8 bloques a los submódulos y regeneración; el combinado solo difiere de
+  HEAD en las 4 líneas de los dos `requiere:`. Evidencia:
+  `docs/reportes/R301b.md`, `auditoria/evidencia/b85a03a5dc190a09.json`.
 - **H-R252-1 (RETIRADO 2026-11-19: FALSO POSITIVO DE MEDICIÓN), texto original conservado como registro:**
   Medido con la cadena real (`build.py --skip-test`, rc=0), el sello PASA:
   etapa 2 y etapa 3 son ambas salidas del emisor nativo y valen
