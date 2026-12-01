@@ -9,7 +9,7 @@
       "Tool: synapse-sbom-2.1",
       "Organization: Synapse Project"
     ],
-    "created": "2026-12-01T14:53:54Z"
+    "created": "2026-12-01T15:03:02Z"
   },
   "packages": [
     {
@@ -20,12 +20,12 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "d2cf8746039787b8cf249dfd9d4b695083a9b9d1"
+        "packageVerificationCodeValue": "135a013c23eb0e335ed0bc1172f5e2e1dfc62022"
       },
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "1394becda67074fb259e3101f81095937bde5a2decd7f9f27d66c995c3301130"
+          "checksumValue": "37be7928a6ce9d74f4c86a4f1164a7f8e7d364076efcb6a8699dac9726c2b0c1"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -4773,14 +4773,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "ca43f7038753ecfb6f97fb8578fa6198fc27399b97f5b26837402f21b395f8a5"
+          "checksumValue": "a0ed5aff789d21645317b23996c6b8005ba5d901c3a0c6eb81d448ccb1316261"
         }
       ],
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
-      "size": 17987
+      "size": 18771
     },
     {
       "SPDXID": "SPDXRef-FILE-5fefe766c003",
@@ -36661,6 +36661,25 @@
       "size": 9678
     },
     {
+      "SPDXID": "SPDXRef-FILE-29180a345c8c",
+      "name": "tests/auditoria/test_verificar_agentes_base_previa.py",
+      "versionInfo": "1.0.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "49502eb3cb087cdee37b7496345570a12d6e09e4c0206967f7eabfdb35ea32cb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "SOURCE",
+      "size": 4118
+    },
+    {
       "SPDXID": "SPDXRef-FILE-63d8ee972884",
       "name": "tests/auditoria/test_verificar_contratos.py",
       "versionInfo": "1.0.0",
@@ -52266,7 +52285,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "ca43f7038753ecfb6f97fb8578fa6198fc27399b97f5b26837402f21b395f8a5"
+          "checksumValue": "a0ed5aff789d21645317b23996c6b8005ba5d901c3a0c6eb81d448ccb1316261"
         }
       ]
     },
@@ -69051,6 +69070,16 @@
       ]
     },
     {
+      "fileName": "tests/auditoria/test_verificar_agentes_base_previa.py",
+      "SPDXID": "SPDXRef-FILE-29180a345c8c",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "49502eb3cb087cdee37b7496345570a12d6e09e4c0206967f7eabfdb35ea32cb"
+        }
+      ]
+    },
+    {
       "fileName": "tests/auditoria/test_verificar_contratos.py",
       "SPDXID": "SPDXRef-FILE-63d8ee972884",
       "checksums": [
@@ -85590,6 +85619,11 @@
     {
       "spdxElementId": "SPDXRef-ROOT",
       "relatedSpdxElement": "SPDXRef-FILE-d62dfbce78d1",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-ROOT",
+      "relatedSpdxElement": "SPDXRef-FILE-29180a345c8c",
       "relationshipType": "CONTAINS"
     },
     {

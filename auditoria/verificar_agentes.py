@@ -365,6 +365,23 @@ def es_ancestro(sha, ref, raiz=RAIZ):
     return rc == 0
 
 
+def base_efectiva(base, datos, raiz=RAIZ):
+    """Piso del rango validado en CI: nunca antes de `desde_commit`.
+
+    # cumple Manual 9 §6.2: el gate mide lo que el propio gate pudo exigir.
+    Las modificaciones a tests anteriores a la activación del registro no son
+    verificables retroactivamente (no existía aprobación que pedir), así que un
+    `--base` anterior a `desde_commit` no puede convertirlas en brechas.
+
+    requiere: `base` ref/SHA existente y `datos` con `desde_commit` opcional.
+    garantiza: `desde_commit` cuando `base` es su ancestro; `base` en otro caso.
+    """
+    desde = str(datos.get("desde_commit", "")).strip()
+    if desde and base and es_ancestro(base, desde, raiz):
+        return desde
+    return base
+
+
 def validar_commits_ci(base, datos, raiz=RAIZ):
     commits, errores = commits_entre(base, raiz)
     if commits is None:
@@ -477,8 +494,9 @@ def main(argv=None):
         return _imprimir("staged", errores, args.json)
 
     # --ci
-    errores = validar_commits_ci(args.base, datos, raiz)
-    cambios, err_cambios = cambios_ci(args.base, raiz)
+    base = base_efectiva(args.base, datos, raiz)
+    errores = validar_commits_ci(base, datos, raiz)
+    cambios, err_cambios = cambios_ci(base, raiz)
     errores.extend(err_cambios)
     if cambios is not None:
         aprobaciones, err_aprob = cargar_aprobaciones(aprobaciones_ruta)
