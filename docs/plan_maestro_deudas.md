@@ -290,14 +290,15 @@ gates → commit → docs post-commit) y cita Manual X §Y en cada archivo tocad
   se regeneró y el test migró a S2 con `--safe -o`; baseline del ratchet
   149→148. Evidencia: `docs/reportes/R355b.md`,
   `auditoria/evidencia/4d0b74e223ff1309.json`.
-  **H-R355b-1 (ABIERTO 2026-12-01, BAJO — `--safe` inyecta una cadena
-  truncada):** `nucleo/principal.syn:800` copia 20 bytes de una cadena de 27
-  (`memcpy(_main_pos, "\n    _G_safe_mode = 1;\n    ", 20)`), así que el `1;`
-  se pierde y la inyección queda `_G_safe_mode = _g_argc = argc;`. Funciona
-  por accidente (argc ≥ 1), pero no es la declaración pretendida.
-  **Resolución asignada:** ME de CLI de `principal.syn` que ajuste el tamaño
-  del `memcpy` (o use `strlen`), con oráculo que verifique el texto inyectado;
-  no se corrige aquí para no ampliar el alcance del ME de punteros.
+  **H-R355b-1 (CERRADO 2026-12-01, ME `r355c_safe_inyeccion`, commit `2648d10`
+  — `--safe` inyectaba una cadena truncada):** `nucleo/principal.syn` copiaba 20
+  bytes de una cadena de 27 (`memcpy(_main_pos, "\n    _G_safe_mode = 1;\n    ",
+  20)`), así que el `1;` se perdía y la inyección quedaba
+  `_G_safe_mode = _g_argc = argc;` (funcionaba por accidente, argc ≥ 1).
+  **Resolución aplicada:** la cadena y el desplazamiento se miden con
+  `sizeof(_safe_iny) - 1`; oráculo nuevo que compila con y sin `--safe` y lee el
+  C generado (con `--safe` lleva `_G_safe_mode = 1;`, sin `--safe` no inyecta).
+  Evidencia: `docs/reportes/R355c.md`, `auditoria/evidencia/72d2850aa1d22921.json`.
 - **H-R301B-1 (CERRADO 2026-12-01, ME r301b, commit `6d56e35` — deriva del generador combinado):**
   `nucleo/generator.syn` no era la salida de `nucleo/generador/*.syn`; el test
   r301 estaba rojo en HEAD (rebuild vs combinado: 5 inserciones / 129
