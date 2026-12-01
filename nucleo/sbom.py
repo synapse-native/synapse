@@ -187,8 +187,38 @@ def _digest_arbol(archivos: List[Dict]) -> str:
     return hashlib.sha256('\n'.join(lineas).encode('utf-8')).hexdigest()
 
 
-def _generar_packages(archivos: List[Dict], proyecto_nombre: str, proyecto_version: str) -> List[Dict]:
+# cumple Manual 9 §6.1: el inventario SPDX conserva ids estables por ruta
+def _ids_archivos(archivos: List[Dict]) -> Dict[str, str]:
+    """Asigna un SPDXID estable por ruta de archivo.
+
+    Un identificador posicional (`SPDXRef-FILE-<índice>`) renumera todo el
+    inventario cuando se agrega un archivo: un cambio de 25 líneas produce un
+    diff de miles en el SBOM. Derivarlo del nombre lo deja inmune a altas y
+    bajas, y mantiene el formato `SPDXRef-FILE-*` que consumen los tests.
+
+    requiere: `archivos` con `fileName` único.
+    garantiza: un id `SPDXRef-FILE-<hex>` por nombre, sin colisiones.
+    """
+    ids: Dict[str, str] = {}
+    usados: Set[str] = set()
+    for f in archivos:
+        nombre = f["fileName"]
+        digest = hashlib.sha256(nombre.encode("utf-8")).hexdigest()
+        largo = 12
+        candidato = f"SPDXRef-FILE-{digest[:largo]}"
+        while candidato in usados and largo < len(digest):
+            largo += 4
+            candidato = f"SPDXRef-FILE-{digest[:largo]}"
+        usados.add(candidato)
+        ids[nombre] = candidato
+    return ids
+
+
+def _generar_packages(archivos: List[Dict], proyecto_nombre: str, proyecto_version: str,
+                      ids: Optional[Dict[str, str]] = None) -> List[Dict]:
     """Genera la lista de paquetes SPDX a partir de los archivos escaneados."""
+    if ids is None:
+        ids = _ids_archivos(archivos)
     packages = []
 
     # Paquete principal del proyecto: PVC SPDX 2.3 y digest reproducible del inventario
@@ -209,8 +239,8 @@ def _generar_packages(archivos: List[Dict], proyecto_nombre: str, proyecto_versi
     })
 
     # Paquetes individuales por archivo fuente
-    for i, f in enumerate(archivos):
-        pkg_id = f"SPDXRef-FILE-{i}"
+    for f in archivos:
+        pkg_id = ids[f["fileName"]]
         entry = {
             "SPDXID": pkg_id,
             "name": f["fileName"],
@@ -231,13 +261,16 @@ def _generar_packages(archivos: List[Dict], proyecto_nombre: str, proyecto_versi
     return packages
 
 
-def _generar_relationships(archivos: List[Dict]) -> List[Dict]:
+def _generar_relationships(archivos: List[Dict],
+                           ids: Optional[Dict[str, str]] = None) -> List[Dict]:
     """Genera las relaciones SPDX entre paquetes."""
+    if ids is None:
+        ids = _ids_archivos(archivos)
     relationships = []
-    for i, _ in enumerate(archivos):
+    for f in archivos:
         relationships.append({
             "spdxElementId": "SPDXRef-ROOT",
-            "relatedSpdxElement": f"SPDXRef-FILE-{i}",
+            "relatedSpdxElement": ids[f["fileName"]],
             "relationshipType": "CONTAINS",
         })
     return relationships
@@ -277,6 +310,7 @@ def generar_sbom(ruta_proyecto: str,
     # Escanear archivos
     archivos = _escanear_archivos(ruta_proyecto, solo_versionados=solo_versionados)
     archivos.sort(key=lambda f: f["fileName"])
+    ids = _ids_archivos(archivos)
 
     # Construir documento SPDX
     doc = {
@@ -287,21 +321,21 @@ def generar_sbom(ruta_proyecto: str,
         "documentNamespace": f"{namespace}/{nombre}-{version}-sbom-{hashlib.sha256((nombre + version).encode()).hexdigest()[:12]}",
         "creationInfo": {
             "creators": [
-                f"Tool: synapse-sbom-2.0",
+                f"Tool: synapse-sbom-2.1",
                 f"Organization: {creator}",
             ],
             "created": datetime.datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         },
-        "packages": _generar_packages(archivos, nombre, version),
+        "packages": _generar_packages(archivos, nombre, version, ids),
         "files": [
             {
                 "fileName": f["fileName"],
-                "SPDXID": f"SPDXRef-FILE-{i}",
+                "SPDXID": ids[f["fileName"]],
                 "checksums": [{"algorithm": "SHA256", "checksumValue": f["SHA256"]}],
             }
-            for i, f in enumerate(archivos) if f["SHA256"]
+            for f in archivos if f["SHA256"]
         ],
-        "relationships": _generar_relationships(archivos),
+        "relationships": _generar_relationships(archivos, ids),
     }
 
     return json.dumps(doc, indent=2, ensure_ascii=False)

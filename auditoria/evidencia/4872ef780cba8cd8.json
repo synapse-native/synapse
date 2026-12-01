@@ -1,0 +1,13 @@
+{
+ "cambio_hash": "4872ef780cba8cd8",
+ "expediente": "docs/alineacion/r356_sbom_ids_estables.md",
+ "fecha": "2026-12-01",
+ "archivos": [
+  "nucleo/sbom.py"
+ ],
+ "oraculos": {
+  "auditoria/oraculos/oraculo_r356_sbom_ids_estables.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}
