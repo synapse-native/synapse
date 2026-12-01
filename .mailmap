@@ -1,0 +1,4 @@
+# .mailmap — canonicalización de identidades de autor (sin reescribir historial).
+# Los commits del rango r293..r343 quedaron firmados por el fixture del harness
+# (Test Agent <test@example.com>); el autor real es el Arquitecto.
+Mash Jayt <gedeon1972@gmail.com> Test Agent <test@example.com>
