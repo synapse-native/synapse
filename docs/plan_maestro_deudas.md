@@ -264,6 +264,27 @@ gates → commit → docs post-commit) y cita Manual X §Y en cada archivo tocad
   test. Nota: la referencia a «r354 (fusión completa)» del archivo de r335 es
   otra deuda aún no definida; este ME usa el id con sufijo
   `r354_lote_siguiente_s2`.
+  **Progreso 2026-12-01 (ME `r355_lote_siguiente_s2`, sin migración):** se
+  sondearon los 7 tests que el plan anterior agrupaba para S2 y se descartó el
+  lote: 6 son oráculos de paridad S1/S2 (cada uno ya tiene su `test_e2e_s2_*`
+  y conserva la referencia `test_e2e_s1_*`/`GeneradorC`), y el 7º
+  (`test_e2e_borrow_abort.py`) depende de `main.py --safe`, que S2 no honra.
+  Decisión del Arquitecto (2026-12-01): **no migrar**; baseline del ratchet
+  intacto en 149. Hallazgos H-R355-1/H-R355-2 abajo.
+  **H-R355-1 (CERRADO 2026-12-01 — lote de paridad no migrable):** los 6
+  archivos `test_a23_parity.py`, `test_codegen_d2_genericos.py`,
+  `test_codegen_embebido_d_f1.py`, `..._d_f1_4.py`, `..._d_f1c.py` y
+  `..._d_f1d.py` prueban S1 y S2 por separado y comparan; reemplazar su
+  `main.py`/`compilar_desde_texto` por S2 duplicaría la mitad S2 y eliminaría
+  la referencia S1. **Resolución:** se mantienen como deuda congelada S1
+  (baseline 149) y no se tocan; prohibido migrarlos sin una decisión explícita
+  que redefina la cobertura de paridad.
+  **H-R355-2 (ABIERTO 2026-12-01, MEDIO — S2 no honra `--safe`):**
+  `test_e2e_borrow_abort.py` verifica un abort bajo `main.py --safe`; en S2
+  `check` responde rc=0 en 0.3 s pero no hay evidencia de que `--safe` se
+  aplique (no figura en la CLI) y el codegen posicional midió ~119 s.
+  **Resolución asignada:** ME de paridad S2 que implemente/honre `--safe` y
+  valide el coste del codegen; mientras tanto el test permanece en S1.
 - **H-R301B-1 (CERRADO 2026-12-01, ME r301b, commit `f4075a7` — deriva del generador combinado):**
   `nucleo/generator.syn` no era la salida de `nucleo/generador/*.syn`; el test
   r301 estaba rojo en HEAD (rebuild vs combinado: 5 inserciones / 129
