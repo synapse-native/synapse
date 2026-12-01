@@ -75,7 +75,6 @@ tests/integration/test_contracts_invalidos_10.py
 tests/integration/test_debug_10.py
 tests/integration/test_diagnostics.py
 tests/integration/test_e2e_adv_10.py
-tests/integration/test_e2e_borrow_abort.py
 tests/integration/test_f23_e2e.py
 tests/integration/test_fase2_nativa_hm.py
 tests/integration/test_federated_adv_10.py

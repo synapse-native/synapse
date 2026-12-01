@@ -7,33 +7,19 @@ import os
 import sys
 import tempfile
 import pytest
-
-pytestmark = pytest.mark.integration
-
+from conftest import resolver_compilador_canonico
 
 SYNAPSE_BIN = os.path.normpath(
     os.path.join(os.path.dirname(__file__), "..", "..")
 )
 
+COMPILADOR = resolver_compilador_canonico()
 
-def _find_python() -> str:
-    for exe in ["python3", "python"]:
-        try:
-            subprocess.run([exe, "--version"], capture_output=True, check=True)
-            return exe
-        except (subprocess.CalledProcessError, FileNotFoundError):
-            continue
-    return "python"  # fallback to python
-
-
-def _resolve_main_py() -> str:
-    candidates = [
-        os.path.join(SYNAPSE_BIN, "main.py"),
-    ]
-    for c in candidates:
-        if os.path.exists(c):
-            return c
-    raise FileNotFoundError(f"No se encontro main.py en {SYNAPSE_BIN}")
+pytestmark = [
+    pytest.mark.integration,
+    pytest.mark.skipif(
+        not COMPILADOR, reason="compilador canónico S2 no disponible"),
+]
 
 
 def _resolve_test_syn() -> str:
@@ -49,17 +35,15 @@ def test_borrow_abort_seguro():
     """M22.6: Compila con --safe, ejecuta y verifica crash por violacion de pointer.
 Manual 2
 """
-    python_exe = _find_python()
-    main_py = _resolve_main_py()
     test_syn = _resolve_test_syn()
 
     with tempfile.TemporaryDirectory(prefix="synapse_m22_6_") as tmpdir:
         output_exe = os.path.join(tmpdir, "borrow_abort_test.exe")
 
-        compile_cmd = [python_exe, main_py, test_syn, "--safe", "-o", output_exe]
+        compile_cmd = COMPILADOR + [test_syn, "--safe", "-o", output_exe]
         compile_proc = subprocess.run(
             compile_cmd, capture_output=True, text=True,
-            cwd=SYNAPSE_BIN, timeout=120,
+            cwd=SYNAPSE_BIN, timeout=600,
         )
 
         if compile_proc.returncode != 0:

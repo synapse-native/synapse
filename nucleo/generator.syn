@@ -6343,6 +6343,31 @@ funcion _syn_nativo_expr_tipo_c(n: puntero, out: puntero) -> entero:
         asm("        }")
         asm("        return 0;")
         asm("    }")
+        // cumple Manual 2 §5.1 (también §8.2): tipo C de &expr = puntero al tipo del operando
+        // (paridad S1 semantic_types.py ExprObtenerDireccion). Sin esta rama
+        // el hoisting declaraba `int64_t ptr` y `ptr = &(tmp)` no compilaba.
+        asm("    if (strcmp(_t, \"ExprObtenerDireccion\") == 0) {")
+        asm("        struct ExprObtenerDireccion* _eod = (struct ExprObtenerDireccion*)_nn;")
+        asm("        char _eodt[64]; _eodt[0] = 0;")
+        asm("        if (_eod->expr) { _syn_nativo_expr_tipo_c((void*)_eod->expr, (void*)_eodt); }")
+        asm("        if (!_eodt[0]) return 0;")
+        asm("        snprintf(_oo, 63, \"%s*\", _eodt);")
+        asm("        return 1;")
+        asm("    }")
+        // cumple Manual 2 §5.1 (también §8.2): tipo C de *expr = tipo base del puntero
+        // (paridad S1 semantic_types.py ExprDereferencia). Sin esta rama
+        // `x = *ptr` se tipaba por el fallback del llamador.
+        asm("    if (strcmp(_t, \"ExprDereferencia\") == 0) {")
+        asm("        struct ExprDereferencia* _edr = (struct ExprDereferencia*)_nn;")
+        asm("        char _edrt[64]; _edrt[0] = 0;")
+        asm("        if (_edr->expr) { _syn_nativo_expr_tipo_c((void*)_edr->expr, (void*)_edrt); }")
+        asm("        if (!_edrt[0]) return 0;")
+        asm("        size_t _edrl = strlen(_edrt);")
+        asm("        while (_edrl > 0 && _edrt[_edrl-1] == '*') { _edrt[--_edrl] = 0; }")
+        asm("        if (_edrl == 0) return 0;")
+        asm("        strncpy(_oo, _edrt, 63); _oo[63] = 0;")
+        asm("        return 1;")
+        asm("    }")
         asm("    return 0;")
 
 // cumple Manual 2 §8.2; Manual 2 §4.3: tipo Synapse CRUDO del campo de un

@@ -68,6 +68,16 @@
         "tests/integration/test_update_nativo.py",
         "tests/unit/test_ast_abi.py"
       ]
+    },
+    {
+      "aprobado_por": "Arquitecto",
+      "fecha": "2026-12-01",
+      "me": "r355b_paridad_punteros_s2",
+      "motivo": "Cierre de H-R355-2: S2 ya infiere el tipo C de &expr/*expr (punteros) y honra --safe; test_e2e_borrow_abort.py deja de invocar main.py (S1) y usa el compilador canónico S2 con --safe/-o y timeout 600 s, sin cambiar aserciones. test_r343_ratchet_puertas_s1.py solo ajusta la expectativa del repositorio congelado (149→148) por la baja honesta del baseline.",
+      "archivos": [
+        "tests/auditoria/test_r343_ratchet_puertas_s1.py",
+        "tests/integration/test_e2e_borrow_abort.py"
+      ]
     }
   ]
 }

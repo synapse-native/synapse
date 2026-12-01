@@ -1,0 +1,14 @@
+{
+ "cambio_hash": "4d0b74e223ff1309",
+ "expediente": "docs/alineacion/r355b_paridad_punteros_s2.md",
+ "fecha": "2026-12-01",
+ "archivos": [
+  "nucleo/generador/orquestador.syn",
+  "nucleo/generator.syn"
+ ],
+ "oraculos": {
+  "auditoria/oraculos/oraculo_r355b_paridad_punteros_s2.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}
