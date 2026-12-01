@@ -279,13 +279,26 @@ gates → commit → docs post-commit) y cita Manual X §Y en cada archivo tocad
   la referencia S1. **Resolución:** se mantienen como deuda congelada S1
   (baseline 149) y no se tocan; prohibido migrarlos sin una decisión explícita
   que redefina la cobertura de paridad.
-  **H-R355-2 (ABIERTO 2026-12-01, MEDIO — S2 no honra `--safe`):**
+  **H-R355-2 (CERRADO 2026-12-01, ME `r355b_paridad_punteros_s2`, commit `ad1ad31` — S2 no honraba `--safe`/punteros):**
   `test_e2e_borrow_abort.py` verifica un abort bajo `main.py --safe`; en S2
-  `check` responde rc=0 en 0.3 s pero no hay evidencia de que `--safe` se
-  aplique (no figura en la CLI) y el codegen posicional midió ~119 s.
-  **Resolución asignada:** ME de paridad S2 que implemente/honre `--safe` y
-  valide el coste del codegen; mientras tanto el test permanece en S1.
-- **H-R301B-1 (CERRADO 2026-12-01, ME r301b, commit `f4075a7` — deriva del generador combinado):**
+  `check` respondía rc=0 y `--safe` se parseaba pero el generador no infería el
+  tipo C de `&expr`/`*expr` (emitía `int64_t ptr` en vez de `int64_t* ptr`), por
+  lo que el fixture ni siquiera compilaba sin abortar. **Resolución aplicada:**
+  `_syn_nativo_expr_tipo_c` en `nucleo/generador/orquestador.syn` devuelve
+  `<tipo>*` para `ExprObtenerDireccion` y el tipo base para `ExprDereferencia`
+  (paridad con `compilador/semantic_types.py:185-202`), `nucleo/generator.syn`
+  se regeneró y el test migró a S2 con `--safe -o`; baseline del ratchet
+  149→148. Evidencia: `docs/reportes/R355b.md`,
+  `auditoria/evidencia/4d0b74e223ff1309.json`.
+  **H-R355b-1 (ABIERTO 2026-12-01, BAJO — `--safe` inyecta una cadena
+  truncada):** `nucleo/principal.syn:800` copia 20 bytes de una cadena de 27
+  (`memcpy(_main_pos, "\n    _G_safe_mode = 1;\n    ", 20)`), así que el `1;`
+  se pierde y la inyección queda `_G_safe_mode = _g_argc = argc;`. Funciona
+  por accidente (argc ≥ 1), pero no es la declaración pretendida.
+  **Resolución asignada:** ME de CLI de `principal.syn` que ajuste el tamaño
+  del `memcpy` (o use `strlen`), con oráculo que verifique el texto inyectado;
+  no se corrige aquí para no ampliar el alcance del ME de punteros.
+- **H-R301B-1 (CERRADO 2026-12-01, ME r301b, commit `6d56e35` — deriva del generador combinado):**
   `nucleo/generator.syn` no era la salida de `nucleo/generador/*.syn`; el test
   r301 estaba rojo en HEAD (rebuild vs combinado: 5 inserciones / 129
   deleciones). Causa: bloques r292 editados solo en el combinado y dos
