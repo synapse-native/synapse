@@ -1,0 +1,18 @@
+{
+ "cambio_hash": "b85a03a5dc190a09",
+ "expediente": "docs/alineacion/r301b_reparacion_deriva_generator.md",
+ "fecha": "2026-12-01",
+ "archivos": [
+  "nucleo/generador/expr_eval.syn",
+  "nucleo/generador/funciones.syn",
+  "nucleo/generador/nodos_flujo.syn",
+  "nucleo/generador/orquestador.syn",
+  "nucleo/generador/recorrido.syn",
+  "nucleo/generator.syn"
+ ],
+ "oraculos": {
+  "auditoria/oraculos/oraculo_r301b_reparacion_deriva_generator.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}

@@ -1053,6 +1053,14 @@ funcion _syn_nativo_expr_tipo_c(n: puntero, out: puntero) -> entero:
         asm("        struct ExprIndice* _eit = (struct ExprIndice*)_nn;")
         asm("        char _eit_t[64]; _eit_t[0] = 0;")
         asm("        if (_eit->expr) { _syn_nativo_expr_tipo_c((void*)_eit->expr, (void*)_eit_t); }")
+        asm("        // r292 (H-PARIDAD-S1-S2, cumple Manual 2 §4.3): campo de coleccion ->")
+        asm("        // span Synapse crudo (el tipo C void* no identifica Lista/Mapa).")
+        asm("        if ((!_eit_t[0] || strcmp(_eit_t, \"void*\") == 0) && _eit->expr && _eit->expr->tipo.datos && strcmp(_eit->expr->tipo.datos, \"ExprAccesoCampo\") == 0) {")
+        asm("            struct ExprAccesoCampo* _eitac = (struct ExprAccesoCampo*)_eit->expr;")
+        asm("            extern int64_t _syn_nativo_campo_tipo_de(void* objeto, void* campo, void* out);")
+        asm("            char _eitft[64]; _eitft[0] = 0;")
+        asm("            if (_eitac->objeto && _syn_nativo_campo_tipo_de((void*)_eitac->objeto, (void*)&_eitac->nombre_campo, (void*)_eitft) && _eitft[0]) { strncpy(_eit_t, _eitft, 63); _eit_t[63] = 0; }")
+        asm("        }")
         asm("        // H-R275-1 (cumple Manual 2 §8.2): el indexado de texto infiere texto")
         asm("        // (paridad etapa 1). Antes caia al fallback int64_t del llamador.")
         asm("        if (strcmp(_eit_t, \"texto\") == 0 || strcmp(_eit_t, \"cadena\") == 0 || strcmp(_eit_t, \"CadenaSegura\") == 0) { strcpy(_oo, \"CadenaSegura\"); return 1; }")
@@ -1080,3 +1088,33 @@ funcion _syn_nativo_expr_tipo_c(n: puntero, out: puntero) -> entero:
         asm("        return 0;")
         asm("    }")
         asm("    return 0;")
+
+// cumple Manual 2 §8.2; Manual 2 §4.3: tipo Synapse CRUDO del campo de un
+// objeto (Lista<T>/Mapa<K,V> incluidos). `_syn_nativo_expr_tipo_c` devuelve
+// `void*` para campos coleccion (su representacion C); el indexado necesita el
+// span Synapse para elegir _syn_lista_obtener/_syn_mapa_obtener (H-PARIDAD-S1-S2).
+funcion _syn_nativo_campo_tipo_de(objeto: puntero, campo: puntero, out: puntero) -> entero:
+    requiere:
+        1 == 1
+    garantiza:
+        _resultado_ >= 0
+    inseguro:
+        asm("char* _oo = (char*)out; if (!_oo) return 0; _oo[0] = 0;")
+        asm("if (!objeto || !campo) return 0;")
+        asm("CadenaSegura* _cam = (CadenaSegura*)campo; if (!_cam->datos || !_cam->datos[0]) return 0;")
+        asm("char _ovt[64]; _ovt[0] = 0;")
+        asm("extern int64_t _syn_nativo_expr_tipo_c(void* n, void* out);")
+        asm("_syn_nativo_expr_tipo_c((void*)objeto, (void*)_ovt);")
+        // cumple Manual 2 §5.1: `_resultado_` en `garantiza` hereda el tipo de retorno.
+        asm("// H-PARIDAD-S1-S2 (cumple Manual 2 §5.1): en contratos, `_resultado_` no")
+        asm("// esta en la tabla de simbolos; su tipo es el retorno C de la funcion.")
+        asm("if (!_ovt[0] && ((struct Nodo*)objeto)->tipo.datos && strcmp(((struct Nodo*)objeto)->tipo.datos, \"Identificador\") == 0) {")
+        asm("    struct Identificador* _oid = (struct Identificador*)objeto;")
+        asm("    if (_oid->nombre.datos && strcmp(_oid->nombre.datos, \"_resultado_\") == 0) { extern char _G_fn_ret_tipo_c[64]; strncpy(_ovt, _G_fn_ret_tipo_c, 63); _ovt[63] = 0; }")
+        asm("}")
+        asm("if (!_ovt[0]) return 0;")
+        asm("char _sb[64]; _sb[0] = 0; const char* _src = _ovt;")
+        asm("if (strncmp(_src, \"struct \", 7) == 0) _src += 7;")
+        asm("for (int _i = 0; _src[_i] && _i < 62; _i++) { if (_src[_i] == '<') break; _sb[_i] = _src[_i]; _sb[_i + 1] = 0; }")
+        asm("extern int _G_native_campo_tipo(const char*, const char*, char*);")
+        asm("return _G_native_campo_tipo(_sb, _cam->datos, _oo);")

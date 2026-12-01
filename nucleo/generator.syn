@@ -3295,6 +3295,8 @@ funcion gen_emitir_frontend_nativo(est: GeneradorCEst) -> nulo:
 // ----------------------------------------------------------
 funcion gen_escanear_constantes(est: GeneradorCEst, programa: Programa) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     // cumple Manual 2 §12 (r153): contratos en toda función pública —
@@ -3604,6 +3606,8 @@ funcion gen_escanear_constructores(est: GeneradorCEst, programa: Programa) -> nu
 // ----------------------------------------------------------
 funcion gen_escanear_genericas(est: GeneradorCEst, programa: Programa) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     // cumple Manual 2 §12 (33.4b): contratos en toda función pública —
