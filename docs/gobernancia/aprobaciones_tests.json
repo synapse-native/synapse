@@ -56,6 +56,18 @@
         "tests/opensyn/test_installer.py",
         "tests/syquex/test_sandbox_cover_r196.py"
       ]
+    },
+    {
+      "aprobado_por": "Arquitecto",
+      "fecha": "2026-11-30",
+      "me": "r354_lote_siguiente_s2",
+      "motivo": "Migración de H-PARIDAD-S1-S2: los 3 tests del lote dejan de invocar main.py (S1) y usan el compilador canónico S2 vía compilador_canonico/resolver_compilador_canonico con -o; las aserciones de comportamiento se conservan. test_r343_ratchet_puertas_s1 se ajusta únicamente en la expectativa del repositorio congelado (152→149), cubriendo la baja honesta del baseline. Los probes previos confirman que S2 compila y ejecuta los 3 drivers con -o.",
+      "archivos": [
+        "tests/auditoria/test_r343_ratchet_puertas_s1.py",
+        "tests/integration/test_string_utils.py",
+        "tests/integration/test_update_nativo.py",
+        "tests/unit/test_ast_abi.py"
+      ]
     }
   ]
 }

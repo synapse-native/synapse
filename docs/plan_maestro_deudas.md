@@ -245,6 +245,25 @@ gates → commit → docs post-commit) y cita Manual X §Y en cada archivo tocad
   `test_sesiones_undo_comportamiento.py`). La migración destapó que el parser
   nativo no aceptaba contratos en línea; corregido en `nucleo/parser.syn`.
   Ambos tests pasan con S2; línea base del ratchet en 88.
+  **Progreso 2026-11-30 (ME `r354_lote_siguiente_s2`):** tercer lote migrado a
+  S2 (`tests/unit/test_ast_abi.py`, `tests/integration/test_update_nativo.py`,
+  `tests/integration/test_string_utils.py`). Los tres dejan de invocar `main.py`
+  y usan `compilador_canonico`/`resolver_compilador_canonico` con `-o`; las
+  aserciones de comportamiento no cambian. Baseline del ratchet **152→149**
+  (`main.py` 79→76; `pipeline.py` 42 y `compilar_texto` 44 intactos);
+  `test_r343_ratchet_puertas_s1.py` fija la nueva expectativa. Aprobación del
+  Arquitecto en `aprobaciones_tests.json`; oráculo
+  `auditoria/oraculos/oraculo_r354_lote_siguiente_s2.py` verde.
+  **H-R354-1 (ABIERTO 2026-11-30, MEDIO — S2 no compila driver FFI de mapa):**
+  `tests/unit/test_puente_ffi_lista_mapa.py` no es migrable: S2 emite C con
+  conflicto de tipos para `_syn_mapa_claves`/`_syn_mapa_valores`
+  (`extern void* ...(void*)` en `synapse_unity.c:386-387` vs
+  `int64_t(int64_t)` en `synapse_unity.c:445`), gcc rc=5. **Resolución
+  asignada:** corregir la firma FFI del codegen S2 (o el binding de
+  `nucleo/puente_ffi_lista_mapa.syn`) en un ME de paridad FFI antes de migrar el
+  test. Nota: la referencia a «r354 (fusión completa)» del archivo de r335 es
+  otra deuda aún no definida; este ME usa el id con sufijo
+  `r354_lote_siguiente_s2`.
 - **H-R252-1 (RETIRADO 2026-11-19: FALSO POSITIVO DE MEDICIÓN), texto original conservado como registro:**
   Medido con la cadena real (`build.py --skip-test`, rc=0), el sello PASA:
   etapa 2 y etapa 3 son ambas salidas del emisor nativo y valen

@@ -59,19 +59,19 @@ sys.exit(main())
 
 
 @pytest.fixture(scope="module")
-def probe(tmp_path_factory):
+def probe(tmp_path_factory, compilador_canonico):
     if not os.path.exists(FIXTURE):
         pytest.skip("Fixtures de update no disponibles")
     base = tmp_path_factory.mktemp("update_probe")
     exe = base / "update_probe.exe"
     r = subprocess.run(
-        [sys.executable, "main.py", FIXTURE, "-o", str(exe)],
+        compilador_canonico + [FIXTURE, "-o", str(exe)],
         cwd=RAIZ,
         capture_output=True,
         text=True,
         encoding="utf-8",
         errors="replace",
-        timeout=300,
+        timeout=600,
     )
     if r.returncode != 0:
         pytest.skip("No se pudo compilar el probe de update:\n" + r.stdout + r.stderr)

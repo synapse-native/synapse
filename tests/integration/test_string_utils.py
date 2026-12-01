@@ -4,12 +4,15 @@
 
 import subprocess
 import os
-import sys
 import pytest
+from conftest import resolver_compilador_canonico
 
 TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(os.path.dirname(TESTS_DIR))
-VENV_PYTHON = sys.executable
+COMPILADOR = resolver_compilador_canonico()
+
+pytestmark = pytest.mark.skipif(
+    not COMPILADOR, reason="compilador canónico S2 no disponible")
 
 
 def compilar_y_ejecutar(codigo_synapse: str, nombre: str) -> str:
@@ -20,14 +23,14 @@ def compilar_y_ejecutar(codigo_synapse: str, nombre: str) -> str:
     with open(ruta, "w", encoding="utf-8") as f:
         f.write(codigo_synapse)
     try:
+        exe = os.path.join(tmp_dir, f"{nombre}.exe")
         result = subprocess.run(
-            [VENV_PYTHON, "main.py", ruta],
+            COMPILADOR + [ruta, "-o", exe],
             cwd=ROOT_DIR,
             capture_output=True,
             text=True,
-            timeout=30,
+            timeout=600,
         )
-        exe = os.path.join(tmp_dir, f"{nombre}.exe")
         if os.path.exists(exe):
             result2 = subprocess.run(
                 [exe],

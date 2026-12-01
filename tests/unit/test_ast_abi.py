@@ -11,14 +11,13 @@ Manual 2 §7.3 (AST aplanado). Verifica:
   3. La tabla canónica embebida en ast_abi.syn coincide EXACTAMENTE con la
      numeración vigente de `nucleo/parser_constantes.syn`
      (fuente única de verdad del toolchain).
-  4. E2E nativo: el driver tests/fixtures/test_ast_abi.syn compila con el S1,
-     imprime ABI_OK:0 y retorna rc=0.
+  4. E2E nativo: el driver tests/fixtures/test_ast_abi.syn compila con el
+     compilador canónico S2, imprime ABI_OK:0 y retorna rc=0.
 """
 
 import os
 import re
 import subprocess
-import sys
 
 import pytest
 
@@ -95,11 +94,9 @@ def test_tabla_coincide_con_parser_constantes():
     assert not divergencias, f"divergencias ABI vs toolchain: {divergencias}"
 
 
-@pytest.mark.skipif(not os.path.exists(
-    os.path.join(PROJECT_ROOT, "main.py")), reason="S1 no disponible")
-def test_e2e_nativo_abi_ok():
+def test_e2e_nativo_abi_ok(compilador_canonico):
     """Concatena módulo+driver en nucleo/ (para que dir_base resuelva
-    `importar parser_constantes`) y compila con el S1."""
+    `importar parser_constantes`) y compila con el compilador canónico S2."""
     import tempfile
     modulo = _read(ABI_PATH)
     driver = _read(FIXTURE)
@@ -108,16 +105,16 @@ def test_e2e_nativo_abi_ok():
 
     nucleo_dir = os.path.join(PROJECT_ROOT, "nucleo")
     drv = os.path.join(nucleo_dir, "_tmp_ast_abi_drv.syn")
+    exe = drv[:-4] + ".exe"
     try:
         with open(drv, "w", encoding="utf-8") as f:
             f.write(combinado)
         r = subprocess.run(
-            [sys.executable, os.path.join(PROJECT_ROOT, "main.py"), drv],
+            compilador_canonico + [drv, "-o", exe],
             capture_output=True, text=True, timeout=900, cwd=PROJECT_ROOT)
         assert r.returncode == 0, \
             f"build rc={r.returncode}\n{r.stdout[-1500:]}\n{r.stderr[-500:]}"
-        exe = drv[:-4] + ".exe"
-        assert os.path.exists(exe), "S1 no generó el ejecutable"
+        assert os.path.exists(exe), "S2 no generó el ejecutable"
         e = subprocess.run([exe], capture_output=True, text=True, timeout=120)
     finally:
         for ext in ("", ".c", ".exe", ".syn.json"):

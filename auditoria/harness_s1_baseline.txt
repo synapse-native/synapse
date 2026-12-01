@@ -111,7 +111,6 @@ tests/integration/test_release_matrix.py
 tests/integration/test_reversible_debug.py
 tests/integration/test_slsa_sbom_security.py
 tests/integration/test_spawn.py
-tests/integration/test_string_utils.py
 tests/integration/test_syquex_benchmarks.py
 tests/integration/test_syquex_cert_1.py
 tests/integration/test_syquex_cert_2.py
@@ -123,7 +122,6 @@ tests/integration/test_syquex_r92_variable.py
 tests/integration/test_syquex_s1_e2e.py
 tests/integration/test_tool_ejecutar.py
 tests/integration/test_tool_patch.py
-tests/integration/test_update_nativo.py
 tests/integration/test_verificacion_aot_e2e.py
 tests/integration/test_verificacion_formal_security.py
 tests/nucleo/test_modulos_compilan.py
@@ -142,7 +140,6 @@ tests/syquex/test_structs.py
 tests/syquex/test_traductor.py
 tests/test_check_mode.py
 tests/unit/test_aislamiento_gcc.py
-tests/unit/test_ast_abi.py
 tests/unit/test_debug.py
 tests/unit/test_lsp_simple.py
 tests/unit/test_parser_adv_10.py
