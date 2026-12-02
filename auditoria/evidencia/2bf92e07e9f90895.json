@@ -1,0 +1,15 @@
+{
+ "cambio_hash": "2bf92e07e9f90895",
+ "expediente": "docs/alineacion/r357_paridad_ffi_mapa.md",
+ "fecha": "2026-12-02",
+ "archivos": [
+  "nucleo/generador/expr_eval.syn",
+  "nucleo/generador/orquestador.syn",
+  "nucleo/generator.syn"
+ ],
+ "oraculos": {
+  "auditoria/oraculos/oraculo_r357_paridad_ffi_mapa.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}

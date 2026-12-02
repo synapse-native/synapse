@@ -254,7 +254,18 @@ gates → commit → docs post-commit) y cita Manual X §Y en cada archivo tocad
   `test_r343_ratchet_puertas_s1.py` fija la nueva expectativa. Aprobación del
   Arquitecto en `aprobaciones_tests.json`; oráculo
   `auditoria/oraculos/oraculo_r354_lote_siguiente_s2.py` verde.
-  **H-R354-1 (ABIERTO 2026-11-30, MEDIO — S2 no compila driver FFI de mapa):**
+  **H-R354-1 (CERRADO 2026-12-02, ME `r357_paridad_ffi_mapa`, commit `1daf41a`
+  — S2 no compilaba driver FFI de mapa):** el conflicto no era sólo de
+  `_syn_mapa_claves`/`_syn_mapa_valores` sino de los 18 FFI de colección: S2
+  reemitía el prototipo con los tipos .syn (`int64_t`/`CadenaSegura`) junto al
+  canónico del preludio (`void*`/`const char*`), 16 `conflicting types`. Se
+  agregó `gen_externo_runtime_ya_declarado` (paridad S1
+  `_C_FUNCTIONS_NEED_DATOS`), los casts del sitio de llamada
+  (`gen_ffi_coleccion_llamada`) y los externs `_syn_lista_limpiar`/
+  `_syn_mapa_limpiar` que faltaban en el preludio. El test migra a S2 con `-o`
+  y el driver cubre `mapa_claves`/`mapa_valores`; ratchet 148→147. Evidencia:
+  `docs/reportes/R357.md`, `auditoria/evidencia/2bf92e07e9f90895.json`.
+  **H-R354-1 (abierto 2026-11-30, contexto histórico):**
   `tests/unit/test_puente_ffi_lista_mapa.py` no es migrable: S2 emite C con
   conflicto de tipos para `_syn_mapa_claves`/`_syn_mapa_valores`
   (`extern void* ...(void*)` en `synapse_unity.c:386-387` vs
