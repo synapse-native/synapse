@@ -88,6 +88,20 @@
         "tests/auditoria/test_r343_ratchet_puertas_s1.py",
         "tests/integration/test_e2e_borrow_abort.py"
       ]
+    },
+    {
+      "aprobado_por": "Arquitecto",
+      "fecha": "2026-12-02",
+      "me": "r360_opensyn_e2e_s2",
+      "motivo": "Migración de H-PARIDAD-S1-S2: con H-R358-2 cerrado, S2 compila opensyn/principal.syn y el probe de config con -o. Los 5 E2E de OpenSyn dejan de invocar main.py (S1) y usan resolver_compilador_canonico() con -o; solo se actualizan docstrings/comentarios que citaban la puerta S1 y se conservan las aserciones de comportamiento. test_r343_ratchet_puertas_s1.py solo ajusta la expectativa del repositorio congelado (147→142) por la baja honesta del baseline.",
+      "archivos": [
+        "tests/auditoria/test_eof_menu_bienvenida.py",
+        "tests/auditoria/test_oraculos_config_ruta.py",
+        "tests/auditoria/test_oraculos_eof_cierre.py",
+        "tests/auditoria/test_oraculos_eof_runtime.py",
+        "tests/auditoria/test_oraculos_opensyn_exe.py",
+        "tests/auditoria/test_r343_ratchet_puertas_s1.py"
+      ]
     }
   ]
 }

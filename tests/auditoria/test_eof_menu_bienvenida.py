@@ -15,24 +15,24 @@ Requisitos:
    oraculos con SKIP como evidencia.
 3. El mecanismo R2 (contador intentos_menu, limite 3) queda ademas cubierto por el
    test estructural del oraculo del expediente.
-4. Pipeline real de OpenSyn (bootstrap M1 §6): python main.py opensyn/principal.syn
-   (la ruta NATIVA stage1/stage2 hornea el main del compilador nucleo — producira
-   OTRO compilador, no OpenSyn).
+4. Pipeline real de OpenSyn: compilador canónico S2 (`dist/bin/synapse.exe` o
+   `synapse.exe`) con `-o` sobre opensyn/principal.syn. S1 queda congelado;
+   S2 es el pipeline vivo (H-PARIDAD-S1-S2, H-R358-2 cerrado).
 5. Aislamiento: USERPROFILE/HOME virtual (leccion R145: el binario muta config).
 """
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
 import pytest
+from conftest import resolver_compilador_canonico
 
 pytestmark = pytest.mark.unit
 
 RAIZ = Path(__file__).resolve().parents[2]
 PRINCIPAL = RAIZ / "opensyn" / "principal.syn"
-PYTHON = sys.executable
+COMPILADOR = resolver_compilador_canonico()
 # Fallbacks hardcodeados en leer_modo_config (paso 3): si existen, el menu de
 # bienvenida nunca se dispara (la instalacion pre-configura el modo).
 _PF_CONFIG = Path("C:/Program Files/Synapse/.synapse_config")
@@ -41,11 +41,12 @@ _PF_OLLAMA = Path("C:/Program Files/Synapse/opensyn/config_ollama.txt")
 
 @pytest.fixture(scope="module")
 def opensyn_exe_menu():
-    """Compila OpenSyn UNA vez con su pipeline real (python main.py) para este modulo."""
+    """Compila OpenSyn UNA vez con el compilador canónico S2 para este modulo."""
+    assert COMPILADOR, "compilador canónico S2 no disponible"
     out_dir = Path(tempfile.mkdtemp(prefix="eof_menu_build_"))
     exe = out_dir / "opensyn_menu_probe.exe"
     p = subprocess.run(
-        [str(PYTHON), str(RAIZ / "main.py"), str(PRINCIPAL), "-o", str(exe)],
+        COMPILADOR + [str(PRINCIPAL), "-o", str(exe)],
         capture_output=True, text=True, cwd=RAIZ, timeout=900,
         encoding="utf-8", errors="replace",
     )

@@ -20,9 +20,9 @@ Requisitos:
    sin datos al inicio, POSIX fgets NULL) y expone _syn_stdin_eof().
 3. Convencion: stdin_eof() -> 1 = stdin agotado (EOF), 0 = hay (posiblemente
    mas) entrada. El flag NO se purga (EOF es terminal en el flujo).
-4. Pipeline REAL de OpenSyn (bootstrap M1 §6): python main.py opensyn/principal.syn
-   (la ruta nativa stage1/stage2 hornea el main del compilador nucleo — producira
-   OTRO compilador, no OpenSyn).
+4. Pipeline REAL de OpenSyn: compilador canónico S2 (`dist/bin/synapse.exe` o
+   `synapse.exe`) con `-o` sobre opensyn/principal.syn. S1 queda congelado;
+   S2 es el pipeline vivo (H-PARIDAD-S1-S2, H-R358-2 cerrado).
 5. Aislamiento: USERPROFILE/HOME virtual + cwd temporal (leccion R145/H-EOF-2:
    el binario puede mutar .synapse_config del cwd de ejecucion).
 6. Sin skips: un skip invalidaria el oraculo (contrastar.py: SKIP != evidencia).
@@ -35,6 +35,7 @@ import os
 from pathlib import Path
 
 import pytest
+from conftest import resolver_compilador_canonico
 
 pytestmark = pytest.mark.unit
 
@@ -44,6 +45,7 @@ IO_SYN = RAIZ / "std" / "io.syn"
 PRINCIPAL = RAIZ / "opensyn" / "principal.syn"
 ORACULO_R155 = RAIZ / "tests" / "auditoria" / "test_oraculos_eof_cierre.py"
 PYTHON = sys.executable
+COMPILADOR = resolver_compilador_canonico()
 
 
 def _io_c() -> str:
@@ -105,11 +107,12 @@ def test_r3_opensyn_consulta_stdin_eof():
 
 @pytest.fixture(scope="module")
 def opensyn_exe_eofrt():
-    """Compila OpenSyn UNA vez con su pipeline real (python main.py) para los E2E."""
+    """Compila OpenSyn UNA vez con el compilador canónico S2 para los E2E."""
+    assert COMPILADOR, "compilador canónico S2 no disponible"
     out_dir = Path(tempfile.mkdtemp(prefix="eofrt_build_"))
     exe = out_dir / "opensyn_eofrt_probe.exe"
     p = subprocess.run(
-        [str(PYTHON), str(RAIZ / "main.py"), str(PRINCIPAL), "-o", str(exe)],
+        COMPILADOR + [str(PRINCIPAL), "-o", str(exe)],
         capture_output=True, text=True, cwd=RAIZ, timeout=900,
         encoding="utf-8", errors="replace",
     )

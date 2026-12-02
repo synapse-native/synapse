@@ -10,13 +10,10 @@ Requisitos:
 3. El fix vive en opensyn/principal.syn (modo_oraculo bucle modo linea R1 +
    mostrar_menu_bienvenida R2): contador de lecturas vacias consecutivas; 3 seguidas
    = EOF confirmado -> salida limpia rc=0.
-4. El test E2E compila el fuente con el pipeline real de OpenSyn (python main.py
-   opensyn/principal.syn, el mismo comando de desarrollo y del paso opensyn de CI)
-   y ejecuta el binario resultante con stdin cerrado tras una linea, exigiendo
-   rc==0 en <= 90 s. NOTA (bootstrap M1 §6): la ruta NATIVA (stage1/stage2) hornea
-   el main del compilador nucleo en cada binario unity — compilando
-   opensyn/principal.syn con stage1 se obtiene OTRO compilador, no OpenSyn; por
-   eso el E2E usa el pipeline Python, que es como se produce opensyn.exe.
+4. El test E2E compila el fuente con el compilador canónico S2
+   (dist/bin/synapse.exe, o synapse.exe) y `-o`, y ejecuta el binario resultante
+   con stdin cerrado tras una linea, exigiendo rc==0 en <= 90 s. S1 queda
+   congelado; S2 es el pipeline vivo (H-PARIDAD-S1-S2, H-R358-2 cerrado).
 5. Aislamiento: USERPROFILE/HOME virtual (leccion R145: el binario muta config).
    H-EOF-3 (hallazgo del ME): la lectura del config RELATIVA al cwd NO funciona
    (_validar_ruta_segura la rechaza; el modo oraculo en esta maquina viene del
@@ -30,18 +27,17 @@ Requisitos:
 """
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
 import pytest
+from conftest import resolver_compilador_canonico
 
 pytestmark = pytest.mark.unit
 
 RAIZ = Path(__file__).resolve().parents[2]
 PRINCIPAL = RAIZ / "opensyn" / "principal.syn"
-STAGE1 = RAIZ / "synapse_stage1.exe"
-PYTHON = sys.executable
+COMPILADOR = resolver_compilador_canonico()
 
 
 def _fuente() -> str:
@@ -78,12 +74,13 @@ def test_mecanismo_eof_presente_en_menu_bienvenida():
 
 @pytest.fixture(scope="module")
 def opensyn_exe():
-    """Compila OpenSyn UNA vez con su pipeline real (python main.py, comando de
-    desarrollo/CI) y comparte el binario entre los E2E del modulo."""
+    """Compila OpenSyn UNA vez con el compilador canónico S2 y comparte el
+    binario entre los E2E del modulo."""
+    assert COMPILADOR, "compilador canónico S2 no disponible"
     out_dir = Path(tempfile.mkdtemp(prefix="eof_build_"))
     exe = out_dir / "opensyn_eof_probe.exe"
     p = subprocess.run(
-        [str(PYTHON), str(RAIZ / "main.py"), str(PRINCIPAL), "-o", str(exe)],
+        COMPILADOR + [str(PRINCIPAL), "-o", str(exe)],
         capture_output=True, text=True, cwd=RAIZ, timeout=900,
         encoding="utf-8", errors="replace",
     )

@@ -24,26 +24,26 @@ Requisitos:
       pasar por el sandbox de std.sistema; `escribir_archivo`/`eliminar_archivo`
       sí lo pasan. El probe verifica lo que el sandbox gobierna (escrituras) y
       el roundtrip con la ruta relativa del config.
-4. Este oraculo ejercita el pipeline REAL: el probe .syn se compila con
-   `python main.py` (pipeline Python S1; la ruta nativa stage1/stage2 hornea el
-   main del compilador nucleo — producira OTRO compilador, no un probe) y
-   OpenSyn se compila igual (R158). Aislamiento: cwd/USERPROFILE/HOME virtuales
-   (leccion R145: el binario muta config).
+4. Este oraculo ejercita el pipeline REAL: el probe .syn y OpenSyn se compilan
+   con el compilador canónico S2 (`dist/bin/synapse.exe` o `synapse.exe`) y
+   `-o`. S1 queda congelado; S2 es el pipeline vivo (H-PARIDAD-S1-S2,
+   H-R358-2 cerrado). Aislamiento: cwd/USERPROFILE/HOME virtuales (leccion R145:
+   el binario muta config).
 """
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
 import pytest
+from conftest import resolver_compilador_canonico
 
 pytestmark = pytest.mark.unit
 
 RAIZ = Path(__file__).resolve().parents[2]
 PRINCIPAL = RAIZ / "opensyn" / "principal.syn"
 PROBE = RAIZ / "tests" / "fixtures" / "probe_config_ruta" / "probe_config_ruta.syn"
-PYTHON = sys.executable
+COMPILADOR = resolver_compilador_canonico()
 
 
 def _fuente() -> str:
@@ -103,11 +103,12 @@ def test_estructural_principal_ruta_config_absoluta_en_leer_y_guardar():
 
 @pytest.fixture(scope="module")
 def probe_exe():
-    """Compila el probe UNA vez con el pipeline real (python main.py)."""
+    """Compila el probe UNA vez con el compilador canónico S2."""
+    assert COMPILADOR, "compilador canónico S2 no disponible"
     out_dir = Path(tempfile.mkdtemp(prefix="cfg_ruta_probe_"))
     exe = out_dir / "probe_config_ruta.exe"
     p = subprocess.run(
-        [str(PYTHON), str(RAIZ / "main.py"), str(PROBE), "-o", str(exe)],
+        COMPILADOR + [str(PROBE), "-o", str(exe)],
         capture_output=True, text=True, cwd=RAIZ, timeout=900,
         encoding="utf-8", errors="replace",
     )
@@ -149,11 +150,12 @@ def test_probe_sandbox_roundtrip_relativo_y_escape(tmp_path, probe_exe):
 
 @pytest.fixture(scope="module")
 def opensyn_exe():
-    """Compila OpenSyn UNA vez con su pipeline real (python main.py, R158)."""
+    """Compila OpenSyn UNA vez con el compilador canónico S2."""
+    assert COMPILADOR, "compilador canónico S2 no disponible"
     out_dir = Path(tempfile.mkdtemp(prefix="cfg_ruta_opensyn_"))
     exe = out_dir / "opensyn_cfg_probe.exe"
     p = subprocess.run(
-        [str(PYTHON), str(RAIZ / "main.py"), str(PRINCIPAL), "-o", str(exe)],
+        COMPILADOR + [str(PRINCIPAL), "-o", str(exe)],
         capture_output=True, text=True, cwd=RAIZ, timeout=900,
         encoding="utf-8", errors="replace",
     )

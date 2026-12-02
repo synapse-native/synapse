@@ -13,9 +13,9 @@ Requisitos:
    stale. dist/bin/ NO esta trackeado por git: el guard de frescura convierte la
    deteccion en permanente (un commit futuro que toque principal.syn sin regenerar
    el exe hace fallar esta suite de auditoria).
-3. Pipeline REAL de OpenSyn (bootstrap M1 §6): python main.py opensyn/principal.syn
-   (la ruta nativa stage1/stage2 hornea el main del compilador nucleo y produce
-   OTRO compilador, no OpenSyn).
+3. Pipeline REAL de OpenSyn: compilador canónico S2 (`dist/bin/synapse.exe` o
+   `synapse.exe`) con `-o` sobre opensyn/principal.syn. S1 queda congelado;
+   S2 es el pipeline vivo (H-PARIDAD-S1-S2, H-R358-2 cerrado).
 4. Aislamiento: USERPROFILE/HOME virtual + cwd temporal (leccion R145/H-EOF-2: el
    binario puede mutar .synapse_config del cwd de ejecucion).
 5. Sin skips: en maquina limpia el fixture construye el exe on-demand; en esta
@@ -24,25 +24,26 @@ Requisitos:
 """
 import shutil
 import subprocess
-import sys
 import tempfile
 import time
 from pathlib import Path
 
 import pytest
+from conftest import resolver_compilador_canonico
 
 pytestmark = pytest.mark.unit
 
 RAIZ = Path(__file__).resolve().parents[2]
 PRINCIPAL = RAIZ / "opensyn" / "principal.syn"
 EXE = RAIZ / "dist" / "bin" / "opensyn.exe"
-PYTHON = sys.executable
+COMPILADOR = resolver_compilador_canonico()
 
 
 def _build(destino: Path) -> None:
-    """Compila OpenSyn con su pipeline real (python main.py, comando de dev/CI)."""
+    """Compila OpenSyn con el compilador canónico S2 y `-o`."""
+    assert COMPILADOR, "compilador canónico S2 no disponible"
     p = subprocess.run(
-        [str(PYTHON), str(RAIZ / "main.py"), str(PRINCIPAL), "-o", str(destino)],
+        COMPILADOR + [str(PRINCIPAL), "-o", str(destino)],
         capture_output=True, text=True, cwd=RAIZ, timeout=900,
         encoding="utf-8", errors="replace",
     )
@@ -121,5 +122,5 @@ def test_guard_frescura_exe_vs_ultimo_commit_fuente(opensyn_dist_exe):
         "H-AUD-OP-2 regreso: dist/bin/opensyn.exe es ANTERIOR al ultimo commit "
         f"que toco opensyn/principal.syn (exe={time.strftime('%Y-%m-%d %H:%M', time.localtime(mtime_exe))}, "
         f"fuente={time.strftime('%Y-%m-%d %H:%M', time.localtime(ts_fuente))}). "
-        "Regenera: .venv/Scripts/python.exe main.py opensyn/principal.syn -o dist/bin/opensyn.exe"
+        "Regenera: dist/bin/synapse.exe opensyn/principal.syn -o dist/bin/opensyn.exe"
     )

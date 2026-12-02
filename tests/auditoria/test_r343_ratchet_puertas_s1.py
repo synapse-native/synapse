@@ -109,7 +109,7 @@ def test_repositorio_congelado(tmp_path):
     assert gate.main(["--json", str(evidencia)]) == 0
     datos = json.loads(evidencia.read_text(encoding="utf-8"))
     assert datos["resultado"] == "PASS"
-    assert datos["total"] == datos["baseline"] == 147
+    assert datos["total"] == datos["baseline"] == 142
     assert datos["detalle"]["tests/integration/test_syquex_examples.py"] == [
         PIPELINE]
     assert "tests/auditoria/test_r313_link_flags.py" not in datos["detalle"]
