@@ -1,7 +1,7 @@
 # Expediente de alineación r357_paridad_ffi_mapa
 
 base: HEAD  # commit sobre el que se leyó el manual
-cambio_hash:
+cambio_hash: 2bf92e07e9f90895
 
 > Una ancla por requisito. `estado:` CUMPLE | DESVIACION.
 > CUMPLE exige `evidencia: archivo:linea` con el comentario
