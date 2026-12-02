@@ -84,7 +84,7 @@ impacto: 6 link-real pasan su fase de compilación (7 e2e alcanzan ejecución),
   8f3f15b (2026-08-24, aspiracional) que NUNCA se implementó (el main nunca
   imprimió el retorno: verificado en git show 1c1044c — el código previo
   también descartaba el retorno). La convención vigente y RATIFICADA es
-  1c1044c (2026-09-02, posterior a R98/d47d400-2026-08-25): "exit code =
+  1c1044c (2026-09-02, posterior a R98/2e2e0ca-2026-08-25): "exit code =
   retorno de principal()". Bajo el mandato del Arquitecto ("si el código
   está alineado y el test no, se modifica el test aplicando TDD y MTO") las
   7 aserciones de TestEjecucionReal migran a `assert rc == <valor esperado>`

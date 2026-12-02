@@ -9,7 +9,7 @@
       "Tool: synapse-sbom-2.1",
       "Organization: Synapse Project"
     ],
-    "created": "2026-12-02T21:23:50Z"
+    "created": "2026-12-02T21:51:04Z"
   },
   "packages": [
     {
@@ -20,12 +20,12 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "a64187c678f340b6a485aec63d66749966820474"
+        "packageVerificationCodeValue": "7acffbf066c258357708e0bde1977aa2ddd8010f"
       },
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "b0476eadf3f07193aa2dad50f87c8bf6be8d47db6d91455876e9c194b64994e5"
+          "checksumValue": "c21e05d3f11c037f2cff20091adc5106b1ec9d31ed58b455e97b5751ed48b8ba"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -10909,7 +10909,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "7e8c88c9f3175ad41f12785fe07fb6f6615548536f3a47b2fcd2fc3168268738"
+          "checksumValue": "afcbfb47c64d275fbe95ca0b3833a91f6ffe6cc9220d0c2ed4bf2d0a71dc4ba1"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -10966,7 +10966,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "9394e55fdf6ac93f28e3ba6b8e6f1512a152823b9e9cba3651686e4af1fcef9c"
+          "checksumValue": "3bb4e6916c8399f5fa87028d3e74a78bd968edea0b882c16df04f20103e10615"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -14994,7 +14994,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "1d6ad73078369432882ddeadc312a4f40b41407f99d91b169f41133ea540cda2"
+          "checksumValue": "b946d4f819562f1faa614e52581386f69dfc4b75d1af055f113a4024631edfe1"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -26697,7 +26697,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "f0d4d9d0c0c97bf70dc15cffba149d387059f26aa8fed492b9d1ed9a2a008b80"
+          "checksumValue": "da195e7c22a9dcb6da98ab7da728e1aa1ab5eb537e8f046234cd612ea7c7d096"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -56085,7 +56085,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "7e8c88c9f3175ad41f12785fe07fb6f6615548536f3a47b2fcd2fc3168268738"
+          "checksumValue": "afcbfb47c64d275fbe95ca0b3833a91f6ffe6cc9220d0c2ed4bf2d0a71dc4ba1"
         }
       ]
     },
@@ -56115,7 +56115,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "9394e55fdf6ac93f28e3ba6b8e6f1512a152823b9e9cba3651686e4af1fcef9c"
+          "checksumValue": "3bb4e6916c8399f5fa87028d3e74a78bd968edea0b882c16df04f20103e10615"
         }
       ]
     },
@@ -58235,7 +58235,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "1d6ad73078369432882ddeadc312a4f40b41407f99d91b169f41133ea540cda2"
+          "checksumValue": "b946d4f819562f1faa614e52581386f69dfc4b75d1af055f113a4024631edfe1"
         }
       ]
     },
@@ -64395,7 +64395,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "f0d4d9d0c0c97bf70dc15cffba149d387059f26aa8fed492b9d1ed9a2a008b80"
+          "checksumValue": "da195e7c22a9dcb6da98ab7da728e1aa1ab5eb537e8f046234cd612ea7c7d096"
         }
       ]
     },
