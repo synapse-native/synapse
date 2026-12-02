@@ -15,6 +15,8 @@
 > - 📜 **Sección 4 — Historico detallado (F1–F27)** — conserva el conocimiento profundo del proyecto.
 > - 📋 **Sección 5 — Checklist de verificación** (validar antes de commitear).
 
+**2026-12-02 (ME `r358_unity_principal_s2` CERRADO — commit `ae4c49a`; cierra H-R358-1; registra H-R358-2):** S2 decidía "esta es mi propia fuente" con un sufijo de **nombre** (`/principal.syn`) en `nucleo/principal.syn::generar_etapa`, así que cualquier programa llamado `principal.syn` compilaba a una **copia byte-idéntica del compilador** (rc=0, "Compilación nativa exitosa", ningún diagnóstico) y `opensyn/principal.syn` no podía compilarse con S2. El comentario lo atribuía a `pipeline.py:485`, pero en S1 ese `endswith("principal")` (`pipeline.py:947/952`) sólo nombra el artefacto de salida: S1 nunca fusiona el núcleo. La detección pasa a ser por **componente de ruta** contra `_files[]` (exacta o sufijo precedido por `/`, separadores normalizados, prefijo `./` quitado), lo que además repara los módulos del compilador con ruta **absoluta** (antes rc=2 "Redefinicion"). Medido: build S2==S3 `7b2505337795` (2.151.689 B) y binarios distribuidos refrescados; oráculo `oraculo_r358_unity_principal_s2.py` PASS (39,43 s; usuario, OpenSyn, módulo absoluto y bootstrap); `contrastar` PASS 2/2; `verificar_alineacion` 0 brechas (evidencia `2d20cf4feb0bc5b6`); harness 147 sin altas; agentes OK; SBOM sincronizado. **H-R358-2 ABIERTO (resolución asignada):** con el secuestro corregido S2 compila OpenSyn hasta **23 errores de gcc** en 5 clases — `concat` con 3/4 argumentos (S2 sólo declara `concat(a,b)`), asignación `entero`→`texto` (`modo = MODO_ORCHESTRATOR`, 9 casos), argumentos con tipo C equivocado (`nombre_modo`, `herramienta_permitida`, `consultar_agente`, `tui_comando`, `tui_agente`; 10 casos), inicializador no constante (1). Hasta un ME de paridad de variádicos/coerción, los E2E de OpenSyn siguen en S1 (deuda congelada, no migrable). **Lección:** un heurístico de "mi propia fuente" basado en el nombre del archivo es un secuestro silencioso (rc=0 y artefacto válido pero equivocado); comparar por componente de ruta y compilar un programa homónimo en el oráculo es lo que lo destapa. Reporte: `docs/reportes/R358.md`.
+
 **2026-12-02 (ME `r357_paridad_ffi_mapa` CERRADO — commit `1daf41a`; cierra H-R354-1):** S2 no compilaba el driver FFI de listas y mapas: reemitía el prototipo de cada `externo funcion` con los tipos .syn (handle `entero` → `int64_t`, clave `texto` → `CadenaSegura`) junto al prototipo canónico del preludio (`void*`/`const char*`), 16 `conflicting types` y gcc rc=5. El informe de r354 citaba dos símbolos, pero el defecto era estructural (los 18 FFI de colección). Se agregó `gen_externo_runtime_ya_declarado` en `nucleo/generador/orquestador.syn` (paridad S1 `_C_FUNCTIONS_NEED_DATOS`), los casts del sitio de llamada en `gen_ffi_coleccion_llamada` (`nucleo/generador/expr_eval.syn`) y los externs `_syn_lista_limpiar`/`_syn_mapa_limpiar` que faltaban en el preludio; `nucleo/generator.syn` regenerado. `test_puente_ffi_lista_mapa.py` migra a S2 con `-o` y su driver cubre `mapa_claves`/`mapa_valores`, verificando `total==1`, `v==99`, `c==1`, `nk==1`; baseline del ratchet **148→147** (`main.py=74`, `pipeline.py=42`, `compilar_texto=44`). Medido: build S2==S3 `f39cf988fb65` (2.151.689 B), oráculo PASS, 12 passed + 21 passed con r343, `contrastar` PASS 2/2, alineación 0 brechas (evidencia `2bf92e07e9f90895`), agentes OK. **Lección:** un hallazgo puede subestimar su alcance; reproducir con el binario real y contar los errores completos evita parchear sólo los nombres citados en el informe. Reporte: `docs/reportes/R357.md`.
 
 **2026-12-01 (ME `r355c_safe_inyeccion` CERRADO — commit `2648d10`; cierra H-R355b-1):** `--safe` inyectaba 20 de los 27 bytes de `"
@@ -316,9 +318,11 @@ Reportes: `docs/reportes/R308.md`–`R321.md`.
 ---
 
 ## 🚦 1. DASHBOARD ACTUAL```yaml
-Fase actual (2026-12-01): H-PARIDAD-S1-S2 - deuda congelada S2; ratchet 148
-                   (main.py=75, pipeline.py=42, compilar_texto=44), sin altas.
-                   Ultimo ME cerrado: r356_sbom_ids_estables (22be5b4).
+Fase actual (2026-12-02): H-PARIDAD-S1-S2 - deuda congelada S2; ratchet 147
+                   (main.py=74, pipeline.py=42, compilar_texto=44), sin altas.
+                   Ultimo ME cerrado: r358_unity_principal_s2 (ae4c49a).
+                   Deuda activa del frente: H-R358-2 (S2 no compila OpenSyn
+                   por brechas de paridad: concat variadico, entero->texto).
                    Las claves `Frente H` y `Fase roadmap` de este bloque son
                    HISTORICAS (estado al 2026-11-13/19): no son la mision actual.
 Frente H (2026-11-19): r272_docs_encoding COMPLETADO (b3720d3) — el encoding

@@ -219,6 +219,31 @@ gates → commit → docs post-commit) y cita Manual X §Y en cada archivo tocad
   devuelve `561 funciones públicas auditadas, 0 deuda en baseline (0 nuevas),
   561 FFI exentas`. La quema por bloques r294–r309 y los cierres r330/r331
   vaciaron el baseline; el ratchet queda como prevención de deuda nueva.
+- **H-R358-1 (CERRADO 2026-12-02 — ME `r358_unity_principal_s2`, commit `ae4c49a`):**
+  S2 decidía que la ruta recibida era su propia fuente por un sufijo de nombre
+  (`/principal.syn`) en `nucleo/principal.syn::generar_etapa`. Un programa de
+  usuario llamado `principal.syn` se compilaba como una copia byte-idéntica del
+  compilador (rc=0, sin diagnóstico) y `opensyn/principal.syn` no podía
+  compilarse; además, los módulos con ruta absoluta no se reconocían (rc=2
+  "Redefinicion"). **Resolución aplicada:** detección por componente de ruta
+  contra `_files[]` (igualdad o sufijo con `/`, separadores normalizados,
+  prefijo `./` quitado); sin regla por nombre. Build S2==S3 `7b2505337795`,
+  oráculo `oraculo_r358_unity_principal_s2.py` PASS, `contrastar` PASS 2/2,
+  alineación 0 brechas (evidencia `2d20cf4feb0bc5b6`). Reporte: `R358.md`.
+- **H-R358-2 (ABIERTO 2026-12-02, ALTO — S2 no compila OpenSyn):** con
+  H-R358-1 corregido, `synapse opensyn/principal.syn -o X` llega a gcc y falla
+  con **23 errores** en cinco clases: `concat` con 3/4 argumentos (S2 sólo
+  declara `concat(a, b)`), asignación `entero`→`texto`
+  (`modo = MODO_ORCHESTRATOR`, 9 casos), argumentos con tipo C equivocado
+  (`nombre_modo`, `herramienta_permitida`, `consultar_agente`, `tui_comando`,
+  `tui_agente`; 10 casos) e inicializador no constante (1). **Resolución
+  asignada:** ME de paridad S2 para variádicos de `concat` (Manual 2 §4.1/§5.1)
+  y coerción `entero`→`texto` en argumentos y asignaciones, con oráculo que
+  compile `opensyn/principal.syn` completo y ejecute el smoke de EOF. Hasta
+  entonces los E2E de OpenSyn (`test_oraculos_eof_cierre.py`,
+  `test_oraculos_eof_runtime.py`, `test_eof_menu_bienvenida.py`,
+  `test_oraculos_config_ruta.py`, `test_oraculos_opensyn_exe.py`) permanecen en
+  S1 como deuda congelada, no migrable.
 - **H-PARIDAD-S1-S2 (ABIERTO 2026-11-21, ALTO — divergencia dual de compiladores):**
   Actualmente coexisten dos implementaciones del compilador: S1 en Python
   (`compilador/*.py`) y S2 nativo en Synapse (`nucleo/*.syn`), con 89 tests

@@ -9,7 +9,7 @@
       "Tool: synapse-sbom-2.1",
       "Organization: Synapse Project"
     ],
-    "created": "2026-12-02T09:54:51Z"
+    "created": "2026-12-02T09:58:11Z"
   },
   "packages": [
     {
@@ -20,12 +20,12 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "b658a54ab1cd88dc28b011f5e88f30b7dbd864a0"
+        "packageVerificationCodeValue": "bcf3847e8392d34cea20aa31822b64ac79d8a204"
       },
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "527d80128fb5c66cb12c811ec9988e2f134e33bf3424178ccef49ab54364cfaf"
+          "checksumValue": "3aab446fb6af74be760c79a8ec953a7a23cd12065730ca7525742ab67b026d99"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -270,14 +270,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "8421c6ad516c772c1faff6b378c2d1f06d70335d3dbb45d6dded7949f3a7d9a7"
+          "checksumValue": "cb854208d994b06d819ae069a947addb5effc9ef4edeb59f82992e68cfbf303a"
         }
       ],
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
-      "size": 302859
+      "size": 305085
     },
     {
       "SPDXID": "SPDXRef-FILE-b33563055168",
@@ -10833,14 +10833,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "1917389d2d12aac9121dce231c7772b562ceffb35829f5b14ba8c48b85451587"
+          "checksumValue": "a5f058d1a4008595c326763621ec1f72cbed8a65695467fec712de76657a3703"
         }
       ],
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
-      "size": 531424
+      "size": 532434
     },
     {
       "SPDXID": "SPDXRef-FILE-d3fca43142e9",
@@ -18223,14 +18223,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "8c8f5b7c745635b65e5712551c8ed7e38f4cb83807f66d6b473b2827263868d3"
+          "checksumValue": "2c17243109e4e1f38dc54cb05572aea137ec86dee788461194ace5a7c7184a04"
         }
       ],
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
-      "size": 82294
+      "size": 84153
     },
     {
       "SPDXID": "SPDXRef-FILE-d50cf09fe6fa",
@@ -26021,6 +26021,25 @@
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
       "size": 3580
+    },
+    {
+      "SPDXID": "SPDXRef-FILE-cf166cee9fbd",
+      "name": "docs/reportes/R358.md",
+      "versionInfo": "1.0.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "83644cc9f2fbf1845cf9c1127c3759e343760c17e62aababef8fbaf863f538fb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "SOURCE",
+      "size": 5198
     },
     {
       "SPDXID": "SPDXRef-FILE-550b505161c2",
@@ -50276,7 +50295,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "8421c6ad516c772c1faff6b378c2d1f06d70335d3dbb45d6dded7949f3a7d9a7"
+          "checksumValue": "cb854208d994b06d819ae069a947addb5effc9ef4edeb59f82992e68cfbf303a"
         }
       ]
     },
@@ -55836,7 +55855,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "1917389d2d12aac9121dce231c7772b562ceffb35829f5b14ba8c48b85451587"
+          "checksumValue": "a5f058d1a4008595c326763621ec1f72cbed8a65695467fec712de76657a3703"
         }
       ]
     },
@@ -59726,7 +59745,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "8c8f5b7c745635b65e5712551c8ed7e38f4cb83807f66d6b473b2827263868d3"
+          "checksumValue": "2c17243109e4e1f38dc54cb05572aea137ec86dee788461194ace5a7c7184a04"
         }
       ]
     },
@@ -63827,6 +63846,16 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "ee12470fcec6a2769ef480f8d444148dc7ea8b486904382bfe2093643af2a5fc"
+        }
+      ]
+    },
+    {
+      "fileName": "docs/reportes/R358.md",
+      "SPDXID": "SPDXRef-FILE-cf166cee9fbd",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "83644cc9f2fbf1845cf9c1127c3759e343760c17e62aababef8fbaf863f538fb"
         }
       ]
     },
@@ -83370,6 +83399,11 @@
     {
       "spdxElementId": "SPDXRef-ROOT",
       "relatedSpdxElement": "SPDXRef-FILE-83426f904a1c",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-ROOT",
+      "relatedSpdxElement": "SPDXRef-FILE-cf166cee9fbd",
       "relationshipType": "CONTAINS"
     },
     {
