@@ -1,0 +1,16 @@
+{
+ "cambio_hash": "c4b8a8b4cc2b38ee",
+ "expediente": "docs/alineacion/r359_h358_2.md",
+ "fecha": "2026-12-02",
+ "archivos": [
+  "nucleo/generador/escaneo.syn",
+  "nucleo/generador/expr_eval.syn",
+  "nucleo/generador/nodos_flujo.syn",
+  "nucleo/generator.syn"
+ ],
+ "oraculos": {
+  "auditoria/oraculos/oraculo_r359_h358_2.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}
