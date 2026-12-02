@@ -16,7 +16,6 @@ OBL-M2-5| Manual 2 §5   | contratos requiere/garantiza | integración | GREEN
 import os
 import re
 import subprocess
-import sys
 
 import pytest
 
@@ -173,28 +172,30 @@ def test_simbolos_ffi_coinciden():
         f"Símbolos en C pero no declarados en .syn: {faltan_en_syn}"
 
 
-@pytest.mark.skipif(not os.path.exists(os.path.join(PROJECT_ROOT, "main.py")),
-                    reason="S1 no disponible")
-def test_e2e_compila_con_s1():
-    """Compila puente_ffi_lista_mapa.syn con el S1 — no debe emitir errores de sintaxis."""
-    drv = os.path.join(PROJECT_ROOT, "nucleo", "_tmp_puente_ffi_drv.syn")
-    try:
-        with open(drv, "w", encoding="utf-8") as f:
-            f.write(fuente_para_e2e())
-        r = subprocess.run(
-            [sys.executable, os.path.join(PROJECT_ROOT, "main.py"), drv],
-            capture_output=True, text=True, timeout=120, cwd=PROJECT_ROOT)
-        assert r.returncode == 0, \
-            f"build rc={r.returncode}\n{r.stdout[-800:]}\n{r.stderr[-400:]}"
-    finally:
-        for ext in ("", ".c", ".exe", ".syn.json"):
-            p = drv[:-4] + ext
-            if os.path.exists(p):
-                os.remove(p)
+def test_e2e_compila_con_s2(compilador_canonico, tmp_path):
+    """Compila el driver con el compilador canónico S2 y lo ejecuta (H-R354-1).
+
+    Los símbolos `_syn_mapa_claves`/`_syn_mapa_valores` son los que chocaban en
+    gcc: el preludio los declara `void*(void*)` y el `externo funcion` los
+    redeclaraba con los tipos .syn.
+    """
+    drv = tmp_path / "puente_ffi_drv.syn"
+    drv.write_text(fuente_para_e2e(), encoding="utf-8", newline="\n")
+    exe = tmp_path / "puente_ffi_drv.exe"
+    r = subprocess.run(
+        compilador_canonico + [str(drv), "-o", str(exe)],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        timeout=600, cwd=PROJECT_ROOT)
+    assert r.returncode == 0, \
+        f"build rc={r.returncode}\n{r.stdout[-800:]}\n{r.stderr[-400:]}"
+    run = subprocess.run([str(exe)], capture_output=True, text=True,
+                         timeout=120, cwd=str(tmp_path))
+    assert run.returncode == 0, \
+        f"driver rc={run.returncode}\n{run.stdout[-800:]}\n{run.stderr[-400:]}"
 
 
 def fuente_para_e2e():
-    """Concatena el módulo con un driver principal para S1."""
+    """Concatena el módulo con un driver principal para el compilador canónico."""
     fuente = _read(SYN_PATH)
     lineas = [l for l in fuente.splitlines() if not l.startswith("#lang")]
     driver = """#lang: es
@@ -208,7 +209,14 @@ funcion principal() -> entero:
     mapa_poner(m, "x", 99)
     let v = mapa_obtener(m, "x")
     let c = mapa_contiene(m, "x")
+    let ks = mapa_claves(m)
+    let vs = mapa_valores(m)
+    let nk = lista_longitud(ks)
+    lista_liberar(ks)
+    lista_liberar(vs)
     mapa_liberar(m)
-    retornar 0
+    si total == 1 y v == 99 y c == 1 y nk == 1:
+        retornar 0
+    retornar 1
 """
     return driver + "\n" + "\n".join(lineas) + "\n"

@@ -71,6 +71,16 @@
     },
     {
       "aprobado_por": "Arquitecto",
+      "fecha": "2026-12-02",
+      "me": "r357_paridad_ffi_mapa",
+      "motivo": "Cierre de H-R354-1: S2 ya emite un único prototipo canónico para los FFI de colección y castea el sitio de llamada; test_puente_ffi_lista_mapa.py deja de invocar main.py (S1) y usa el compilador canónico S2 con -o, ampliando el driver a mapa_claves/mapa_valores (los símbolos que chocaban) sin cambiar el criterio de sus aserciones. test_r343_ratchet_puertas_s1.py solo ajusta la expectativa del repositorio congelado (148→147) por la baja honesta del baseline.",
+      "archivos": [
+        "tests/auditoria/test_r343_ratchet_puertas_s1.py",
+        "tests/unit/test_puente_ffi_lista_mapa.py"
+      ]
+    },
+    {
+      "aprobado_por": "Arquitecto",
       "fecha": "2026-12-01",
       "me": "r355b_paridad_punteros_s2",
       "motivo": "Cierre de H-R355-2: S2 ya infiere el tipo C de &expr/*expr (punteros) y honra --safe; test_e2e_borrow_abort.py deja de invocar main.py (S1) y usa el compilador canónico S2 con --safe/-o y timeout 600 s, sin cambiar aserciones. test_r343_ratchet_puertas_s1.py solo ajusta la expectativa del repositorio congelado (149→148) por la baja honesta del baseline.",

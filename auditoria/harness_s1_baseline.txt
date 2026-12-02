@@ -142,7 +142,6 @@ tests/unit/test_aislamiento_gcc.py
 tests/unit/test_debug.py
 tests/unit/test_lsp_simple.py
 tests/unit/test_parser_adv_10.py
-tests/unit/test_puente_ffi_lista_mapa.py
 tests/unit/test_r3_param_adt.py
 tests/unit/test_type_inference_10.py
 tests/unit/test_type_inference_adv_10.py

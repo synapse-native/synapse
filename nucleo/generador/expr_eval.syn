@@ -18,6 +18,51 @@
 // Traduce un nodo de expresion del AST a una representacion
 // en cadena C, escribiendo el resultado en 'buf'.
 // ----------------------------------------------------------
+// cumple Manual 6 §3.1 (ME r357_paridad_ffi_mapa, cierra H-R354-1): paridad S1
+// (`_C_FUNCTIONS_NEED_DATOS`, compilador/generator/context.py:286-310). El .syn
+// declara estos FFI con handle `entero` y clave `texto`, pero el C real usa
+// void*/const char*; el sitio de llamada castea igual que S1.
+funcion gen_ffi_coleccion_llamada(est: GeneradorCEst, nombre: puntero, argumentos: puntero, out: puntero, sz: entero) -> entero:
+    // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        nombre != nulo y out != nulo
+    garantiza:
+        _resultado_ == 0 o _resultado_ == 1
+    inseguro:
+        asm("const char* _ffn = (const char*)nombre;")
+        asm("const char* _ffs = 0; int _ffr = 0;")
+        asm("if (!strcmp(_ffn, \"_syn_lista_crear\") || !strcmp(_ffn, \"_syn_mapa_crear\")) { _ffs = \"\"; _ffr = 1; }")
+        asm("else if (!strcmp(_ffn, \"_syn_lista_longitud\") || !strcmp(_ffn, \"_syn_mapa_longitud\")) { _ffs = \"P\"; _ffr = 1; }")
+        asm("else if (!strcmp(_ffn, \"_syn_mapa_claves\") || !strcmp(_ffn, \"_syn_mapa_valores\")) { _ffs = \"P\"; _ffr = 1; }")
+        asm("else if (!strcmp(_ffn, \"_syn_lista_limpiar\") || !strcmp(_ffn, \"_syn_lista_liberar\") || !strcmp(_ffn, \"_syn_mapa_limpiar\") || !strcmp(_ffn, \"_syn_mapa_liberar\")) { _ffs = \"P\"; }")
+        asm("else if (!strcmp(_ffn, \"_syn_lista_agregar\") || !strcmp(_ffn, \"_syn_lista_obtener\") || !strcmp(_ffn, \"_syn_lista_eliminar\")) { _ffs = \"PI\"; _ffr = !strcmp(_ffn, \"_syn_lista_obtener\"); }")
+        asm("else if (!strcmp(_ffn, \"_syn_lista_establecer\")) { _ffs = \"PII\"; }")
+        asm("else if (!strcmp(_ffn, \"_syn_mapa_poner\")) { _ffs = \"PSI\"; }")
+        asm("else if (!strcmp(_ffn, \"_syn_mapa_obtener\") || !strcmp(_ffn, \"_syn_mapa_contiene\")) { _ffs = \"PS\"; _ffr = 1; }")
+        asm("else if (!strcmp(_ffn, \"_syn_mapa_eliminar\")) { _ffs = \"PS\"; }")
+        asm("if (!_ffs) return 0;")
+        asm("char* _ffo = (char*)out; int _ffp = 0;")
+        asm("if (_ffr) _ffp += snprintf(_ffo + _ffp, sz - _ffp, \"(intptr_t)\");")
+        asm("_ffp += snprintf(_ffo + _ffp, sz - _ffp, \"%s(\", _ffn);")
+        asm("int _ffi = 0;")
+        asm("struct ListaNodo* _ffc = (struct ListaNodo*)argumentos;")
+        asm("while (_ffc) {")
+        asm("    struct Nodo* _ffan = _ffc->cabeza;")
+        asm("    if (_ffan) {")
+        asm("        char _ffa[4096]; _ffa[0] = 0;")
+        asm("        _oo_expr_a_c(est, _ffan, (void*)_ffa, 4096);")
+        asm("        if (_ffi > 0) _ffp += snprintf(_ffo + _ffp, sz - _ffp, \", \");")
+        asm("        char _ffk = _ffs[_ffi < (int)strlen(_ffs) ? _ffi : 0];")
+        asm("        if (_ffk == 'P') _ffp += snprintf(_ffo + _ffp, sz - _ffp, \"(void*)(intptr_t)(%s)\", _ffa);")
+        asm("        else if (_ffk == 'S') _ffp += snprintf(_ffo + _ffp, sz - _ffp, \"(%s).datos\", _ffa);")
+        asm("        else _ffp += snprintf(_ffo + _ffp, sz - _ffp, \"%s\", _ffa);")
+        asm("        _ffi++;")
+        asm("    }")
+        asm("    _ffc = _ffc->cola;")
+        asm("}")
+        asm("_ffp += snprintf(_ffo + _ffp, sz - _ffp, \")\");")
+        asm("return 1;")
+
 funcion _oo_expr_a_c(est: GeneradorCEst, nodo: puntero, buf: puntero, bufsz: entero) -> nulo:
     inseguro:
         asm("struct Nodo* _n = (struct Nodo*)nodo;")
@@ -699,6 +744,9 @@ funcion _oo_expr_a_c(est: GeneradorCEst, nodo: puntero, buf: puntero, bufsz: ent
         asm("        strcat(_b, \"}\");")
         asm("        return;")
         asm("    }")
+        asm("    // cumple Manual 6 §3.1 (ME r357_paridad_ffi_mapa): FFI de colección")
+        asm("    // del runtime — casts de handle/clave paridad S1.")
+        asm("    if (_lf->nombre.datos && gen_ffi_coleccion_llamada(est, (void*)_lf->nombre.datos, (void*)_lf->argumentos, (void*)_b, _sz)) { return; }")
         asm("    // cumple Manual 2 §5.1 (ME r184_r185_e2e, H-R181-4): llamada a")
         asm("    // función usuario en colisión con stdlib -> `_syn_usuario_<n>`; una")
         asm("    // externa FFI conserva el nombre C original (Manual 6 §3.1) —")

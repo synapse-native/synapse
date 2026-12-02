@@ -646,6 +646,51 @@ funcion _syn_es_tipo(ptr_tipo_nodo: puntero, esperado: puntero) -> entero:
 // Traduce un nodo de expresion del AST a una representacion
 // en cadena C, escribiendo el resultado en 'buf'.
 // ----------------------------------------------------------
+// cumple Manual 6 §3.1 (ME r357_paridad_ffi_mapa, cierra H-R354-1): paridad S1
+// (`_C_FUNCTIONS_NEED_DATOS`, compilador/generator/context.py:286-310). El .syn
+// declara estos FFI con handle `entero` y clave `texto`, pero el C real usa
+// void*/const char*; el sitio de llamada castea igual que S1.
+funcion gen_ffi_coleccion_llamada(est: GeneradorCEst, nombre: puntero, argumentos: puntero, out: puntero, sz: entero) -> entero:
+    // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        nombre != nulo y out != nulo
+    garantiza:
+        _resultado_ == 0 o _resultado_ == 1
+    inseguro:
+        asm("const char* _ffn = (const char*)nombre;")
+        asm("const char* _ffs = 0; int _ffr = 0;")
+        asm("if (!strcmp(_ffn, \"_syn_lista_crear\") || !strcmp(_ffn, \"_syn_mapa_crear\")) { _ffs = \"\"; _ffr = 1; }")
+        asm("else if (!strcmp(_ffn, \"_syn_lista_longitud\") || !strcmp(_ffn, \"_syn_mapa_longitud\")) { _ffs = \"P\"; _ffr = 1; }")
+        asm("else if (!strcmp(_ffn, \"_syn_mapa_claves\") || !strcmp(_ffn, \"_syn_mapa_valores\")) { _ffs = \"P\"; _ffr = 1; }")
+        asm("else if (!strcmp(_ffn, \"_syn_lista_limpiar\") || !strcmp(_ffn, \"_syn_lista_liberar\") || !strcmp(_ffn, \"_syn_mapa_limpiar\") || !strcmp(_ffn, \"_syn_mapa_liberar\")) { _ffs = \"P\"; }")
+        asm("else if (!strcmp(_ffn, \"_syn_lista_agregar\") || !strcmp(_ffn, \"_syn_lista_obtener\") || !strcmp(_ffn, \"_syn_lista_eliminar\")) { _ffs = \"PI\"; _ffr = !strcmp(_ffn, \"_syn_lista_obtener\"); }")
+        asm("else if (!strcmp(_ffn, \"_syn_lista_establecer\")) { _ffs = \"PII\"; }")
+        asm("else if (!strcmp(_ffn, \"_syn_mapa_poner\")) { _ffs = \"PSI\"; }")
+        asm("else if (!strcmp(_ffn, \"_syn_mapa_obtener\") || !strcmp(_ffn, \"_syn_mapa_contiene\")) { _ffs = \"PS\"; _ffr = 1; }")
+        asm("else if (!strcmp(_ffn, \"_syn_mapa_eliminar\")) { _ffs = \"PS\"; }")
+        asm("if (!_ffs) return 0;")
+        asm("char* _ffo = (char*)out; int _ffp = 0;")
+        asm("if (_ffr) _ffp += snprintf(_ffo + _ffp, sz - _ffp, \"(intptr_t)\");")
+        asm("_ffp += snprintf(_ffo + _ffp, sz - _ffp, \"%s(\", _ffn);")
+        asm("int _ffi = 0;")
+        asm("struct ListaNodo* _ffc = (struct ListaNodo*)argumentos;")
+        asm("while (_ffc) {")
+        asm("    struct Nodo* _ffan = _ffc->cabeza;")
+        asm("    if (_ffan) {")
+        asm("        char _ffa[4096]; _ffa[0] = 0;")
+        asm("        _oo_expr_a_c(est, _ffan, (void*)_ffa, 4096);")
+        asm("        if (_ffi > 0) _ffp += snprintf(_ffo + _ffp, sz - _ffp, \", \");")
+        asm("        char _ffk = _ffs[_ffi < (int)strlen(_ffs) ? _ffi : 0];")
+        asm("        if (_ffk == 'P') _ffp += snprintf(_ffo + _ffp, sz - _ffp, \"(void*)(intptr_t)(%s)\", _ffa);")
+        asm("        else if (_ffk == 'S') _ffp += snprintf(_ffo + _ffp, sz - _ffp, \"(%s).datos\", _ffa);")
+        asm("        else _ffp += snprintf(_ffo + _ffp, sz - _ffp, \"%s\", _ffa);")
+        asm("        _ffi++;")
+        asm("    }")
+        asm("    _ffc = _ffc->cola;")
+        asm("}")
+        asm("_ffp += snprintf(_ffo + _ffp, sz - _ffp, \")\");")
+        asm("return 1;")
+
 funcion _oo_expr_a_c(est: GeneradorCEst, nodo: puntero, buf: puntero, bufsz: entero) -> nulo:
     inseguro:
         asm("struct Nodo* _n = (struct Nodo*)nodo;")
@@ -1327,6 +1372,9 @@ funcion _oo_expr_a_c(est: GeneradorCEst, nodo: puntero, buf: puntero, bufsz: ent
         asm("        strcat(_b, \"}\");")
         asm("        return;")
         asm("    }")
+        asm("    // cumple Manual 6 §3.1 (ME r357_paridad_ffi_mapa): FFI de colección")
+        asm("    // del runtime — casts de handle/clave paridad S1.")
+        asm("    if (_lf->nombre.datos && gen_ffi_coleccion_llamada(est, (void*)_lf->nombre.datos, (void*)_lf->argumentos, (void*)_b, _sz)) { return; }")
         asm("    // cumple Manual 2 §5.1 (ME r184_r185_e2e, H-R181-4): llamada a")
         asm("    // función usuario en colisión con stdlib -> `_syn_usuario_<n>`; una")
         asm("    // externa FFI conserva el nombre C original (Manual 6 §3.1) —")
@@ -5777,6 +5825,9 @@ funcion generar(programa: Programa, ruta: cadena) -> entero:
     gen_emitir_linea(est, "extern int64_t _syn_lista_obtener(void* l, int indice);")
     gen_emitir_linea(est, "extern void _syn_lista_establecer(void* l, int indice, int64_t valor);")
     gen_emitir_linea(est, "extern void _syn_lista_eliminar(void* l, int indice);")
+    // cumple Manual 6 §3.1 (ME r357_paridad_ffi_mapa): paridad S1
+    // (generator.py:807-808) — limpiar faltaba en el preludio nativo.
+    gen_emitir_linea(est, "extern void _syn_lista_limpiar(void* l);")
     gen_emitir_linea(est, "extern void _syn_lista_liberar(void* l);")
     gen_emitir_linea(est, "extern void* _syn_mapa_crear(void);")
     // Firmas alineadas al header ABI canonico synapse_rt_types.h L265/L268
@@ -5786,6 +5837,7 @@ funcion generar(programa: Programa, ruta: cadena) -> entero:
     gen_emitir_linea(est, "extern int64_t _syn_mapa_obtener(void* m, const char* clave);")
     gen_emitir_linea(est, "extern int _syn_mapa_contiene(void* m, const char* clave);")
     gen_emitir_linea(est, "extern void _syn_mapa_eliminar(void* m, const char* clave);")
+    gen_emitir_linea(est, "extern void _syn_mapa_limpiar(void* m);")
     gen_emitir_linea(est, "extern void _syn_mapa_liberar(void* m);")
     // cumple Manual 3 §5.2 (33.4b): Mapa soporta keys()/values() — externs de
     // claves/valores (paridad S1 context.py L263).
@@ -5915,6 +5967,38 @@ funcion _es_funcdef_usuario(nombre: puntero) -> entero:
         asm("for (int _ui = 0; _ui < _G_native_funcdefs_count; _ui++) { if (strcmp(_G_native_funcdefs[_ui], _un) == 0) return 1; }")
         asm("return 0;")
 
+// cumple Manual 6 §3.1 (ME r357_paridad_ffi_mapa, cierra H-R354-1): paridad con
+// S1 (compilador/generator/emit_declarations.py:404). Los FFI de colección del
+// runtime ya están prototipados en el preludio con su firma C canónica
+// (void*/const char*); reemitirlos desde `externo funcion` (handle `entero`
+// → int64_t) da "conflicting types" en gcc.
+funcion gen_externo_runtime_ya_declarado(nombre: puntero) -> entero:
+    // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        nombre != nulo
+    garantiza:
+        _resultado_ == 0 o _resultado_ == 1
+    inseguro:
+        asm("if (strcmp((const char*)nombre, \"_syn_lista_crear\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_lista_longitud\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_lista_agregar\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_lista_obtener\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_lista_establecer\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_lista_eliminar\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_lista_limpiar\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_lista_liberar\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_mapa_crear\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_mapa_longitud\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_mapa_poner\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_mapa_obtener\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_mapa_contiene\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_mapa_eliminar\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_mapa_limpiar\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_mapa_liberar\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_mapa_claves\") == 0) return 1;")
+        asm("if (strcmp((const char*)nombre, \"_syn_mapa_valores\") == 0) return 1;")
+        asm("return 0;")
+
 funcion gen_visitar_top_level(est: GeneradorCEst, stmt: puntero) -> nulo:
     // cumple Manual 2 §5.1: contratos de dominio
     requiere:
@@ -5970,6 +6054,12 @@ funcion gen_visitar_top_level(est: GeneradorCEst, stmt: puntero) -> nulo:
         asm("    // emitir prototipo extern para que funciones de modulos importados compilen.")
         asm("    struct DeclaracionExterna* _dx = (struct DeclaracionExterna*)_n;")
         asm("    if (_dx->nombre.datos) {")
+        asm("    // cumple Manual 6 §3.1 (ME r357_paridad_ffi_mapa): si el preludio")
+        asm("    // ya declaró el FFI del runtime con su firma C canónica, no")
+        asm("    // reemitir el prototipo (conflicting types, paridad S1).")
+        asm("    if (gen_externo_runtime_ya_declarado((void*)_dx->nombre.datos)) {")
+        asm("        /* ya declarado en el preludio */")
+        asm("    } else {")
         asm("    // ME-C1: guard de overflow (deuda #4) - paridad con el patron _ep < 4095")
         asm("    // de nodos_flujo.syn: el builder de externs no debe exceder _exps[4096].")
         asm("        char _exbuf[4096];")
@@ -5995,6 +6085,7 @@ funcion gen_visitar_top_level(est: GeneradorCEst, stmt: puntero) -> nulo:
         asm("        extern char _gen_tmp_buf[4096];")
         asm("        snprintf(_exbuf, 4096, \"extern %s %s(%s);\", _gen_tmp_buf, _dx->nombre.datos, _exps);")
         asm("        gen_emitir_str(est, _exbuf);")
+        asm("    }")
         asm("    }")
         asm("} else if (_syn_es_tipo(_t, \"SentenciaImportar\")) {")
         asm("    /* skip import - NOT a BloqueInseguro, do NOT cast */")
