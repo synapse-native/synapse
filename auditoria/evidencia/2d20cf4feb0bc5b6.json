@@ -1,0 +1,13 @@
+{
+ "cambio_hash": "2d20cf4feb0bc5b6",
+ "expediente": "docs/alineacion/r358_unity_principal_s2.md",
+ "fecha": "2026-12-02",
+ "archivos": [
+  "nucleo/principal.syn"
+ ],
+ "oraculos": {
+  "auditoria/oraculos/oraculo_r358_unity_principal_s2.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}

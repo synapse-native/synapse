@@ -9,7 +9,7 @@
       "Tool: synapse-sbom-2.1",
       "Organization: Synapse Project"
     ],
-    "created": "2026-12-02T04:45:32Z"
+    "created": "2026-12-02T09:54:51Z"
   },
   "packages": [
     {
@@ -20,12 +20,12 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "1e0dbc698121c4b2482c67ff2f02eb8b2461a0c0"
+        "packageVerificationCodeValue": "b658a54ab1cd88dc28b011f5e88f30b7dbd864a0"
       },
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "500a15747fea16efbd2b10b0950632999339cf2454f882037781fb4fb0d0c336"
+          "checksumValue": "527d80128fb5c66cb12c811ec9988e2f134e33bf3424178ccef49ab54364cfaf"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -943,6 +943,25 @@
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
       "size": 381
+    },
+    {
+      "SPDXID": "SPDXRef-FILE-249f093232b6",
+      "name": "auditoria/evidencia/2d20cf4feb0bc5b6.json",
+      "versionInfo": "1.0.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "19ee7aad43b571e7ab23915b4358f8556fa07e7b7cf00999b9b9047a714ea973"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "SOURCE",
+      "size": 309
     },
     {
       "SPDXID": "SPDXRef-FILE-34ed8af6addc",
@@ -4762,6 +4781,25 @@
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
       "size": 5950
+    },
+    {
+      "SPDXID": "SPDXRef-FILE-83d95622f695",
+      "name": "auditoria/oraculos/oraculo_r358_unity_principal_s2.py",
+      "versionInfo": "1.0.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4189ceda3751eac6bd9b910f96932930e312af4c5e85ff27e26d81d88b09c018"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "SOURCE",
+      "size": 5985
     },
     {
       "SPDXID": "SPDXRef-FILE-eca5dc51f17c",
@@ -10727,6 +10765,25 @@
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
       "size": 1749
+    },
+    {
+      "SPDXID": "SPDXRef-FILE-d15cd389bfb1",
+      "name": "docs/alineacion/r358_unity_principal_s2.md",
+      "versionInfo": "1.0.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c515421987d840641cd496177ea9c79ad1459dfad635534c66a64b8f19f41727"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "SOURCE",
+      "size": 2421
     },
     {
       "SPDXID": "SPDXRef-FILE-5045ac309234",
@@ -17947,6 +18004,25 @@
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
       "size": 3759
+    },
+    {
+      "SPDXID": "SPDXRef-FILE-a4e5ff52297d",
+      "name": "docs/plan_ME_r358_unity_principal_s2.md",
+      "versionInfo": "1.0.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2eac6e75475f1e86258210885a65ba8e9d8940d5b6fac9da478027326433b2d7"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "SOURCE",
+      "size": 4555
     },
     {
       "SPDXID": "SPDXRef-FILE-82fe85878531",
@@ -28968,6 +29044,25 @@
       "size": 2776
     },
     {
+      "SPDXID": "SPDXRef-FILE-41df655ea157",
+      "name": "docs/verificacion_ME_r358_unity_principal_s2.md",
+      "versionInfo": "1.0.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "91674810c3b2a995a5ce6d2f3410acebf9e0f63d7056a515114cfea1bb543387"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "SOURCE",
+      "size": 3869
+    },
+    {
       "SPDXID": "SPDXRef-FILE-9897c87d6f4f",
       "name": "docs/verificacion_ME_reparacion_control_calidad.md",
       "versionInfo": "1.0.0",
@@ -30953,14 +31048,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "4a559331a5ed914afd316d35e4dc1c20f9621260be86f0e63b76615beff408bf"
+          "checksumValue": "629b1a33ad879bc85ed43aa48ee8498219fda379410782671e280ad19dd02777"
         }
       ],
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
-      "size": 121471
+      "size": 122089
     },
     {
       "SPDXID": "SPDXRef-FILE-325d5ed2ece7",
@@ -50536,6 +50631,16 @@
       ]
     },
     {
+      "fileName": "auditoria/evidencia/2d20cf4feb0bc5b6.json",
+      "SPDXID": "SPDXRef-FILE-249f093232b6",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "19ee7aad43b571e7ab23915b4358f8556fa07e7b7cf00999b9b9047a714ea973"
+        }
+      ]
+    },
+    {
       "fileName": "auditoria/evidencia/2f01cd0cc5f02176.json",
       "SPDXID": "SPDXRef-FILE-34ed8af6addc",
       "checksums": [
@@ -52542,6 +52647,16 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "31d8e05ad9dacfd1a37035e28401962ff8a608d0eb1ff6f0069222e9771f6a99"
+        }
+      ]
+    },
+    {
+      "fileName": "auditoria/oraculos/oraculo_r358_unity_principal_s2.py",
+      "SPDXID": "SPDXRef-FILE-83d95622f695",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4189ceda3751eac6bd9b910f96932930e312af4c5e85ff27e26d81d88b09c018"
         }
       ]
     },
@@ -55682,6 +55797,16 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "5d0031ee5833f82e732b70c955a18ae57008a4f1544ceb78bb3f6d81538a5341"
+        }
+      ]
+    },
+    {
+      "fileName": "docs/alineacion/r358_unity_principal_s2.md",
+      "SPDXID": "SPDXRef-FILE-d15cd389bfb1",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c515421987d840641cd496177ea9c79ad1459dfad635534c66a64b8f19f41727"
         }
       ]
     },
@@ -59482,6 +59607,16 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "a7be718fdf62635f095b3b2ea6ad00cc227c28854b78e2bccddd56fb4b582937"
+        }
+      ]
+    },
+    {
+      "fileName": "docs/plan_ME_r358_unity_principal_s2.md",
+      "SPDXID": "SPDXRef-FILE-a4e5ff52297d",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2eac6e75475f1e86258210885a65ba8e9d8940d5b6fac9da478027326433b2d7"
         }
       ]
     },
@@ -65286,6 +65421,16 @@
       ]
     },
     {
+      "fileName": "docs/verificacion_ME_r358_unity_principal_s2.md",
+      "SPDXID": "SPDXRef-FILE-41df655ea157",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "91674810c3b2a995a5ce6d2f3410acebf9e0f63d7056a515114cfea1bb543387"
+        }
+      ]
+    },
+    {
       "fileName": "docs/verificacion_ME_reparacion_control_calidad.md",
       "SPDXID": "SPDXRef-FILE-9897c87d6f4f",
       "checksums": [
@@ -66331,7 +66476,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "4a559331a5ed914afd316d35e4dc1c20f9621260be86f0e63b76615beff408bf"
+          "checksumValue": "629b1a33ad879bc85ed43aa48ee8498219fda379410782671e280ad19dd02777"
         }
       ]
     },
@@ -76629,6 +76774,11 @@
     },
     {
       "spdxElementId": "SPDXRef-ROOT",
+      "relatedSpdxElement": "SPDXRef-FILE-249f093232b6",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-ROOT",
       "relatedSpdxElement": "SPDXRef-FILE-34ed8af6addc",
       "relationshipType": "CONTAINS"
     },
@@ -77630,6 +77780,11 @@
     {
       "spdxElementId": "SPDXRef-ROOT",
       "relatedSpdxElement": "SPDXRef-FILE-522503b456f6",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-ROOT",
+      "relatedSpdxElement": "SPDXRef-FILE-83d95622f695",
       "relationshipType": "CONTAINS"
     },
     {
@@ -79200,6 +79355,11 @@
     {
       "spdxElementId": "SPDXRef-ROOT",
       "relatedSpdxElement": "SPDXRef-FILE-45228056ef8a",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-ROOT",
+      "relatedSpdxElement": "SPDXRef-FILE-d15cd389bfb1",
       "relationshipType": "CONTAINS"
     },
     {
@@ -81100,6 +81260,11 @@
     {
       "spdxElementId": "SPDXRef-ROOT",
       "relatedSpdxElement": "SPDXRef-FILE-225a16380e72",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-ROOT",
+      "relatedSpdxElement": "SPDXRef-FILE-a4e5ff52297d",
       "relationshipType": "CONTAINS"
     },
     {
@@ -84000,6 +84165,11 @@
     {
       "spdxElementId": "SPDXRef-ROOT",
       "relatedSpdxElement": "SPDXRef-FILE-9573fa49035d",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-ROOT",
+      "relatedSpdxElement": "SPDXRef-FILE-41df655ea157",
       "relationshipType": "CONTAINS"
     },
     {
