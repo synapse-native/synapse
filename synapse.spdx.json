@@ -9,7 +9,7 @@
       "Tool: synapse-sbom-2.1",
       "Organization: Synapse Project"
     ],
-    "created": "2026-12-02T16:46:19Z"
+    "created": "2026-12-02T16:48:12Z"
   },
   "packages": [
     {
@@ -20,12 +20,12 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "8551c62107db19be92fa147f09e40b98f193ded7"
+        "packageVerificationCodeValue": "f2489f1ca9baa50229cb6643afe6ba83b330861f"
       },
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "337eb2a2ad800a43aef87206224448b4ee8a843bebaa9e00f66c3a22a6d32c9f"
+          "checksumValue": "a04d858b16565c9c695cc869921e6f1afa82e22a29ab1baa912b28e1161b5ac6"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -270,14 +270,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "c493672beb0d64bc5e2124e2e7928d6b5d93ea7feb8e11f5dd2eb89799401e6f"
+          "checksumValue": "afccfed3fc7c781b0001e14e341d11b0ec3cfe5d0a36500c4c9ec4a9f4a36039"
         }
       ],
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
-      "size": 306444
+      "size": 308491
     },
     {
       "SPDXID": "SPDXRef-FILE-b33563055168",
@@ -10890,14 +10890,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "76b2b6db67281e41dc6b43361868e080a213f30f9abfd6c721653daa4c619895"
+          "checksumValue": "eea5f69d9deddc4f2a41540c6b651e3e509166b0b3ebb6ced643922d84a1be8c"
         }
       ],
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
-      "size": 534435
+      "size": 534433
     },
     {
       "SPDXID": "SPDXRef-FILE-d3fca43142e9",
@@ -26116,6 +26116,25 @@
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
       "size": 5198
+    },
+    {
+      "SPDXID": "SPDXRef-FILE-3fbddd84510a",
+      "name": "docs/reportes/R359.md",
+      "versionInfo": "1.0.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "835f43c578d24f1ef542cb0cb49ab4f49f3aa114235c29cbd75990ea61806726"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "SOURCE",
+      "size": 4225
     },
     {
       "SPDXID": "SPDXRef-FILE-550b505161c2",
@@ -50390,7 +50409,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "c493672beb0d64bc5e2124e2e7928d6b5d93ea7feb8e11f5dd2eb89799401e6f"
+          "checksumValue": "afccfed3fc7c781b0001e14e341d11b0ec3cfe5d0a36500c4c9ec4a9f4a36039"
         }
       ]
     },
@@ -55980,7 +55999,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "76b2b6db67281e41dc6b43361868e080a213f30f9abfd6c721653daa4c619895"
+          "checksumValue": "eea5f69d9deddc4f2a41540c6b651e3e509166b0b3ebb6ced643922d84a1be8c"
         }
       ]
     },
@@ -63991,6 +64010,16 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "83644cc9f2fbf1845cf9c1127c3759e343760c17e62aababef8fbaf863f538fb"
+        }
+      ]
+    },
+    {
+      "fileName": "docs/reportes/R359.md",
+      "SPDXID": "SPDXRef-FILE-3fbddd84510a",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "835f43c578d24f1ef542cb0cb49ab4f49f3aa114235c29cbd75990ea61806726"
         }
       ]
     },
@@ -83569,6 +83598,11 @@
     {
       "spdxElementId": "SPDXRef-ROOT",
       "relatedSpdxElement": "SPDXRef-FILE-cf166cee9fbd",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-ROOT",
+      "relatedSpdxElement": "SPDXRef-FILE-3fbddd84510a",
       "relationshipType": "CONTAINS"
     },
     {
