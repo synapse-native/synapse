@@ -9,7 +9,7 @@
       "Tool: synapse-sbom-2.1",
       "Organization: Synapse Project"
     ],
-    "created": "2026-12-02T21:21:11Z"
+    "created": "2026-12-02T21:23:50Z"
   },
   "packages": [
     {
@@ -20,12 +20,12 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "93ccbf6a7e343ddbdf26787fa765bf2307537cdc"
+        "packageVerificationCodeValue": "a64187c678f340b6a485aec63d66749966820474"
       },
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "d45527d07b643c135ad49a834c2286eed5c19f8a0349ace20069831287f35765"
+          "checksumValue": "b0476eadf3f07193aa2dad50f87c8bf6be8d47db6d91455876e9c194b64994e5"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -270,14 +270,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "85ca364a40f84d5a48555e201f566b9376681cbf32ff801a6c9758ac83f7701f"
+          "checksumValue": "74f82b6c1612aee06b986c5785684486028f4fa80e5397aaeefd8c449f328e28"
         }
       ],
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
-      "size": 308560
+      "size": 309645
     },
     {
       "SPDXID": "SPDXRef-FILE-b33563055168",
@@ -10909,14 +10909,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "eea5f69d9deddc4f2a41540c6b651e3e509166b0b3ebb6ced643922d84a1be8c"
+          "checksumValue": "7e8c88c9f3175ad41f12785fe07fb6f6615548536f3a47b2fcd2fc3168268738"
         }
       ],
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
-      "size": 534433
+      "size": 535106
     },
     {
       "SPDXID": "SPDXRef-FILE-d3fca43142e9",
@@ -18337,14 +18337,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "466bbb2cb210ac80ebaf80ec24bd29e3b6971e1f5c98cf7481006754528bd4a3"
+          "checksumValue": "f7f250195ce4801c8481c50aede1ce08cfdf226c5e94a6fe7b309eb2ffca80be"
         }
       ],
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
-      "size": 84536
+      "size": 84858
     },
     {
       "SPDXID": "SPDXRef-FILE-d50cf09fe6fa",
@@ -26173,6 +26173,25 @@
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
       "size": 4225
+    },
+    {
+      "SPDXID": "SPDXRef-FILE-6adfd094ee4d",
+      "name": "docs/reportes/R360.md",
+      "versionInfo": "1.0.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "260b85a4094dd68e697662a35813d301a61c97b46012c8586481fc4f9c753eb6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "SOURCE",
+      "size": 3312
     },
     {
       "SPDXID": "SPDXRef-FILE-550b505161c2",
@@ -50466,7 +50485,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "85ca364a40f84d5a48555e201f566b9376681cbf32ff801a6c9758ac83f7701f"
+          "checksumValue": "74f82b6c1612aee06b986c5785684486028f4fa80e5397aaeefd8c449f328e28"
         }
       ]
     },
@@ -56066,7 +56085,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "eea5f69d9deddc4f2a41540c6b651e3e509166b0b3ebb6ced643922d84a1be8c"
+          "checksumValue": "7e8c88c9f3175ad41f12785fe07fb6f6615548536f3a47b2fcd2fc3168268738"
         }
       ]
     },
@@ -59976,7 +59995,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "466bbb2cb210ac80ebaf80ec24bd29e3b6971e1f5c98cf7481006754528bd4a3"
+          "checksumValue": "f7f250195ce4801c8481c50aede1ce08cfdf226c5e94a6fe7b309eb2ffca80be"
         }
       ]
     },
@@ -64097,6 +64116,16 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "835f43c578d24f1ef542cb0cb49ab4f49f3aa114235c29cbd75990ea61806726"
+        }
+      ]
+    },
+    {
+      "fileName": "docs/reportes/R360.md",
+      "SPDXID": "SPDXRef-FILE-6adfd094ee4d",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "260b85a4094dd68e697662a35813d301a61c97b46012c8586481fc4f9c753eb6"
         }
       ]
     },
@@ -83700,6 +83729,11 @@
     {
       "spdxElementId": "SPDXRef-ROOT",
       "relatedSpdxElement": "SPDXRef-FILE-3fbddd84510a",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-ROOT",
+      "relatedSpdxElement": "SPDXRef-FILE-6adfd094ee4d",
       "relationshipType": "CONTAINS"
     },
     {

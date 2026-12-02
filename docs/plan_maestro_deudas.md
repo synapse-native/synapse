@@ -230,20 +230,30 @@ gates → commit → docs post-commit) y cita Manual X §Y en cada archivo tocad
   prefijo `./` quitado); sin regla por nombre. Build S2==S3 `7b2505337795`,
   oráculo `oraculo_r358_unity_principal_s2.py` PASS, `contrastar` PASS 2/2,
   alineación 0 brechas (evidencia `2d20cf4feb0bc5b6`). Reporte: `R358.md`.
-- **H-R358-2 (ABIERTO 2026-12-02, ALTO — S2 no compila OpenSyn):** con
-  H-R358-1 corregido, `synapse opensyn/principal.syn -o X` llega a gcc y falla
-  con **23 errores** en cinco clases: `concat` con 3/4 argumentos (S2 sólo
-  declara `concat(a, b)`), asignación `entero`→`texto`
-  (`modo = MODO_ORCHESTRATOR`, 9 casos), argumentos con tipo C equivocado
-  (`nombre_modo`, `herramienta_permitida`, `consultar_agente`, `tui_comando`,
-  `tui_agente`; 10 casos) e inicializador no constante (1). **Resolución
-  asignada:** ME de paridad S2 para variádicos de `concat` (Manual 2 §4.1/§5.1)
-  y coerción `entero`→`texto` en argumentos y asignaciones, con oráculo que
-  compile `opensyn/principal.syn` completo y ejecute el smoke de EOF. Hasta
-  entonces los E2E de OpenSyn (`test_oraculos_eof_cierre.py`,
+- **H-R358-2 (CERRADO 2026-12-02 — S2 compila OpenSyn):** el fallo inicial
+  (`synapse opensyn/principal.syn -o X` llegaba a gcc con 23 errores en cinco
+  clases) se redujo a tres causas raíz: (1) las constantes de módulo con RHS
+  `Identificador` no propagaban su tipo C (`gen_escanear_constantes`),
+  (2) la constante de módulo con inicializador no constante se emitía como
+  asignación global en vez de `#define`, y (3) `concat` con 3+ argumentos no
+  se anidaba en llamadas binarias. **Resolución aplicada** en
+  `nucleo/generador/{escaneo,nodos_flujo,expr_eval}.syn`, con regeneración de
+  `nucleo/generator.syn`: ME `r359_h358_2`, commits `65c0383` (fix) y
+  `55ca7f1` (docs). Medido: S2==S3 `7bb77a737916` (2.152.713 B), oráculo
+  `oraculo_r359_h358_2.py` PASS (OpenSyn compila y ejecuta; `MODO_DEFAULT`
+  como `#define`; `modo` tipado `int64_t` en `chat_tui`/`modo_oraculo`; sin
+  `concat` de 3+ argumentos), 127 tests dirigidos, `contrastar` 3/3,
+  alineación 0 brechas (evidencia `c4b8a8b4cc2b38ee`). **Consecuencia:** los
+  E2E de OpenSyn (`test_oraculos_eof_cierre.py`,
   `test_oraculos_eof_runtime.py`, `test_eof_menu_bienvenida.py`,
-  `test_oraculos_config_ruta.py`, `test_oraculos_opensyn_exe.py`) permanecen en
-  S1 como deuda congelada, no migrable.
+  `test_oraculos_config_ruta.py`, `test_oraculos_opensyn_exe.py`) dejan de ser
+  deuda congelada S1 y pasan a ser migrables a S2; la migración requiere
+  aprobación explícita del Arquitecto en `aprobaciones_tests.json`.
+  **Progreso 2026-12-02 (ME `r360`, commit `a46acbc`):** los 5 E2E migraron a
+  S2 con `-o`; baseline 147→142 (`main.py=69`, `pipeline.py=42`,
+  `compilar_texto=44`); 24 passed y 1 skip ambiental H-EOF-3 (menú de
+  bienvenida en instalación pre-configurada), cubierto por el test estructural
+  R2. Reporte: `R360.md`.
 - **H-PARIDAD-S1-S2 (ABIERTO 2026-11-21, ALTO — divergencia dual de compiladores):**
   Actualmente coexisten dos implementaciones del compilador: S1 en Python
   (`compilador/*.py`) y S2 nativo en Synapse (`nucleo/*.syn`), con 89 tests
