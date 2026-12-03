@@ -1,0 +1,13 @@
+{
+ "cambio_hash": "d277af9dca064f42",
+ "expediente": "docs/alineacion/r360b_ci_linux_realpath.md",
+ "fecha": "2026-12-02",
+ "archivos": [
+  "nucleo/principal.syn"
+ ],
+ "oraculos": {
+  "auditoria/oraculos/oraculo_r360b_ci_linux_realpath.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}
