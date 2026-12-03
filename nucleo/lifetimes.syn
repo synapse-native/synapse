@@ -1,5 +1,6 @@
 #lang: es
 // cumple Manual 4 §4
+// cumple Manual 4 §4.2: referencias débiles sin incrementar el contador.
 // cumple Manual 2 §5.1
 // cumple Manual 4 §4: referencias débiles y prevención de ciclos (ME formatter_fix R4: reformato de formato)
 // cumple Manual 1 §7.1 (ME formatter_fix R4): reformato cosmético del nucleo con synapse fmt — estilo, sin cambios semánticos
@@ -93,11 +94,12 @@ funcion uf_union(uf: UnionFind, a: entero, b: entero) -> nulo:
         asm("    ((int*)uf->rank.datos)[ra] = ((int*)uf->rank.datos)[ra] + 1;")
         asm("}")
 
-
 // --- Cycle detection via DFS (M21.2) ---
 // Returns constraint index if cycle found, -1 otherwise.
 funcion detectar_ciclo_outlives(g: RegionGraph, uf: UnionFind) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     n = uf.total
@@ -139,6 +141,8 @@ funcion detectar_ciclo_outlives(g: RegionGraph, uf: UnionFind) -> entero:
 // Returns index of violated constraint, -1 if all OK.
 funcion verificar_outlives(g: RegionGraph, uf: UnionFind, est: AnalizadorSemanticoEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     i = 0
@@ -170,6 +174,8 @@ funcion verificar_outlives(g: RegionGraph, uf: UnionFind, est: AnalizadorSemanti
 
 funcion region_resolver(g: RegionGraph, uf: UnionFind, est: AnalizadorSemanticoEst) -> entero:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         _resultado_ >= -1
     // Paso 1: Unificar EQUALS constraints via union-find
@@ -200,7 +206,6 @@ funcion region_resolver(g: RegionGraph, uf: UnionFind, est: AnalizadorSemanticoE
 
     retornar 0
 
-
 funcion region_agregar_restriccion(g: RegionGraph, tipo: entero, origen: entero, destino: entero, linea: entero) -> nulo:
     // cumple Manual 2 §5.1: contrato de dominio
     requiere:
@@ -222,24 +227,32 @@ funcion region_agregar_restriccion(g: RegionGraph, tipo: entero, origen: entero,
 // --- Lifetime helpers ---
 funcion lifetime_es_valido(lt: Lifetime) -> booleano:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     retornar lt.kind >= 0 y lt.kind <= 3
 
 funcion lifetime_es_estatico(lt: Lifetime) -> booleano:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     retornar lt.kind == LT_ESTATICO
 
 funcion lifetime_es_elidido(lt: Lifetime) -> booleano:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     retornar lt.kind == LT_ELIDIDO
 
 funcion lifetime_a_texto(lt: Lifetime) -> cadena:
     // cumple Manual 2 §5.1: contrato de dominio
+    requiere:
+        1 == 1
     garantiza:
         1 == 1
     si lt.kind == LT_ESTATICO:

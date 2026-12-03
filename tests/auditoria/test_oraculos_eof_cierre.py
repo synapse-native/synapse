@@ -114,6 +114,11 @@ def test_e2e_chat_termina_en_eof_sin_salir(tmp_path, monkeypatch, opensyn_exe):
     # virtual (sin newline: leer_modo_config compara el contenido EXACTO).
     (home_tmp / ".synapse_config").write_text("modo_oraculo=verdadero", encoding="utf-8")
     (cwd_tmp / ".synapse_config").write_text("modo_oraculo=verdadero", encoding="utf-8")
+    # El oraculo verifica el cierre por EOF, no la disponibilidad de un modelo
+    # real: una config Ollama sintetica hace entrar al chat sin depender de
+    # llama-server ni de un GGUF instalado (mismo flujo de lectura de stdin).
+    (cwd_tmp / "config_ollama.txt").write_text(
+        "ollama=1\nmodel=oraculo-eof-test\n", encoding="utf-8")
     monkeypatch.setenv("USERPROFILE", str(home_tmp))
     monkeypatch.setenv("HOME", str(home_tmp))
     p = subprocess.run(

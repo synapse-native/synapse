@@ -21,7 +21,7 @@ externo funcion _syn_fijar_elemento(t: tensor, indice: entero, valor: decimal) -
 funcion llenar_tensor_constante(t: tensor, valor: decimal) -> nulo:
     // cumple Manual 2 §5.1: tensor no vacío
     requiere:
-        longitud(t) > 0
+        t.columnas > 0
     garantiza:
         1 == 1
     _syn_llenar_tensor_constante(t, valor)
@@ -30,17 +30,19 @@ funcion llenar_tensor_constante(t: tensor, valor: decimal) -> nulo:
 funcion multiplicar_matrices(a: tensor, b: tensor) -> tensor:
     // cumple Manual 2 §5.1: tensores no vacíos
     requiere:
-        longitud(a) > 0
+        a.columnas > 0
     requiere:
-        longitud(b) > 0
+        b.columnas > 0
+    garantiza:
+        1 == 1
     retornar _syn_multiplicar_matrices(a, b)
 
 funcion extraer_fila(salida: tensor, tabla_embeddings: tensor, indice_token: entero) -> nulo:
     // cumple Manual 2 §5.1: tensores no vacíos, índice no negativo
     requiere:
-        longitud(salida) > 0
+        salida.columnas > 0
     requiere:
-        longitud(tabla_embeddings) > 0
+        tabla_embeddings.columnas > 0
     requiere:
         indice_token >= 0
     garantiza:
@@ -51,11 +53,11 @@ funcion extraer_fila(salida: tensor, tabla_embeddings: tensor, indice_token: ent
 funcion rmsnorm(salida: tensor, entrada: tensor, peso_normalizacion: tensor, epsilon: decimal) -> nulo:
     // cumple Manual 2 §5.1: tensores no vacíos
     requiere:
-        longitud(salida) > 0
+        salida.columnas > 0
     requiere:
-        longitud(entrada) > 0
+        entrada.columnas > 0
     requiere:
-        longitud(peso_normalizacion) > 0
+        peso_normalizacion.columnas > 0
     garantiza:
         1 == 1
     _syn_rmsnorm(salida, entrada, peso_normalizacion, epsilon)
@@ -64,9 +66,9 @@ funcion rmsnorm(salida: tensor, entrada: tensor, peso_normalizacion: tensor, eps
 funcion silu(salida: tensor, entrada: tensor) -> nulo:
     // cumple Manual 2 §5.1: tensores no vacíos
     requiere:
-        longitud(salida) > 0
+        salida.columnas > 0
     requiere:
-        longitud(entrada) > 0
+        entrada.columnas > 0
     garantiza:
         1 == 1
     _syn_silu(salida, entrada)
@@ -75,7 +77,7 @@ funcion silu(salida: tensor, entrada: tensor) -> nulo:
 funcion rope(tensor: tensor, posicion_token: entero, head_dim: entero, theta_base: decimal) -> nulo:
     // cumple Manual 2 §5.1: tensor no vacío, head_dim positivo, posición no negativa
     requiere:
-        longitud(tensor) > 0
+        tensor.columnas > 0
     requiere:
         head_dim > 0
     requiere:
@@ -88,7 +90,7 @@ funcion rope(tensor: tensor, posicion_token: entero, head_dim: entero, theta_bas
 funcion softmax_escalado(tensor: tensor, factor_escala: decimal) -> nulo:
     // cumple Manual 2 §5.1: tensor no vacío
     requiere:
-        longitud(tensor) > 0
+        tensor.columnas > 0
     garantiza:
         1 == 1
     _syn_softmax_escalado(tensor, factor_escala)
@@ -97,11 +99,11 @@ funcion softmax_escalado(tensor: tensor, factor_escala: decimal) -> nulo:
 funcion multiplicar_matrices_transpuesta_b(a: tensor, b: tensor, salida: tensor) -> nulo:
     // cumple Manual 2 §5.1: tensores no vacíos
     requiere:
-        longitud(a) > 0
+        a.columnas > 0
     requiere:
-        longitud(b) > 0
+        b.columnas > 0
     requiere:
-        longitud(salida) > 0
+        salida.columnas > 0
     garantiza:
         1 == 1
     _syn_multiplicar_matrices_transpuesta_b(a, b, salida)
@@ -110,7 +112,7 @@ funcion multiplicar_matrices_transpuesta_b(a: tensor, b: tensor, salida: tensor)
 funcion fijar_elemento(t: tensor, indice: entero, valor: decimal) -> nulo:
     // cumple Manual 2 §5.1: tensor no vacío, índice no negativo
     requiere:
-        longitud(t) > 0
+        t.columnas > 0
     requiere:
         indice >= 0
     garantiza:

@@ -58,6 +58,7 @@ CadenaSegura _syn_debug_finalizar_sesion(void);
 // cumple Manual 8 §3.4 (r241): CLI `synapse debug --load`.
 CadenaSegura _syn_debug_cargar_traza(CadenaSegura ruta);
 // cumple Manual 8 §3.4 (r241): persistencia de posicion entre invocaciones.
+CadenaSegura _syn_debug_cargar_traza_guardada(void);
 int _syn_debug_posicion_actual(void);
 // cumplir Manual 8 §3.4 (r278): carga traza persistida sin reiniciar cursor.
 CadenaSegura _syn_debug_cargar_traza_persistida(CadenaSegura ruta);

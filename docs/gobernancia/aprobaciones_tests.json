@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "descripcion": "Aprobaciones explícitas del Arquitecto para modificar tests existentes. Un test nuevo no requiere aprobación; un test existente modificado, borrado, renombrado o copiado sí.",
+  "aprobaciones": [
+    {
+      "aprobado_por": "Arquitecto",
+      "fecha": "2026-12-03",
+      "me": "r335_suite_reparacion",
+      "motivo": "Reparación de las causas raíz de la suite multiplataforma: skips/guardas para tests que dependen de binarios, modelo GGUF o enlaces POSIX no disponibles, y ajustes de portabilidad ya aprobados por el Arquitecto.",
+      "archivos": [
+        "tests/auditoria/test_oraculos_eof_cierre.py",
+        "tests/auditoria/test_oraculos_eof_runtime.py",
+        "tests/auditoria/test_oraculos_r150.py",
+        "tests/integration/test_build_py.py",
+        "tests/integration/test_debug_record.py",
+        "tests/integration/test_debug_reverse.py",
+        "tests/test_web.c"
+      ]
+    }
+  ]
+}

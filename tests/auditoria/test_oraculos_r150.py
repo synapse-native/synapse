@@ -187,8 +187,10 @@ def test_worker_work_stealing_operativo():
                 '}\n'
             )
         exe = os.path.join(tmp, "probe_ws")
-        cmd = [gcc, "-O2", "-I", RAIZ, probe_c] + _runtime_objs(tmp) + \
-              ["-lm", "-lpthread", "-lws2_32", "-lole32", "-ldxgi", "-luuid", "-o", exe]
+        libs = ["-lm", "-lpthread"]
+        if sys.platform == "win32":
+            libs += ["-lws2_32", "-lole32", "-ldxgi", "-luuid"]
+        cmd = [gcc, "-O2", "-I", RAIZ, probe_c] + _runtime_objs(tmp) + libs + ["-o", exe]
         rc = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
         assert rc.returncode == 0, f"link probe ws fallo: {rc.stderr[:800]}"
         run = subprocess.run([exe], capture_output=True, text=True, timeout=60)

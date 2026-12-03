@@ -516,6 +516,20 @@ static char* _syn_debug_leer_traza(void) {
     fclose(f);
     return strdup(buf);
 }
+
+// cumple Manual 8 §3.4 (r278): --step/--reverse cargan la traza persistida por
+// --load en una invocación CLI anterior (sin reiniciar el cursor).
+CadenaSegura _syn_debug_cargar_traza_guardada(void) {
+    char* ruta = _syn_debug_leer_traza();
+    if (!ruta || ruta[0] == '\0') {
+        free(ruta);
+        return (CadenaSegura){0, ""};
+    }
+    CadenaSegura cs = {(int)strlen(ruta), ruta};
+    CadenaSegura id = _syn_debug_cargar_traza_persistida(cs);
+    free(ruta);
+    return id;
+}
 int _syn_debug_posicion_actual(void) { return _syn_debug_leer_pos(); }
 
 int _syn_health_check(void) {

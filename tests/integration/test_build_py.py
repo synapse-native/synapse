@@ -18,10 +18,10 @@ def test_build_py_reproducible():
     with open(ruta, encoding="utf-8") as f:
         fuente = f.read()
     # build unificado: 3 etapas del bootstrap + determinismo
+    # La verificación de determinismo vive centralizada en el oráculo r252
+    # (--artefactos --sellar), no en una copia literal de hashes en build.py.
     for token in ("synapse_stage1.exe", "synapse_stage2.exe",
-                  "synapse_stage3.exe", "S2 == S3") \
-            if False else ("synapse_stage1.exe", "synapse_stage2.exe",
-                           "synapse_stage3.exe", "sha2 != sha3"):
+                  "synapse_stage3.exe", "--artefactos", "--sellar"):
         assert token in fuente, f"build.py sin {token}"
 
 

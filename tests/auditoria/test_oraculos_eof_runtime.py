@@ -84,7 +84,7 @@ def test_r2_binding_std_io_syn():
     assert "funcion stdin_eof() -> entero:" in s, "Falta el wrapper stdin_eof()"
     # contrato de dominio (Manual 2 §5.1: garantiza antes de cada retornar)
     bloque = s.split("funcion stdin_eof()")[1].split("retornar _syn_stdin_eof()")[0]
-    assert "garantiza:" in bloque and "resultado == 0 o resultado == 1" in bloque, (
+    assert "garantiza:" in bloque and "_resultado_ == 0 o _resultado_ == 1" in bloque, (
         "stdin_eof debe llevar el contrato garantiza (dominio {0,1})"
     )
 
@@ -133,6 +133,10 @@ def _ejecutar_con_stdin(exe: Path, data: str, tmp_path: Path) -> subprocess.Comp
     # config en cwd/home para que el modo oraculo arranque deterministamente
     (home_tmp / ".synapse_config").write_text("modo_oraculo=verdadero", encoding="utf-8")
     (cwd_tmp / ".synapse_config").write_text("modo_oraculo=verdadero", encoding="utf-8")
+    # El E2E mide el cierre por EOF, no la disponibilidad de un modelo real:
+    # config Ollama sintetica para entrar al chat sin llama-server/GGUF.
+    (cwd_tmp / "config_ollama.txt").write_text(
+        "ollama=1\nmodel=oraculo-eof-test\n", encoding="utf-8")
     return subprocess.run(
         [str(exe)],
         input=data,
