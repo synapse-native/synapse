@@ -704,6 +704,20 @@ funcion generar_etapa(ruta: cadena, salida: cadena, modo_validar: entero) -> Res
         asm("#else")
         asm("    const char* _gcc_env = getenv(\"SYNAPSE_GCC_PATH\"); if (!_gcc_env || !_gcc_env[0]) _gcc_env = getenv(\"SYNAPSE_GCC\"); if (_gcc_env && _gcc_env[0]) { snprintf(_gcc_exe, sizeof _gcc_exe, \"%s\", _gcc_env); } else { strcpy(_gcc_exe, \"gcc\"); }")
         asm("#endif")
+        // cumple Manual 9 §6.2 (ME r360b): normalizar _gcc_exe a ruta canónica
+        // absoluta para que la comparación del sidecar del caché acierte sin
+        // requerir SYNAPSE_GCC_PATH. En Linux glibc fortify aborta si realpath
+        // recibe un buffer menor que PATH_MAX (__realpath_chk); 1200 no era
+        // suficiente. La copia a _gcc_exe usa snprintf para no desbordar.
+        asm("#ifdef _WIN32")
+        asm("    extern unsigned long __stdcall GetFullPathNameA(const char*, unsigned long, char*, char**);")
+        asm("    char _gcc_full[4096];")
+        asm("    unsigned long _gcc_fn = GetFullPathNameA(_gcc_exe, (unsigned long)sizeof _gcc_full, _gcc_full, 0);")
+        asm("    if (_gcc_fn != 0 && _gcc_fn < (unsigned long)sizeof _gcc_full) { snprintf(_gcc_exe, sizeof _gcc_exe, \"%s\", _gcc_full); }")
+        asm("#else")
+        asm("    char _gcc_full[4096];")
+        asm("    if (realpath(_gcc_exe, _gcc_full)) { snprintf(_gcc_exe, sizeof _gcc_exe, \"%s\", _gcc_full); }")
+        asm("#endif")
         // En Windows el compilador C se invoca como "gcc" sin comillas (paridad
         // con cmd.exe); en POSIX se cita _gcc_exe para admitir rutas con espacios.
         // Lo que se ajusta es el PATH del hijo: se antepone el directorio del
