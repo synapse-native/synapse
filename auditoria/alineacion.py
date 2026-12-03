@@ -115,7 +115,7 @@ def archivos_cambio(desde=None):
 
 def blob_sha(ruta, desde=None):
     """sha del blob en el index (o en HEAD si se compara contra una base)."""
-    ref = f"{desde}:{ruta}" if desde else f":{ruta}"
+    ref = f"HEAD:{ruta}" if desde else f":{ruta}"
     out, rc = _run(["git", "rev-parse", ref])
     return out.strip() if rc == 0 else ""
 
