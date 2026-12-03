@@ -1,0 +1,36 @@
+name: Debug Linux crash
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gdb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y gdb
+      - name: Construir stage1
+        run: |
+          set -eu
+          python main.py nucleo/principal.syn
+          mv synapse_bootstrap.exe synapse_stage1.exe
+      - name: Reproducir bajo gdb
+        run: |
+          set -eu
+          gdb -batch \
+            -ex 'set pagination off' \
+            -ex 'run' \
+            -ex 'bt full' \
+            -ex 'info registers' \
+            --args ./synapse_stage1.exe nucleo/principal.syn

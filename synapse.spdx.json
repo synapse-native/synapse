@@ -9,7 +9,7 @@
       "Tool: synapse-sbom-2.1",
       "Organization: Synapse Project"
     ],
-    "created": "2026-12-02T21:51:04Z"
+    "created": "2026-12-03T01:26:06Z"
   },
   "packages": [
     {
@@ -20,12 +20,12 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "7acffbf066c258357708e0bde1977aa2ddd8010f"
+        "packageVerificationCodeValue": "9f1270296514de8c2bb3ecb59dc5d6d74dee587d"
       },
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "c21e05d3f11c037f2cff20091adc5106b1ec9d31ed58b455e97b5751ed48b8ba"
+          "checksumValue": "55519f91298addbc08919a57360923afd9b9f43aaca79f32904a7b3e7e03722c"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -270,14 +270,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "74f82b6c1612aee06b986c5785684486028f4fa80e5397aaeefd8c449f328e28"
+          "checksumValue": "6a4f8600f7c8dae40de0ea50046ac255a53318efa0b891a8e67b705144b49bfe"
         }
       ],
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
-      "size": 309645
+      "size": 311553
     },
     {
       "SPDXID": "SPDXRef-FILE-b33563055168",
@@ -18337,14 +18337,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "f7f250195ce4801c8481c50aede1ce08cfdf226c5e94a6fe7b309eb2ffca80be"
+          "checksumValue": "b7a8b5f942f687047a1337c0966e60c44351c6b613fd60da0b13447011a3cb8a"
         }
       ],
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
       "copyrightText": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
-      "size": 84858
+      "size": 86983
     },
     {
       "SPDXID": "SPDXRef-FILE-d50cf09fe6fa",
@@ -50485,7 +50485,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "74f82b6c1612aee06b986c5785684486028f4fa80e5397aaeefd8c449f328e28"
+          "checksumValue": "6a4f8600f7c8dae40de0ea50046ac255a53318efa0b891a8e67b705144b49bfe"
         }
       ]
     },
@@ -59995,7 +59995,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "f7f250195ce4801c8481c50aede1ce08cfdf226c5e94a6fe7b309eb2ffca80be"
+          "checksumValue": "b7a8b5f942f687047a1337c0966e60c44351c6b613fd60da0b13447011a3cb8a"
         }
       ]
     },
