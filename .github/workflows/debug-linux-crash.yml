@@ -1,6 +1,8 @@
 name: Debug Linux crash
 
 on:
+  push:
+    branches: [debug/linux-crash-gdb]
   workflow_dispatch:
 
 permissions:
