@@ -562,8 +562,9 @@ jobs:
         id: base
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin main --depth=1 2>/dev/null || true
-            BASE=$(git merge-base origin/main HEAD 2>/dev/null || echo HEAD~1)
+            BASE_BRANCH="${{ github.base_ref }}"
+            git fetch origin "$BASE_BRANCH" 2>/dev/null || true
+            BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || echo HEAD~1)
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo HEAD)
           fi
@@ -604,8 +605,9 @@ jobs:
         id: base
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin main --depth=1 2>/dev/null || true
-            BASE=$(git merge-base origin/main HEAD 2>/dev/null || echo HEAD~1)
+            BASE_BRANCH="${{ github.base_ref }}"
+            git fetch origin "$BASE_BRANCH" 2>/dev/null || true
+            BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || echo HEAD~1)
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo HEAD)
           fi
@@ -679,8 +681,9 @@ jobs:
         id: base
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin main --depth=1 2>/dev/null || true
-            BASE=$(git merge-base origin/main HEAD 2>/dev/null || echo HEAD~1)
+            BASE_BRANCH="${{ github.base_ref }}"
+            git fetch origin "$BASE_BRANCH" 2>/dev/null || true
+            BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || echo HEAD~1)
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo HEAD)
           fi
@@ -714,8 +717,9 @@ jobs:
         id: base
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin main --depth=1 2>/dev/null || true
-            BASE=$(git merge-base origin/main HEAD 2>/dev/null || echo HEAD~1)
+            BASE_BRANCH="${{ github.base_ref }}"
+            git fetch origin "$BASE_BRANCH" 2>/dev/null || true
+            BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || echo HEAD~1)
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo HEAD)
           fi
@@ -769,8 +773,9 @@ jobs:
         id: base
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin main --depth=1 2>/dev/null || true
-            BASE=$(git merge-base origin/main HEAD 2>/dev/null || echo HEAD~1)
+            BASE_BRANCH="${{ github.base_ref }}"
+            git fetch origin "$BASE_BRANCH" 2>/dev/null || true
+            BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || echo HEAD~1)
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo HEAD)
           fi
@@ -834,8 +839,9 @@ jobs:
         id: base
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin main --depth=1 2>/dev/null || true
-            BASE=$(git merge-base origin/main HEAD 2>/dev/null || echo HEAD~1)
+            BASE_BRANCH="${{ github.base_ref }}"
+            git fetch origin "$BASE_BRANCH" 2>/dev/null || true
+            BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || echo HEAD~1)
           else
             BASE=$(git rev-parse HEAD~1 2>/dev/null || echo HEAD)
           fi
