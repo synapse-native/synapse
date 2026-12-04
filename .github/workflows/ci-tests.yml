@@ -149,10 +149,15 @@ jobs:
             cp synapse_stage2.exe synapse.exe
           else
             cp synapse_stage2.exe synapse
-            chmod +x synapse
+            cp synapse_stage2.exe synapse.exe
+            chmod +x synapse synapse.exe
           fi
           python main.py nucleo/lsp_v3.syn
           cp nucleo/lsp_v3.exe nucleo/lsp.exe
+          if [ "$RUNNER_OS" != "Windows" ]; then
+            cp nucleo/lsp_v3.exe nucleo/lsp
+            chmod +x nucleo/lsp nucleo/lsp.exe
+          fi
           # H-R302-1: los dumps .c del S1 retirado no deben quedar en disco;
           # el build puede regenerarlos, así que se limpian antes de la suite.
           rm -f nucleo/analizador_semantico.c nucleo/ast_nodes.c \
@@ -248,9 +253,12 @@ jobs:
         run: |
           set -eu
           cp synapse_stage2.exe synapse
-          chmod +x synapse
+          cp synapse_stage2.exe synapse.exe
+          chmod +x synapse synapse.exe
           python main.py nucleo/lsp_v3.syn
           cp nucleo/lsp_v3.exe nucleo/lsp.exe
+          cp nucleo/lsp_v3.exe nucleo/lsp
+          chmod +x nucleo/lsp nucleo/lsp.exe
           rm -f nucleo/analizador_semantico.c nucleo/ast_nodes.c \
                 nucleo/diagnostics.c nucleo/errores.c nucleo/estado_global.c \
                 nucleo/generator_constants.c

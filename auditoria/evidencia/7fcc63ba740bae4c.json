@@ -1,0 +1,15 @@
+{
+ "cambio_hash": "7fcc63ba740bae4c",
+ "expediente": "docs/alineacion/base_verde_portabilidad.md",
+ "fecha": "2026-12-03",
+ "archivos": [
+  "nucleo/detect_hardware.h",
+  "runtime/core/io.c"
+ ],
+ "oraculos": {
+  "tests/integration/test_modularizacion_adv_10.py": true,
+  "tests/opensyn/test_detect_hardware.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}

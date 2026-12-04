@@ -178,3 +178,21 @@ cambio_hash: 7a43dde56197e748
   estado: CUMPLE
   evidencia: std/tensor.syn:2
   oraculo: tests/auditoria/test_r304_sbom_determinista.py
+
+## runtime/core/io.c
+- manual: 9
+  seccion: 6.1
+  cita: "**Compilación sin errores**: todos los targets (Windows, Linux, macOS, WASM) compilan sin errores ni warnings."
+  tipo: comportamiento
+  estado: CUMPLE
+  evidencia: runtime/core/io.c:1
+  oraculo: tests/integration/test_modularizacion_adv_10.py
+
+## nucleo/detect_hardware.h
+- manual: 9
+  seccion: 5.7
+  cita: "Estas funciones están implementadas mediante FFI a llamadas del sistema operativo."
+  tipo: comportamiento
+  estado: CUMPLE
+  evidencia: nucleo/detect_hardware.h:3
+  oraculo: tests/opensyn/test_detect_hardware.py

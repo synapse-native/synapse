@@ -1,3 +1,5 @@
+// cumple Manual 9 §6.1: compilación POSIX sin errores ni warnings
+// cumple Manual 5 §2.6: runtime de entrada/salida del scheduler
 // synapse_rt_io.c — I/O module for Synapse runtime
 // Extracted from synapse_rt.c (file I/O, Canal-handle abrir/leer/cerrar) and
 // synapse_rt_concurrency.c (thread-safe console I/O). Roadmap Fase 3
@@ -5,6 +7,10 @@
 // F3-2: define tambien los externs _syn_* que std/io.syn declara
 // (antes sin definicion en ningun lado — regla 12, mina latente).
 // Compilar: gcc -c synapse_rt_io.c -o synapse_rt_io.o -lpthread
+
+#ifndef _WIN32
+#define _POSIX_C_SOURCE 200809L
+#endif
 
 #include "synapse_rt_types.h"
 #include "librerias/embedded_libs.h"

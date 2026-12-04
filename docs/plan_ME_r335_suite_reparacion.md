@@ -111,6 +111,16 @@ texto: Determinismo del build y artefactos reproducibles.
 implementacion: Se regeneran embedded_libs.h, SBOM y sha256.
 oraculo: tests/auditoria/test_r304_sbom_determinista.py
 
+requisito: Manual 9 §6.1
+texto: **Compilación sin errores**: todos los targets (Windows, Linux, macOS, WASM) compilan sin errores ni warnings.
+implementacion: runtime/core/io.c define _POSIX_C_SOURCE para declarar fileno en POSIX y nucleo/detect_hardware.h incluye stddef.h para size_t.
+oraculo: tests/integration/test_modularizacion_adv_10.py
+
+requisito: Manual 9 §5.7
+texto: Estas funciones están implementadas mediante FFI a llamadas del sistema operativo.
+implementacion: nucleo/detect_hardware.h expone la API FFI portable con size_t declarado.
+oraculo: tests/opensyn/test_detect_hardware.py
+
 requisito: Manual 32 §1
 texto: Agente de codificación con memoria y diagnóstico local.
 implementacion: El CLI mantiene observabilidad local sin telemetría.

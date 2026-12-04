@@ -1,8 +1,11 @@
 #ifndef DETECT_HARDWARE_H
 #define DETECT_HARDWARE_H
 // cumple Manual 9 5.7 (detección de hardware/GPU del otro agente)
+// cumple Manual 9 §6.1: cabecera FFI portable (size_t vía stddef.h)
+// cumple Manual 2 §1.3: comentarios de línea del fuente
 
 #include <stdint.h>
+#include <stddef.h>
 
 #define HW_MODEL_1B "Llama-3.2-1B-Instruct-Q4_K_M.gguf"
 #define HW_MODEL_7B "Llama-3.2-7B-Instruct-Q4_K_M.gguf"

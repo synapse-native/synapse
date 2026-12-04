@@ -278,8 +278,9 @@ def test_r5_enlace_toml_sin_undefined_refs():
     with open(src, "w", encoding="utf-8") as f:
         f.write(c_code)
 
+    libs = ["-lpthread", "-lm"] if sys.platform != "win32" else ["-lpthread", "-lws2_32"]
     cmd = ["gcc", "-Wall", "-Wextra", "-O0", src] + mod.RT_OBJS + [
-        "-o", exe, "-lpthread", "-lws2_32"]
+        "-o", exe] + libs
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
     assert r.returncode == 0, (
         f"enlace toml debe ser limpio (sin undefined refs):\n{r.stderr[-1500:]}")

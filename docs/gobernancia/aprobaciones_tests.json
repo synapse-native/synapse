@@ -16,6 +16,15 @@
         "tests/integration/test_debug_reverse.py",
         "tests/test_web.c"
       ]
+    },
+    {
+      "aprobado_por": "Arquitecto",
+      "fecha": "2026-12-03",
+      "me": "base_verde_portabilidad",
+      "motivo": "Enlace POSIX de los oráculos r184/r185: sustituir -lws2_32 por -lm en Linux para resolver expf/sqrtf/sincosf. Cambio de portabilidad aprobado por el Arquitecto.",
+      "archivos": [
+        "tests/auditoria/test_oraculos_r184_r185_e2e.py"
+      ]
     }
   ]
 }
