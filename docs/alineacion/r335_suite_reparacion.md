@@ -1,7 +1,7 @@
 # Expediente de alineación r335_suite_reparacion
 
 base: HEAD  # commit sobre el que se leyó el manual
-cambio_hash: 7a43dde56197e748
+cambio_hash: 5b4bbdd988fd9dfe
 
 > Una ancla por requisito. `estado:` CUMPLE | DESVIACION.
 > CUMPLE exige `evidencia: archivo:linea` con el comentario
@@ -188,6 +188,14 @@ cambio_hash: 7a43dde56197e748
   evidencia: runtime/core/io.c:1
   oraculo: tests/integration/test_modularizacion_adv_10.py
 
+- manual: 5
+  seccion: 2.6
+  cita: "**Flujo de creación de una fibra:**"
+  tipo: comportamiento
+  estado: CUMPLE
+  evidencia: runtime/core/io.c:2
+  oraculo: tests/integration/test_modularizacion_adv_10.py
+
 ## nucleo/detect_hardware.h
 - manual: 9
   seccion: 5.7
@@ -195,4 +203,12 @@ cambio_hash: 7a43dde56197e748
   tipo: comportamiento
   estado: CUMPLE
   evidencia: nucleo/detect_hardware.h:3
+  oraculo: tests/opensyn/test_detect_hardware.py
+
+- manual: 2
+  seccion: 1.3
+  cita: "**Comentarios de línea:** comienzan con `//` y se extienden hasta el final de la línea."
+  tipo: comportamiento
+  estado: CUMPLE
+  evidencia: nucleo/detect_hardware.h:4
   oraculo: tests/opensyn/test_detect_hardware.py

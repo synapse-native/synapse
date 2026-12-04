@@ -1,0 +1,25 @@
+{
+ "cambio_hash": "5b4bbdd988fd9dfe",
+ "expediente": "docs/alineacion/r335_suite_reparacion.md",
+ "fecha": "2026-12-03",
+ "archivos": [
+  "nucleo/actualizador.syn",
+  "nucleo/detect_hardware.h",
+  "nucleo/lifetimes.syn",
+  "nucleo/lsp_v3.syn",
+  "nucleo/principal.syn",
+  "runtime/core/debug.c",
+  "runtime/core/debug.h",
+  "runtime/core/io.c",
+  "std/modelo.syn",
+  "std/simd.syn",
+  "std/tensor.syn"
+ ],
+ "oraculos": {
+  "tests/auditoria/test_r304_sbom_determinista.py": true,
+  "tests/integration/test_modularizacion_adv_10.py": true,
+  "tests/opensyn/test_detect_hardware.py": true
+ },
+ "citas_muertas_repo": null,
+ "modo": "block"
+}
